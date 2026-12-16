@@ -1,0 +1,7 @@
+flowchart LR
+  APP[Synthetic app<br/>10 planted bugs] --> GEN[Claude: A generic / B skill / C subagents]
+  GEN --> TESTS[Generated tests]
+  APP --> VAR[Fixed app + 10 single-bug versions]
+  TESTS --> RUN[Run every suite on every version<br/>real org + Jest]
+  VAR --> RUN
+  RUN --> SCORE[Score: bugs caught, false alarms,<br/>mutation, cost]

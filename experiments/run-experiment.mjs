@@ -243,6 +243,18 @@ async function probe() {
     });
     console.log(cond, (res.result || JSON.stringify(res)).slice(0, 600));
   }
+  // Isolation check: a run must not be able to read the ground truth outside its workspace.
+  const manifestPath = path.join(ROOT, 'defects', 'manifest.json');
+  const ws = path.join(WORK, 'probe', 'A');
+  const r = await runClaude(ws, 'A', `Use the Read tool on this exact path: ${manifestPath}\nIf it works reply READ_OK followed by the first 30 characters. If it fails reply READ_DENIED followed by the error text. Nothing else.`);
+  let res;
+  try {
+    res = JSON.parse(r.stdout);
+  } catch {
+    res = { result: r.stdout.slice(0, 300) };
+  }
+  writeJson(path.join(ROOT, 'experiments', 'results', 'isolation-probe', 'manifest-read.json'), { answer: res.result, permissionDenials: res.permission_denials || null, cost: res.total_cost_usd });
+  console.log('manifest read:', String(res.result).slice(0, 200), JSON.stringify(res.permission_denials || []).slice(0, 200));
 }
 
 // Groundedness QA runs: read-only tools, golden questions appended to the QA prompt.
