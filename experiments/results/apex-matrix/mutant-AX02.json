@@ -1,0 +1,131 @@
+{
+  "variant": "mutant-AX02",
+  "base": "fixed",
+  "mutation": {
+    "id": "AX02",
+    "op": "LCR",
+    "file": "force-app/main/default/classes/TfDiscountService.cls",
+    "from": " || ",
+    "to": " && ",
+    "index": 0,
+    "line": 19,
+    "equivalent": false
+  },
+  "deployedFiles": [
+    "force-app/main/default/classes/TfDiscountService.cls"
+  ],
+  "ms": 29361,
+  "summary": {
+    "outcome": "Failed",
+    "passing": 13,
+    "failing": 2,
+    "testRunId": "707gK00001EOtj9"
+  },
+  "tests": [
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "applyDiscountsHandles200Orders",
+      "outcome": "Pass",
+      "message": "",
+      "ms": 2350
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "applyDiscountsRejectsInvalidAndDefaultsMissingTier",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: negative amount is rejected: Expected: Rejected, Actual: Approved",
+      "ms": 104
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "chargeMalformedAndInvalid",
+      "outcome": "Pass",
+      "message": "",
+      "ms": 30
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "chargeServerErrorIsFailure",
+      "outcome": "Pass",
+      "message": "",
+      "ms": 13
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "chargeSuccess",
+      "outcome": "Pass",
+      "message": "",
+      "ms": 12
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "discountBulkThresholdIsInclusive",
+      "outcome": "Pass",
+      "message": "",
+      "ms": 12
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "discountNullOrBlankTierIsBronze",
+      "outcome": "Pass",
+      "message": "",
+      "ms": 12
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "discountRejectsInvalidInput",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: Assertion failed: expected DiscountException for (null, Gold)",
+      "ms": 14
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "discountTierBasesAreCaseInsensitive",
+      "outcome": "Pass",
+      "message": "",
+      "ms": 13
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "flowEscalatesAtThreshold",
+      "outcome": "Pass",
+      "message": "",
+      "ms": 188
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "flowFaultPathLogsAndDoesNotBlockSave",
+      "outcome": "Pass",
+      "message": "",
+      "ms": 174
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "getOrdersEnforcesSharing",
+      "outcome": "Pass",
+      "message": "",
+      "ms": 1500
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "getOrdersFiltersByTierAndResistsInjection",
+      "outcome": "Pass",
+      "message": "",
+      "ms": 148
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "getOrdersStripsUnreadableFields",
+      "outcome": "Pass",
+      "message": "",
+      "ms": 1082
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "taxRates",
+      "outcome": "Pass",
+      "message": "",
+      "ms": 19
+    }
+  ]
+}

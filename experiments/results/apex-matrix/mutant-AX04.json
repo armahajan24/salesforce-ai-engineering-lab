@@ -1,0 +1,132 @@
+{
+  "variant": "mutant-AX04",
+  "base": "fixed",
+  "mutation": {
+    "id": "AX04",
+    "op": "STM",
+    "file": "force-app/main/default/classes/TfOrderController.cls",
+    "from": "            binds.put('tier', tier);\n",
+    "to": "",
+    "index": 0,
+    "line": 12,
+    "equivalent": false
+  },
+  "deployedFiles": [
+    "force-app/main/default/classes/TfDiscountService.cls",
+    "force-app/main/default/classes/TfOrderController.cls"
+  ],
+  "ms": 34526,
+  "summary": {
+    "outcome": "Failed",
+    "passing": 14,
+    "failing": 1,
+    "testRunId": "707gK00001EN4O4"
+  },
+  "tests": [
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "applyDiscountsHandles200Orders",
+      "outcome": "Pass",
+      "message": "",
+      "ms": 1498
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "applyDiscountsRejectsInvalidAndDefaultsMissingTier",
+      "outcome": "Pass",
+      "message": "",
+      "ms": 73
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "chargeMalformedAndInvalid",
+      "outcome": "Pass",
+      "message": "",
+      "ms": 17
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "chargeServerErrorIsFailure",
+      "outcome": "Pass",
+      "message": "",
+      "ms": 9
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "chargeSuccess",
+      "outcome": "Pass",
+      "message": "",
+      "ms": 9
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "discountBulkThresholdIsInclusive",
+      "outcome": "Pass",
+      "message": "",
+      "ms": 9
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "discountNullOrBlankTierIsBronze",
+      "outcome": "Pass",
+      "message": "",
+      "ms": 9
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "discountRejectsInvalidInput",
+      "outcome": "Pass",
+      "message": "",
+      "ms": 10
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "discountTierBasesAreCaseInsensitive",
+      "outcome": "Pass",
+      "message": "",
+      "ms": 9
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "flowEscalatesAtThreshold",
+      "outcome": "Pass",
+      "message": "",
+      "ms": 160
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "flowFaultPathLogsAndDoesNotBlockSave",
+      "outcome": "Pass",
+      "message": "",
+      "ms": 142
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "getOrdersEnforcesSharing",
+      "outcome": "Pass",
+      "message": "",
+      "ms": 1336
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "getOrdersFiltersByTierAndResistsInjection",
+      "outcome": "Fail",
+      "message": "System.QueryException: Key 'tier' does not exist in the bindMap",
+      "ms": 53
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "getOrdersStripsUnreadableFields",
+      "outcome": "Pass",
+      "message": "",
+      "ms": 981
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "taxRates",
+      "outcome": "Pass",
+      "message": "",
+      "ms": 14
+    }
+  ]
+}

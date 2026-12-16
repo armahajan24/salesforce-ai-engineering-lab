@@ -14,3 +14,6 @@ agentforce/force-app/main/default/aiAgents/
 agentforce/force-app/main/default/aiAgentDefinitionVersions/
 .agent-create.json
 .deploy-shipped.json
+
+# Private deny-list for framework/privacy-check.mjs (never commit)
+.privacy-denylist

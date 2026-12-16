@@ -21,7 +21,8 @@
     "apex:matrix": "node framework/apex/run-matrix.mjs",
     "jest:matrix": "node framework/jest/run-matrix.mjs",
     "golden": "node evals/golden/run-golden.mjs",
-    "score": "node framework/scorer/score.mjs && node framework/scorer/report.mjs"
+    "score": "node framework/scorer/score.mjs && node framework/scorer/report.mjs",
+    "privacy": "node framework/privacy-check.mjs --history"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.0",
