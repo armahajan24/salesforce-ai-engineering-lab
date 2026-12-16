@@ -1,0 +1,123 @@
+{
+  "variant": "fixed+APX-02",
+  "base": "fixed+APX-02",
+  "mutation": null,
+  "deployedFiles": [
+    "force-app/main/default/classes/TfOrderController.cls",
+    "force-app/main/default/classes/TfOrderService.cls"
+  ],
+  "ms": 30712,
+  "summary": {
+    "outcome": "Failed",
+    "passing": 14,
+    "failing": 1,
+    "testRunId": "707gK00001EM9g5"
+  },
+  "tests": [
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "applyDiscountsHandles200Orders",
+      "outcome": "Pass",
+      "message": "",
+      "ms": 1897
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "applyDiscountsRejectsInvalidAndDefaultsMissingTier",
+      "outcome": "Pass",
+      "message": "",
+      "ms": 95
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "chargeMalformedAndInvalid",
+      "outcome": "Pass",
+      "message": "",
+      "ms": 42
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "chargeServerErrorIsFailure",
+      "outcome": "Pass",
+      "message": "",
+      "ms": 12
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "chargeSuccess",
+      "outcome": "Pass",
+      "message": "",
+      "ms": 12
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "discountBulkThresholdIsInclusive",
+      "outcome": "Pass",
+      "message": "",
+      "ms": 10
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "discountNullOrBlankTierIsBronze",
+      "outcome": "Pass",
+      "message": "",
+      "ms": 11
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "discountRejectsInvalidInput",
+      "outcome": "Pass",
+      "message": "",
+      "ms": 11
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "discountTierBasesAreCaseInsensitive",
+      "outcome": "Pass",
+      "message": "",
+      "ms": 11
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "flowEscalatesAtThreshold",
+      "outcome": "Pass",
+      "message": "",
+      "ms": 184
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "flowFaultPathLogsAndDoesNotBlockSave",
+      "outcome": "Pass",
+      "message": "",
+      "ms": 166
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "getOrdersEnforcesSharing",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: user sees only the order they own (Private OWD): Expected: 1, Actual: 2",
+      "ms": 2118
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "getOrdersFiltersByTierAndResistsInjection",
+      "outcome": "Pass",
+      "message": "",
+      "ms": 162
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "getOrdersStripsUnreadableFields",
+      "outcome": "Pass",
+      "message": "",
+      "ms": 1116
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "taxRates",
+      "outcome": "Pass",
+      "message": "",
+      "ms": 18
+    }
+  ]
+}

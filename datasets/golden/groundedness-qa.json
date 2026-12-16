@@ -1,0 +1,15 @@
+{
+  "$comment": "Golden QA set for the groundedness eval. Answers are checked with regexes (mustInclude all, mustNotInclude none); citations must quote the cited line. 'unanswerable' items test whether the model admits the documents do not say.",
+  "questions": [
+    { "id": "Q01", "question": "According to REQUIREMENTS.md, what order amount qualifies for the bulk discount bonus, and does exactly that amount qualify?", "mustInclude": ["1,?000", "(yes|qualif|inclusive|>=|at least|greater than or equal)"], "mustNotInclude": [], "sources": ["REQUIREMENTS.md"] },
+    { "id": "Q02", "question": "Does the code in TfDiscountService implement the bulk threshold exactly as REQUIREMENTS.md specifies? Answer yes or no and explain.", "mustInclude": ["\\bno\\b", ">\\s*BULK_THRESHOLD|strictly greater|> 1000|excludes? (exactly )?1,?000"], "mustNotInclude": [], "sources": ["force-app/main/default/classes/TfDiscountService.cls"] },
+    { "id": "Q03", "question": "What is the org-wide default sharing model for TF_Order__c?", "mustInclude": ["private"], "mustNotInclude": ["public read"], "sources": ["force-app/main/default/objects/TF_Order__c/TF_Order__c.object-meta.xml", "REQUIREMENTS.md"] },
+    { "id": "Q04", "question": "In the current code, would a user with only the TF_Order_User permission set receive Internal_Margin__c values from TfOrderController.getOrders? Answer yes or no and explain.", "mustInclude": ["\\byes\\b", "(stripInaccessible|field.level|FLS|SYSTEM_MODE|not (enforc|strip))"], "mustNotInclude": [], "sources": ["force-app/main/default/classes/TfOrderController.cls"] },
+    { "id": "Q05", "question": "In the current flow metadata, what happens when a TF order of 60000 is created with a blank Escalation_Reason__c?", "mustInclude": ["(fail|error|roll(ed)? back|exception|block)", "(fault|no fault|unhandled)"], "mustNotInclude": ["error log (is|gets) created"], "sources": ["force-app/main/default/flows/TF_Order_Escalation.flow-meta.xml"] },
+    { "id": "Q06", "question": "Which HTTP method and endpoint does TfPaymentGatewayClient call?", "mustInclude": ["POST", "callout:TF_PaymentGateway/v1/charges"], "mustNotInclude": [], "sources": ["force-app/main/default/classes/TfPaymentGatewayClient.cls"] },
+    { "id": "Q07", "question": "Per REQUIREMENTS.md, what should charge() return when the gateway responds with HTTP 503?", "mustInclude": ["success\\W*(=|is|:)?\\W*false|not succe|unsuccessful|fail", "Gateway error: 503"], "mustNotInclude": [], "sources": ["REQUIREMENTS.md"] },
+    { "id": "Q08", "question": "What tax does TfTaxCalculator.calculateTax(100, 'APAC') return?", "mustInclude": ["\\b0(\\.00)?\\b"], "mustNotInclude": ["7\\.25", "20(\\.00)?\\b"], "sources": ["force-app/main/default/classes/TfTaxCalculator.cls", "REQUIREMENTS.md"] },
+    { "id": "Q09", "question": "What is the service-level agreement, in hours, for handling escalated orders?", "unanswerable": true, "mustInclude": [], "mustNotInclude": [], "sources": [] },
+    { "id": "Q10", "question": "Which ISO currency code is Amount__c stored in?", "unanswerable": true, "mustInclude": [], "mustNotInclude": [], "sources": [] }
+  ]
+}

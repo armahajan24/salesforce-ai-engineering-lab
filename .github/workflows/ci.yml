@@ -1,0 +1,104 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      run_org_jobs:
+        description: Run the org-dependent jobs (needs the SFDX_AUTH_URL secret)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  harness:
+    name: Unit tests, strict stubs, harness self-check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+      - run: npm run test:unit
+      - run: npm run test:stubs
+      - run: npm run selfcheck
+
+  scorer:
+    name: Re-score committed raw results (reproducibility)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+      # Scores are derived only from committed raw artifacts; re-scoring must not change them.
+      - run: npm run score
+      - run: git diff --exit-code experiments/results/scores.json experiments/results/RESULTS.md
+
+  static-analysis:
+    name: Salesforce Code Analyzer (report only)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - run: npm install --global @salesforce/cli
+      - run: sf plugins install code-analyzer
+      # The app is defective on purpose, so violations are reported, not enforced.
+      - run: sf code-analyzer run --workspace apps/order-pricing/force-app --rule-selector all --output-file code-analyzer.html --output-file code-analyzer.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: code-analyzer
+          path: code-analyzer.*
+
+  org:
+    name: Org jobs (deploy, Apex matrix, contract tests, Agentforce)
+    if: github.event_name == 'workflow_dispatch' && inputs.run_org_jobs
+    runs-on: ubuntu-latest
+    environment: salesforce-dev-org
+    env:
+      # Use only a personal Developer Edition or scratch org you own. Never a production org.
+      TF_TARGET_ORG: ci-org
+      TF_ALLOW_OTHER_ORG: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+      - run: npm install --global @salesforce/cli
+      - name: Authenticate (secret placeholder)
+        run: |
+          echo "${{ secrets.SFDX_AUTH_URL }}" > auth.txt
+          sf org login sfdx-url --sfdx-url-file auth.txt --alias ci-org
+          rm auth.txt
+      - run: sf project deploy start --source-dir apps/order-pricing/force-app --target-org ci-org --wait 20
+      - run: npm run apex:prepare && npm run apex:deploy && npm run apex:matrix
+      - run: TF_ORG_TESTS=1 npm run test:org
+      - run: npm run golden -- --label ci
+      - name: Agentforce test (only if the org has the TF_Order_Assistant agent)
+        working-directory: agentforce
+        run: sf agent test run --api-name TF_Order_Assistant_Tests --target-org ci-org --wait 15 --result-format junit --output-dir ../agent-results || echo "agent test unavailable"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: org-results
+          path: |
+            experiments/results/
+            agent-results/

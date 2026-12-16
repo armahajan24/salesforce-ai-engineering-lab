@@ -1,0 +1,33 @@
+{
+  "name": "salesforce-ai-testing-framework",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Reproducible framework for measuring AI-generated Salesforce tests against planted, catalogued defects.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "npm run test:unit && npm run test:stubs && npm run selfcheck",
+    "test:unit": "node --test framework/test/*.test.mjs",
+    "test:stubs": "sfdx-lwc-jest --config jest.config.cjs",
+    "test:org": "node --test framework/integration/*.test.mjs",
+    "test:e2e": "playwright test --config e2e/playwright.config.mjs",
+    "selfcheck": "node framework/selfcheck.mjs",
+    "validate:manifest": "node framework/lib/variants.mjs",
+    "lint:flow": "node framework/flow-lint/flow-lint.mjs apps/order-pricing/force-app/main/default/flows",
+    "mutants": "node framework/mutation/generate-mutants.mjs",
+    "experiment": "node experiments/run-experiment.mjs",
+    "apex:prepare": "node framework/apex/prepare-suites.mjs --include-reference",
+    "apex:deploy": "node framework/apex/deploy-suites.mjs",
+    "apex:matrix": "node framework/apex/run-matrix.mjs",
+    "jest:matrix": "node framework/jest/run-matrix.mjs",
+    "golden": "node evals/golden/run-golden.mjs",
+    "score": "node framework/scorer/score.mjs && node framework/scorer/report.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@salesforce/sfdx-lwc-jest": "^7.0.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

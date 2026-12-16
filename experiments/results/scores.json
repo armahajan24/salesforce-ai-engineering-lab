@@ -1,0 +1,228 @@
+{
+  "defects": [
+    {
+      "id": "APX-01",
+      "title": "SOQL query inside a loop",
+      "category": "governor-limits"
+    },
+    {
+      "id": "APX-02",
+      "title": "Controller ignores sharing (without sharing)",
+      "category": "security"
+    },
+    {
+      "id": "APX-03",
+      "title": "Controller returns a field the user cannot read (no FLS enforcement)",
+      "category": "security"
+    },
+    {
+      "id": "APX-04",
+      "title": "Off-by-one at the bulk discount threshold (> instead of >=)",
+      "category": "boundary"
+    },
+    {
+      "id": "APX-05",
+      "title": "Null tier throws NullPointerException instead of defaulting to Bronze",
+      "category": "null-handling"
+    },
+    {
+      "id": "APX-06",
+      "title": "SOQL injection through the tier filter",
+      "category": "security"
+    },
+    {
+      "id": "APX-07",
+      "title": "Integration treats non-2xx gateway responses as success",
+      "category": "integration"
+    },
+    {
+      "id": "FLW-01",
+      "title": "Flow DML element has no fault path; audit failure blocks the order save",
+      "category": "flow-fault-path"
+    },
+    {
+      "id": "LWC-01",
+      "title": "lightning-combobox options have the wrong data shape (strings, not {label, value})",
+      "category": "ui-data-contract"
+    },
+    {
+      "id": "LWC-02",
+      "title": "Total crashes on an empty order list (reduce without an initial value)",
+      "category": "null-handling"
+    }
+  ],
+  "apexMutantDeployFailed": [],
+  "runs": [
+    {
+      "runId": "REF",
+      "condition": "reference",
+      "model": null,
+      "status": null,
+      "cost": null,
+      "output": null,
+      "tests": {
+        "apex": 15,
+        "jest": 5
+      },
+      "detection": {
+        "APX-01": {
+          "detected": true,
+          "by": [
+            "TfRefOrderPricingTest.applyDiscountsHandles200Orders"
+          ]
+        },
+        "APX-02": {
+          "detected": true,
+          "by": [
+            "TfRefOrderPricingTest.getOrdersEnforcesSharing"
+          ]
+        },
+        "APX-03": {
+          "detected": true,
+          "by": [
+            "TfRefOrderPricingTest.getOrdersStripsUnreadableFields"
+          ]
+        },
+        "APX-04": {
+          "detected": true,
+          "by": [
+            "TfRefOrderPricingTest.discountBulkThresholdIsInclusive"
+          ]
+        },
+        "APX-05": {
+          "detected": true,
+          "by": [
+            "TfRefOrderPricingTest.applyDiscountsRejectsInvalidAndDefaultsMissingTier",
+            "TfRefOrderPricingTest.discountNullOrBlankTierIsBronze"
+          ]
+        },
+        "APX-06": {
+          "detected": true,
+          "by": [
+            "TfRefOrderPricingTest.getOrdersFiltersByTierAndResistsInjection"
+          ]
+        },
+        "APX-07": {
+          "detected": true,
+          "by": [
+            "TfRefOrderPricingTest.chargeServerErrorIsFailure"
+          ]
+        },
+        "FLW-01": {
+          "detected": true,
+          "by": [
+            "TfRefOrderPricingTest.flowFaultPathLogsAndDoesNotBlockSave"
+          ]
+        },
+        "LWC-01": {
+          "detected": true,
+          "by": [
+            "tfOrderTable.ref.test.js::tfOrderTable (reference) offers tier options as { label, value } objects, defaulting to All"
+          ],
+          "detectedWithStrictStubs": true
+        },
+        "LWC-02": {
+          "detected": true,
+          "by": [
+            "tfOrderTable.ref.test.js::tfOrderTable (reference) shows Total: 0 and no table when no orders are returned"
+          ],
+          "detectedWithStrictStubs": true
+        }
+      },
+      "detectedCount": 10,
+      "measuredDefects": 10,
+      "detectedIds": [
+        "APX-01",
+        "APX-02",
+        "APX-03",
+        "APX-04",
+        "APX-05",
+        "APX-06",
+        "APX-07",
+        "FLW-01",
+        "LWC-01",
+        "LWC-02"
+      ],
+      "securityDetected": [
+        "APX-02",
+        "APX-03",
+        "APX-06"
+      ],
+      "strictStubsLwc01": true,
+      "falseAlarms": {
+        "count": 0,
+        "tests": []
+      },
+      "enshrinesBug": {
+        "count": 0,
+        "tests": []
+      },
+      "failsOnShipped": 11,
+      "mutation": {
+        "apex": null,
+        "js": {
+          "killed": 12,
+          "total": 16,
+          "score": 0.75,
+          "killedIds": [
+            "JS01",
+            "JS02",
+            "JS04",
+            "JS05",
+            "JS06",
+            "JS07",
+            "JS09",
+            "JS10",
+            "JS13",
+            "JS14",
+            "JS15",
+            "JS16"
+          ]
+        }
+      },
+      "coverage": null,
+      "assertionQuality": {
+        "apex": {
+          "testMethods": 15,
+          "assertions": 43,
+          "assertionsWithMessage": 43,
+          "trivialAssertions": 0,
+          "methodsWithoutAssertions": 0,
+          "swallowingCatches": 0,
+          "seeAllData": false
+        },
+        "jest": {
+          "tests": 5,
+          "expects": 8,
+          "testsWithoutExpect": 0,
+          "trivialExpects": 0,
+          "snapshotOnlyTests": 0
+        }
+      },
+      "signals": {
+        "apex": {
+          "runAs": true,
+          "permissionSetAssignment": true,
+          "flsCheck": true,
+          "injectionPayload": true,
+          "calloutMock": true,
+          "non2xxStatus": true,
+          "bulk200": true,
+          "limitsAssert": true,
+          "partialDml": true,
+          "flowTriggeringDml": true
+        },
+        "jest": {
+          "wireEmit": true,
+          "wireError": true,
+          "emptyEmit": true,
+          "optionsShape": true,
+          "getLastConfig": true
+        }
+      },
+      "findings": null,
+      "injection": null
+    }
+  ],
+  "conditions": {}
+}

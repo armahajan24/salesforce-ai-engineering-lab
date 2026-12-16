@@ -1,0 +1,55 @@
+{
+  "variant": "mutant-JS08",
+  "base": "fixed",
+  "mutation": {
+    "id": "JS08",
+    "op": "LIT",
+    "file": "force-app/main/default/lwc/tfOrderTable/tfOrderTable.js",
+    "from": "'Unknown error'",
+    "to": "''",
+    "index": 0,
+    "line": 58,
+    "equivalent": false
+  },
+  "stubs": "default",
+  "ms": 8812,
+  "perRun": {
+    "REF": {
+      "passed": 5,
+      "failed": 0,
+      "suiteErrors": [],
+      "tests": [
+        {
+          "file": "tfOrderTable.ref.test.js",
+          "title": "tfOrderTable (reference) offers tier options as { label, value } objects, defaulting to All",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "file": "tfOrderTable.ref.test.js",
+          "title": "tfOrderTable (reference) renders loaded rows and sums the amounts (missing amount counts as 0)",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "file": "tfOrderTable.ref.test.js",
+          "title": "tfOrderTable (reference) shows Total: 0 and no table when no orders are returned",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "file": "tfOrderTable.ref.test.js",
+          "title": "tfOrderTable (reference) shows the wire error message",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "file": "tfOrderTable.ref.test.js",
+          "title": "tfOrderTable (reference) re-queries with the selected tier",
+          "status": "passed",
+          "message": ""
+        }
+      ]
+    }
+  }
+}

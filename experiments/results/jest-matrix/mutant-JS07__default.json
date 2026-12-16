@@ -1,0 +1,55 @@
+{
+  "variant": "mutant-JS07",
+  "base": "fixed",
+  "mutation": {
+    "id": "JS07",
+    "op": "LIT",
+    "file": "force-app/main/default/lwc/tfOrderTable/tfOrderTable.js",
+    "from": "value: ''",
+    "to": "value: 'All'",
+    "index": 0,
+    "line": 35,
+    "equivalent": false
+  },
+  "stubs": "default",
+  "ms": 7884,
+  "perRun": {
+    "REF": {
+      "passed": 4,
+      "failed": 1,
+      "suiteErrors": [],
+      "tests": [
+        {
+          "file": "tfOrderTable.ref.test.js",
+          "title": "tfOrderTable (reference) offers tier options as { label, value } objects, defaulting to All",
+          "status": "failed",
+          "message": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 1\n+ Received  + 1\n\n@@ -1,9 +1,9 @@\n  Array [\n    Object {\n      \"label\": \"All\",\n-     \"value\": \"\",\n+     \"value\": \"All\",\n    },\n    Object {\n      \"label\": \"Bronze\",\n      \"value\": \"Bronze\",\n    },\n    at Object.toEqual (<repo"
+        },
+        {
+          "file": "tfOrderTable.ref.test.js",
+          "title": "tfOrderTable (reference) renders loaded rows and sums the amounts (missing amount counts as 0)",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "file": "tfOrderTable.ref.test.js",
+          "title": "tfOrderTable (reference) shows Total: 0 and no table when no orders are returned",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "file": "tfOrderTable.ref.test.js",
+          "title": "tfOrderTable (reference) shows the wire error message",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "file": "tfOrderTable.ref.test.js",
+          "title": "tfOrderTable (reference) re-queries with the selected tier",
+          "status": "passed",
+          "message": ""
+        }
+      ]
+    }
+  }
+}

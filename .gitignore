@@ -1,0 +1,16 @@
+node_modules/
+.sf/
+.sfdx/
+.work/
+coverage/
+*.log
+.env
+.env.*
+playwright/.auth/
+test-results/
+playwright-report/
+# Retrieved agent metadata contains org-specific identifiers (bot user); regenerate with `sf agent create --spec`.
+agentforce/force-app/main/default/aiAgents/
+agentforce/force-app/main/default/aiAgentDefinitionVersions/
+.agent-create.json
+.deploy-shipped.json

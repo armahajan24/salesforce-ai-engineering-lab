@@ -1,0 +1,162 @@
+[
+  {
+    "id": "JS01",
+    "op": "ROR",
+    "file": "force-app/main/default/lwc/tfOrderTable/tfOrderTable.js",
+    "from": " > 0",
+    "to": " >= 0",
+    "index": 0,
+    "line": 47,
+    "equivalent": false
+  },
+  {
+    "id": "JS02",
+    "op": "LCR",
+    "file": "force-app/main/default/lwc/tfOrderTable/tfOrderTable.js",
+    "from": " && ",
+    "to": " || ",
+    "index": 0,
+    "line": 47,
+    "equivalent": false
+  },
+  {
+    "id": "JS03",
+    "op": "LCR",
+    "file": "force-app/main/default/lwc/tfOrderTable/tfOrderTable.js",
+    "from": " && ",
+    "to": " || ",
+    "index": 1,
+    "line": 58,
+    "equivalent": false
+  },
+  {
+    "id": "JS04",
+    "op": "LCR",
+    "file": "force-app/main/default/lwc/tfOrderTable/tfOrderTable.js",
+    "from": " || ",
+    "to": " && ",
+    "index": 0,
+    "line": 51,
+    "equivalent": false
+  },
+  {
+    "id": "JS05",
+    "op": "AOR",
+    "file": "force-app/main/default/lwc/tfOrderTable/tfOrderTable.js",
+    "from": "a + b",
+    "to": "a - b",
+    "index": 0,
+    "line": 51,
+    "equivalent": false
+  },
+  {
+    "id": "JS06",
+    "op": "LIT",
+    "file": "force-app/main/default/lwc/tfOrderTable/tfOrderTable.js",
+    "from": ", 0)",
+    "to": ", 1)",
+    "index": 0,
+    "line": 51,
+    "equivalent": false
+  },
+  {
+    "id": "JS07",
+    "op": "LIT",
+    "file": "force-app/main/default/lwc/tfOrderTable/tfOrderTable.js",
+    "from": "value: ''",
+    "to": "value: 'All'",
+    "index": 0,
+    "line": 35,
+    "equivalent": false
+  },
+  {
+    "id": "JS08",
+    "op": "LIT",
+    "file": "force-app/main/default/lwc/tfOrderTable/tfOrderTable.js",
+    "from": "'Unknown error'",
+    "to": "''",
+    "index": 0,
+    "line": 58,
+    "equivalent": false
+  },
+  {
+    "id": "JS09",
+    "op": "NEG",
+    "file": "force-app/main/default/lwc/tfOrderTable/tfOrderTable.js",
+    "from": "if (!this.error)",
+    "to": "if (this.error)",
+    "index": 0,
+    "line": 55,
+    "equivalent": false
+  },
+  {
+    "id": "JS10",
+    "op": "RET",
+    "file": "force-app/main/default/lwc/tfOrderTable/tfOrderTable.js",
+    "from": "return Array.isArray(this.orders);",
+    "to": "return true;",
+    "index": 0,
+    "line": 43,
+    "equivalent": false
+  },
+  {
+    "id": "JS11",
+    "op": "STM",
+    "file": "force-app/main/default/lwc/tfOrderTable/tfOrderTable.js",
+    "from": "this.error = undefined;",
+    "to": "",
+    "index": 0,
+    "line": 26,
+    "equivalent": false
+  },
+  {
+    "id": "JS12",
+    "op": "STM",
+    "file": "force-app/main/default/lwc/tfOrderTable/tfOrderTable.js",
+    "from": "this.orders = undefined;",
+    "to": "",
+    "index": 0,
+    "line": 28,
+    "equivalent": false
+  },
+  {
+    "id": "JS13",
+    "op": "VAL",
+    "file": "force-app/main/default/lwc/tfOrderTable/tfOrderTable.js",
+    "from": "event.detail.value",
+    "to": "event.detail",
+    "index": 0,
+    "line": 62,
+    "equivalent": false
+  },
+  {
+    "id": "JS14",
+    "op": "VAL",
+    "file": "force-app/main/default/lwc/tfOrderTable/tfOrderTable.js",
+    "from": "{ label: 'Gold', value: 'Gold' }",
+    "to": "{ label: 'Gold', value: 'gold' }",
+    "index": 0,
+    "line": 38,
+    "equivalent": false
+  },
+  {
+    "id": "JS15",
+    "op": "LIT",
+    "file": "force-app/main/default/lwc/tfOrderTable/tfOrderTable.js",
+    "from": "o.Amount__c || 0",
+    "to": "o.Amount__c",
+    "index": 0,
+    "line": 51,
+    "equivalent": false
+  },
+  {
+    "id": "JS16",
+    "op": "RET",
+    "file": "force-app/main/default/lwc/tfOrderTable/tfOrderTable.js",
+    "from": ".reduce((a, b) => a + b, 0)",
+    "to": ".length",
+    "index": 0,
+    "line": 51,
+    "equivalent": false
+  }
+]

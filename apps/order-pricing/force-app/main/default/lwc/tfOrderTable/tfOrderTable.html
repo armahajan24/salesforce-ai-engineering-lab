@@ -1,0 +1,27 @@
+<template>
+    <lightning-card title="TF Orders" icon-name="custom:custom17">
+        <div class="slds-p-horizontal_small">
+            <lightning-combobox
+                name="tier"
+                label="Customer tier"
+                value={selectedTier}
+                options={tierOptions}
+                onchange={handleTierChange}
+            ></lightning-combobox>
+            <template lwc:if={errorMessage}>
+                <p class="slds-text-color_error error-message">{errorMessage}</p>
+            </template>
+            <template lwc:if={hasOrders}>
+                <lightning-datatable
+                    key-field="Id"
+                    data={orders}
+                    columns={columns}
+                    hide-checkbox-column
+                ></lightning-datatable>
+            </template>
+            <template lwc:if={isLoaded}>
+                <p class="total">Total: {totalAmount}</p>
+            </template>
+        </div>
+    </lightning-card>
+</template>

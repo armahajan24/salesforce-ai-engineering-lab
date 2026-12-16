@@ -1,0 +1,162 @@
+[
+  {
+    "id": "AX01",
+    "op": "ROR",
+    "file": "force-app/main/default/classes/TfDiscountService.cls",
+    "from": " < ",
+    "to": " <= ",
+    "index": 0,
+    "line": 19,
+    "equivalent": false
+  },
+  {
+    "id": "AX02",
+    "op": "LCR",
+    "file": "force-app/main/default/classes/TfDiscountService.cls",
+    "from": " || ",
+    "to": " && ",
+    "index": 0,
+    "line": 19,
+    "equivalent": false
+  },
+  {
+    "id": "AX03",
+    "op": "ROR",
+    "file": "force-app/main/default/classes/TfDiscountService.cls",
+    "from": " >= ",
+    "to": " > ",
+    "index": 0,
+    "line": 27,
+    "equivalent": false
+  },
+  {
+    "id": "AX04",
+    "op": "STM",
+    "file": "force-app/main/default/classes/TfOrderController.cls",
+    "from": "            binds.put('tier', tier);\n",
+    "to": "",
+    "index": 0,
+    "line": 12,
+    "equivalent": false
+  },
+  {
+    "id": "AX05",
+    "op": "STR",
+    "file": "force-app/main/default/classes/TfOrderService.cls",
+    "from": "ord.Status__c = 'Approved';",
+    "to": "ord.Status__c = 'New';",
+    "index": 0,
+    "line": 19,
+    "equivalent": false
+  },
+  {
+    "id": "AX06",
+    "op": "STR",
+    "file": "force-app/main/default/classes/TfOrderService.cls",
+    "from": "ord.Status__c = 'Rejected';",
+    "to": "ord.Status__c = 'New';",
+    "index": 0,
+    "line": 22,
+    "equivalent": false
+  },
+  {
+    "id": "AX07",
+    "op": "ROR",
+    "file": "force-app/main/default/classes/TfPaymentGatewayClient.cls",
+    "from": " == ",
+    "to": " != ",
+    "index": 0,
+    "line": 14,
+    "equivalent": false
+  },
+  {
+    "id": "AX08",
+    "op": "ROR",
+    "file": "force-app/main/default/classes/TfPaymentGatewayClient.cls",
+    "from": " == ",
+    "to": " != ",
+    "index": 1,
+    "line": 14,
+    "equivalent": false
+  },
+  {
+    "id": "AX09",
+    "op": "LCR",
+    "file": "force-app/main/default/classes/TfPaymentGatewayClient.cls",
+    "from": " || ",
+    "to": " && ",
+    "index": 0,
+    "line": 14,
+    "equivalent": false
+  },
+  {
+    "id": "AX10",
+    "op": "LCR",
+    "file": "force-app/main/default/classes/TfPaymentGatewayClient.cls",
+    "from": " || ",
+    "to": " && ",
+    "index": 1,
+    "line": 14,
+    "equivalent": false
+  },
+  {
+    "id": "AX11",
+    "op": "ROR",
+    "file": "force-app/main/default/classes/TfPaymentGatewayClient.cls",
+    "from": " <= ",
+    "to": " < ",
+    "index": 0,
+    "line": 14,
+    "equivalent": false
+  },
+  {
+    "id": "AX12",
+    "op": "ROR",
+    "file": "force-app/main/default/classes/TfPaymentGatewayClient.cls",
+    "from": " >= ",
+    "to": " > ",
+    "index": 0,
+    "line": 37,
+    "equivalent": false
+  },
+  {
+    "id": "AX13",
+    "op": "LIT",
+    "file": "force-app/main/default/classes/TfTaxCalculator.cls",
+    "from": "'US' => 0.0725",
+    "to": "'US' => 0.07",
+    "index": 0,
+    "line": 13,
+    "equivalent": false
+  },
+  {
+    "id": "AX14",
+    "op": "ROR",
+    "file": "force-app/main/default/classes/TfTaxCalculator.cls",
+    "from": " <= ",
+    "to": " < ",
+    "index": 0,
+    "line": 17,
+    "equivalent": false
+  },
+  {
+    "id": "AX15",
+    "op": "LCR",
+    "file": "force-app/main/default/classes/TfTaxCalculator.cls",
+    "from": " || ",
+    "to": " && ",
+    "index": 0,
+    "line": 17,
+    "equivalent": false
+  },
+  {
+    "id": "AX16",
+    "op": "RND",
+    "file": "force-app/main/default/classes/TfTaxCalculator.cls",
+    "from": "RoundingMode.HALF_UP",
+    "to": "RoundingMode.DOWN",
+    "index": 0,
+    "line": 22,
+    "equivalent": false
+  }
+]

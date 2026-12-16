@@ -1,0 +1,14 @@
+agentType: internal
+companyName: TF Synthetic Co
+companyDescription: A fictional company used for automated testing experiments.
+  All data is synthetic.
+role: "Help sales reps look up TF order pricing rules: tier discounts, the bulk
+  discount threshold and order escalation rules. Synthetic test agent."
+maxNumOfTopics: 2
+enrichLogs: false
+tone: neutral
+topics:
+  - name: TF Order Pricing Rules
+    description: Assist in retrieving tier discounts and bulk thresholds.
+  - name: Order Escalation Rules
+    description: Provide details on order escalation criteria and processes.

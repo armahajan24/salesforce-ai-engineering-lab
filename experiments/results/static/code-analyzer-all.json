@@ -1,0 +1,1026 @@
+{
+  "runDir": "C:\\salesforce-ai-testing-framework\\",
+  "violationCounts": {
+    "total": 43,
+    "sev1": 0,
+    "sev2": 9,
+    "sev3": 21,
+    "sev4": 11,
+    "sev5": 2
+  },
+  "versions": {
+    "code-analyzer": "0.53.0",
+    "retire-js": "0.39.0",
+    "regex": "0.40.0",
+    "eslint": "0.47.0",
+    "pmd": "0.46.0",
+    "cpd": "0.46.0",
+    "flow": "0.41.0",
+    "sfge": "0.25.0"
+  },
+  "violations": [
+    {
+      "rule": "sort-keys",
+      "engine": "eslint",
+      "severity": 3,
+      "tags": [
+        "BestPractices",
+        "JavaScript",
+        "TypeScript"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "apps\\order-pricing\\force-app\\main\\default\\lwc\\tfOrderTable\\tfOrderTable.js",
+          "startLine": 5,
+          "startColumn": 23,
+          "endLine": 5,
+          "endColumn": 32
+        }
+      ],
+      "message": "Expected object keys to be in ascending order. 'fieldName' should be before 'label'.",
+      "resources": [
+        "https://eslint.org/docs/latest/rules/sort-keys"
+      ]
+    },
+    {
+      "rule": "sort-keys",
+      "engine": "eslint",
+      "severity": 3,
+      "tags": [
+        "BestPractices",
+        "JavaScript",
+        "TypeScript"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "apps\\order-pricing\\force-app\\main\\default\\lwc\\tfOrderTable\\tfOrderTable.js",
+          "startLine": 6,
+          "startColumn": 22,
+          "endLine": 6,
+          "endColumn": 31
+        }
+      ],
+      "message": "Expected object keys to be in ascending order. 'fieldName' should be before 'label'.",
+      "resources": [
+        "https://eslint.org/docs/latest/rules/sort-keys"
+      ]
+    },
+    {
+      "rule": "sort-keys",
+      "engine": "eslint",
+      "severity": 3,
+      "tags": [
+        "BestPractices",
+        "JavaScript",
+        "TypeScript"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "apps\\order-pricing\\force-app\\main\\default\\lwc\\tfOrderTable\\tfOrderTable.js",
+          "startLine": 7,
+          "startColumn": 24,
+          "endLine": 7,
+          "endColumn": 33
+        }
+      ],
+      "message": "Expected object keys to be in ascending order. 'fieldName' should be before 'label'.",
+      "resources": [
+        "https://eslint.org/docs/latest/rules/sort-keys"
+      ]
+    },
+    {
+      "rule": "sort-keys",
+      "engine": "eslint",
+      "severity": 3,
+      "tags": [
+        "BestPractices",
+        "JavaScript",
+        "TypeScript"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "apps\\order-pricing\\force-app\\main\\default\\lwc\\tfOrderTable\\tfOrderTable.js",
+          "startLine": 8,
+          "startColumn": 28,
+          "endLine": 8,
+          "endColumn": 37
+        }
+      ],
+      "message": "Expected object keys to be in ascending order. 'fieldName' should be before 'label'.",
+      "resources": [
+        "https://eslint.org/docs/latest/rules/sort-keys"
+      ]
+    },
+    {
+      "rule": "sort-keys",
+      "engine": "eslint",
+      "severity": 3,
+      "tags": [
+        "BestPractices",
+        "JavaScript",
+        "TypeScript"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "apps\\order-pricing\\force-app\\main\\default\\lwc\\tfOrderTable\\tfOrderTable.js",
+          "startLine": 9,
+          "startColumn": 24,
+          "endLine": 9,
+          "endColumn": 33
+        }
+      ],
+      "message": "Expected object keys to be in ascending order. 'fieldName' should be before 'label'.",
+      "resources": [
+        "https://eslint.org/docs/latest/rules/sort-keys"
+      ]
+    },
+    {
+      "rule": "no-undefined",
+      "engine": "eslint",
+      "severity": 3,
+      "tags": [
+        "BestPractices",
+        "JavaScript",
+        "TypeScript"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "apps\\order-pricing\\force-app\\main\\default\\lwc\\tfOrderTable\\tfOrderTable.js",
+          "startLine": 26,
+          "startColumn": 26,
+          "endLine": 26,
+          "endColumn": 35
+        }
+      ],
+      "message": "Unexpected use of undefined.",
+      "resources": [
+        "https://eslint.org/docs/latest/rules/no-undefined"
+      ]
+    },
+    {
+      "rule": "no-undefined",
+      "engine": "eslint",
+      "severity": 3,
+      "tags": [
+        "BestPractices",
+        "JavaScript",
+        "TypeScript"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "apps\\order-pricing\\force-app\\main\\default\\lwc\\tfOrderTable\\tfOrderTable.js",
+          "startLine": 28,
+          "startColumn": 27,
+          "endLine": 28,
+          "endColumn": 36
+        }
+      ],
+      "message": "Unexpected use of undefined.",
+      "resources": [
+        "https://eslint.org/docs/latest/rules/no-undefined"
+      ]
+    },
+    {
+      "rule": "class-methods-use-this",
+      "engine": "eslint",
+      "severity": 3,
+      "tags": [
+        "BestPractices",
+        "JavaScript"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "apps\\order-pricing\\force-app\\main\\default\\lwc\\tfOrderTable\\tfOrderTable.js",
+          "startLine": 33,
+          "startColumn": 5,
+          "endLine": 33,
+          "endColumn": 20
+        }
+      ],
+      "message": "Expected 'this' to be used by class getter 'tierOptions'.",
+      "resources": [
+        "https://eslint.org/docs/latest/rules/class-methods-use-this"
+      ]
+    },
+    {
+      "rule": "no-magic-numbers",
+      "engine": "eslint",
+      "severity": 3,
+      "tags": [
+        "BestPractices",
+        "JavaScript"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "apps\\order-pricing\\force-app\\main\\default\\lwc\\tfOrderTable\\tfOrderTable.js",
+          "startLine": 42,
+          "startColumn": 54,
+          "endLine": 42,
+          "endColumn": 55
+        }
+      ],
+      "message": "No magic number: 0.",
+      "resources": [
+        "https://eslint.org/docs/latest/rules/no-magic-numbers"
+      ]
+    },
+    {
+      "rule": "id-length",
+      "engine": "eslint",
+      "severity": 3,
+      "tags": [
+        "BestPractices",
+        "JavaScript",
+        "TypeScript"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "apps\\order-pricing\\force-app\\main\\default\\lwc\\tfOrderTable\\tfOrderTable.js",
+          "startLine": 46,
+          "startColumn": 33,
+          "endLine": 46,
+          "endColumn": 34
+        }
+      ],
+      "message": "Identifier name 'o' is too short (< 2).",
+      "resources": [
+        "https://eslint.org/docs/latest/rules/id-length"
+      ]
+    },
+    {
+      "rule": "no-magic-numbers",
+      "engine": "eslint",
+      "severity": 3,
+      "tags": [
+        "BestPractices",
+        "JavaScript"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "apps\\order-pricing\\force-app\\main\\default\\lwc\\tfOrderTable\\tfOrderTable.js",
+          "startLine": 46,
+          "startColumn": 54,
+          "endLine": 46,
+          "endColumn": 55
+        }
+      ],
+      "message": "No magic number: 0.",
+      "resources": [
+        "https://eslint.org/docs/latest/rules/no-magic-numbers"
+      ]
+    },
+    {
+      "rule": "id-length",
+      "engine": "eslint",
+      "severity": 3,
+      "tags": [
+        "BestPractices",
+        "JavaScript",
+        "TypeScript"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "apps\\order-pricing\\force-app\\main\\default\\lwc\\tfOrderTable\\tfOrderTable.js",
+          "startLine": 46,
+          "startColumn": 65,
+          "endLine": 46,
+          "endColumn": 66
+        }
+      ],
+      "message": "Identifier name 'a' is too short (< 2).",
+      "resources": [
+        "https://eslint.org/docs/latest/rules/id-length"
+      ]
+    },
+    {
+      "rule": "id-length",
+      "engine": "eslint",
+      "severity": 3,
+      "tags": [
+        "BestPractices",
+        "JavaScript",
+        "TypeScript"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "apps\\order-pricing\\force-app\\main\\default\\lwc\\tfOrderTable\\tfOrderTable.js",
+          "startLine": 46,
+          "startColumn": 68,
+          "endLine": 46,
+          "endColumn": 69
+        }
+      ],
+      "message": "Identifier name 'b' is too short (< 2).",
+      "resources": [
+        "https://eslint.org/docs/latest/rules/id-length"
+      ]
+    },
+    {
+      "rule": "no-undefined",
+      "engine": "eslint",
+      "severity": 3,
+      "tags": [
+        "BestPractices",
+        "JavaScript",
+        "TypeScript"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "apps\\order-pricing\\force-app\\main\\default\\lwc\\tfOrderTable\\tfOrderTable.js",
+          "startLine": 51,
+          "startColumn": 20,
+          "endLine": 51,
+          "endColumn": 29
+        }
+      ],
+      "message": "Unexpected use of undefined.",
+      "resources": [
+        "https://eslint.org/docs/latest/rules/no-undefined"
+      ]
+    },
+    {
+      "rule": "no-ternary",
+      "engine": "eslint",
+      "severity": 3,
+      "tags": [
+        "BestPractices",
+        "JavaScript",
+        "TypeScript"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "apps\\order-pricing\\force-app\\main\\default\\lwc\\tfOrderTable\\tfOrderTable.js",
+          "startLine": 53,
+          "startColumn": 16,
+          "endLine": 53,
+          "endColumn": 102
+        }
+      ],
+      "message": "Ternary operator used.",
+      "resources": [
+        "https://eslint.org/docs/latest/rules/no-ternary"
+      ]
+    },
+    {
+      "rule": "ApexDoc",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "Documentation",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "apps\\order-pricing\\force-app\\main\\default\\classes\\TfDiscountService.cls",
+          "startLine": 6,
+          "startColumn": 12,
+          "endLine": 6,
+          "endColumn": 56
+        }
+      ],
+      "message": "Missing ApexDoc comment",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_documentation.html#apexdoc"
+      ]
+    },
+    {
+      "rule": "FieldDeclarationsShouldBeAtStart",
+      "engine": "pmd",
+      "severity": 3,
+      "tags": [
+        "Recommended",
+        "CodeStyle",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "apps\\order-pricing\\force-app\\main\\default\\classes\\TfDiscountService.cls",
+          "startLine": 8,
+          "startColumn": 33,
+          "endLine": 8,
+          "endColumn": 54
+        }
+      ],
+      "message": "Field declaration for 'BULK_THRESHOLD' should be before method declarations in its class",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_codestyle.html#fielddeclarationsshouldbeatstart"
+      ]
+    },
+    {
+      "rule": "FieldDeclarationsShouldBeAtStart",
+      "engine": "pmd",
+      "severity": 3,
+      "tags": [
+        "Recommended",
+        "CodeStyle",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "apps\\order-pricing\\force-app\\main\\default\\classes\\TfDiscountService.cls",
+          "startLine": 9,
+          "startColumn": 33,
+          "endLine": 9,
+          "endColumn": 51
+        }
+      ],
+      "message": "Field declaration for 'BULK_BONUS_PCT' should be before method declarations in its class",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_codestyle.html#fielddeclarationsshouldbeatstart"
+      ]
+    },
+    {
+      "rule": "FieldDeclarationsShouldBeAtStart",
+      "engine": "pmd",
+      "severity": 3,
+      "tags": [
+        "Recommended",
+        "CodeStyle",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "apps\\order-pricing\\force-app\\main\\default\\classes\\TfDiscountService.cls",
+          "startLine": 10,
+          "startColumn": 33,
+          "endLine": 10,
+          "endColumn": 54
+        }
+      ],
+      "message": "Field declaration for 'MAX_DISCOUNT_PCT' should be before method declarations in its class",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_codestyle.html#fielddeclarationsshouldbeatstart"
+      ]
+    },
+    {
+      "rule": "FieldDeclarationsShouldBeAtStart",
+      "engine": "pmd",
+      "severity": 3,
+      "tags": [
+        "Recommended",
+        "CodeStyle",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "apps\\order-pricing\\force-app\\main\\default\\classes\\TfDiscountService.cls",
+          "startLine": 12,
+          "startColumn": 47,
+          "endLine": 16,
+          "endColumn": 6
+        }
+      ],
+      "message": "Field declaration for 'TIER_PCT' should be before method declarations in its class",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_codestyle.html#fielddeclarationsshouldbeatstart"
+      ]
+    },
+    {
+      "rule": "ApexDoc",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "Documentation",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "apps\\order-pricing\\force-app\\main\\default\\classes\\TfDiscountService.cls",
+          "startLine": 18,
+          "startColumn": 19,
+          "endLine": 31,
+          "endColumn": 6
+        }
+      ],
+      "message": "Missing ApexDoc comment",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_documentation.html#apexdoc"
+      ]
+    },
+    {
+      "rule": "ApexDoc",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "Documentation",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "apps\\order-pricing\\force-app\\main\\default\\classes\\TfOrderController.cls",
+          "startLine": 7,
+          "startColumn": 19,
+          "endLine": 16,
+          "endColumn": 6
+        }
+      ],
+      "message": "Missing ApexDoc comment",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_documentation.html#apexdoc"
+      ]
+    },
+    {
+      "rule": "ApexDoc",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "Documentation",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "apps\\order-pricing\\force-app\\main\\default\\classes\\TfOrderService.cls",
+          "startLine": 5,
+          "startColumn": 19,
+          "endLine": 15,
+          "endColumn": 6
+        }
+      ],
+      "message": "Missing ApexDoc comment",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_documentation.html#apexdoc"
+      ]
+    },
+    {
+      "rule": "OperationWithLimitsInLoop",
+      "engine": "pmd",
+      "severity": 3,
+      "tags": [
+        "Recommended",
+        "Performance",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "apps\\order-pricing\\force-app\\main\\default\\classes\\TfOrderService.cls",
+          "startLine": 11,
+          "startColumn": 31,
+          "endLine": 11,
+          "endColumn": 119
+        }
+      ],
+      "message": "Avoid operations in loops that may hit governor limits",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_performance.html#operationwithlimitsinloop"
+      ]
+    },
+    {
+      "rule": "ApexCRUDViolation",
+      "engine": "pmd",
+      "severity": 2,
+      "tags": [
+        "Recommended",
+        "Security",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "apps\\order-pricing\\force-app\\main\\default\\classes\\TfOrderService.cls",
+          "startLine": 11,
+          "startColumn": 31,
+          "endLine": 11,
+          "endColumn": 119
+        }
+      ],
+      "message": "Validate CRUD permission before SOQL/DML operation or enforce user mode",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_security.html#apexcrudviolation"
+      ]
+    },
+    {
+      "rule": "ApexCRUDViolation",
+      "engine": "pmd",
+      "severity": 2,
+      "tags": [
+        "Recommended",
+        "Security",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "apps\\order-pricing\\force-app\\main\\default\\classes\\TfOrderService.cls",
+          "startLine": 14,
+          "startColumn": 9,
+          "endLine": 14,
+          "endColumn": 25
+        }
+      ],
+      "message": "Validate CRUD permission before SOQL/DML operation or enforce user mode",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_security.html#apexcrudviolation"
+      ]
+    },
+    {
+      "rule": "ApexDoc",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "Documentation",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "apps\\order-pricing\\force-app\\main\\default\\classes\\TfPaymentGatewayClient.cls",
+          "startLine": 6,
+          "startColumn": 12,
+          "endLine": 10,
+          "endColumn": 6
+        }
+      ],
+      "message": "Missing ApexDoc comment",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_documentation.html#apexdoc"
+      ]
+    },
+    {
+      "rule": "ApexDoc",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "Documentation",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "apps\\order-pricing\\force-app\\main\\default\\classes\\TfPaymentGatewayClient.cls",
+          "startLine": 12,
+          "startColumn": 19,
+          "endLine": 51,
+          "endColumn": 6
+        }
+      ],
+      "message": "Missing ApexDoc comment",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_documentation.html#apexdoc"
+      ]
+    },
+    {
+      "rule": "ApexDoc",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "Documentation",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "apps\\order-pricing\\force-app\\main\\default\\classes\\TfTaxCalculator.cls",
+          "startLine": 16,
+          "startColumn": 19,
+          "endLine": 23,
+          "endColumn": 6
+        }
+      ],
+      "message": "Missing ApexDoc comment",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_documentation.html#apexdoc"
+      ]
+    },
+    {
+      "rule": "GlobalVariable",
+      "engine": "pmd",
+      "severity": 2,
+      "tags": [
+        "BestPractices",
+        "JavaScript"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "apps\\order-pricing\\force-app\\main\\default\\lwc\\tfOrderTable\\tfOrderTable.js",
+          "startLine": 18,
+          "startColumn": 5,
+          "endLine": 18,
+          "endColumn": 22
+        }
+      ],
+      "message": "Avoid using global variables",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_ecmascript_bestpractices.html#globalvariable"
+      ]
+    },
+    {
+      "rule": "GlobalVariable",
+      "engine": "pmd",
+      "severity": 2,
+      "tags": [
+        "BestPractices",
+        "JavaScript"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "apps\\order-pricing\\force-app\\main\\default\\lwc\\tfOrderTable\\tfOrderTable.js",
+          "startLine": 26,
+          "startColumn": 13,
+          "endLine": 26,
+          "endColumn": 35
+        }
+      ],
+      "message": "Avoid using global variables",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_ecmascript_bestpractices.html#globalvariable"
+      ]
+    },
+    {
+      "rule": "GlobalVariable",
+      "engine": "pmd",
+      "severity": 2,
+      "tags": [
+        "BestPractices",
+        "JavaScript"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "apps\\order-pricing\\force-app\\main\\default\\lwc\\tfOrderTable\\tfOrderTable.js",
+          "startLine": 29,
+          "startColumn": 13,
+          "endLine": 29,
+          "endColumn": 31
+        }
+      ],
+      "message": "Avoid using global variables",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_ecmascript_bestpractices.html#globalvariable"
+      ]
+    },
+    {
+      "rule": "DetectCopyPasteForXml",
+      "engine": "cpd",
+      "severity": 5,
+      "tags": [
+        "Design",
+        "Xml"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "apps\\order-pricing\\force-app\\main\\default\\objects\\TF_Error_Log__c\\TF_Error_Log__c.object-meta.xml",
+          "startLine": 1,
+          "startColumn": 1,
+          "endLine": 13,
+          "endColumn": 12
+        },
+        {
+          "file": "apps\\order-pricing\\force-app\\main\\default\\objects\\TF_Order_Audit__c\\TF_Order_Audit__c.object-meta.xml",
+          "startLine": 1,
+          "startColumn": 1,
+          "endLine": 13,
+          "endColumn": 12
+        }
+      ],
+      "message": "Duplicate code detected for language 'xml'. Found 2 code locations containing the same block of code consisting of 109 tokens across 13 lines.",
+      "resources": [
+        "https://docs.pmd-code.org/latest/pmd_userdocs_cpd.html#refactoring-duplicates"
+      ]
+    },
+    {
+      "rule": "DetectCopyPasteForXml",
+      "engine": "cpd",
+      "severity": 5,
+      "tags": [
+        "Design",
+        "Xml"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "apps\\order-pricing\\force-app\\main\\default\\objects\\TF_Error_Log__c\\TF_Error_Log__c.object-meta.xml",
+          "startLine": 1,
+          "startColumn": 1,
+          "endLine": 12,
+          "endColumn": 27
+        },
+        {
+          "file": "apps\\order-pricing\\force-app\\main\\default\\objects\\TF_Order__c\\TF_Order__c.object-meta.xml",
+          "startLine": 1,
+          "startColumn": 1,
+          "endLine": 12,
+          "endColumn": 27
+        }
+      ],
+      "message": "Duplicate code detected for language 'xml'. Found 2 code locations containing the same block of code consisting of 100 tokens across 12 lines.",
+      "resources": [
+        "https://docs.pmd-code.org/latest/pmd_userdocs_cpd.html#refactoring-duplicates"
+      ]
+    },
+    {
+      "rule": "MissingFaultHandler",
+      "engine": "flow",
+      "severity": 2,
+      "tags": [
+        "BestPractices",
+        "XML"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "apps\\order-pricing\\force-app\\main\\default\\flows\\TF_Order_Escalation.flow-meta.xml",
+          "startLine": 27,
+          "startColumn": 1
+        }
+      ],
+      "message": "An element that can fire fault events is missing fault handlers. Add fault handlers to all Create Records, Update Records, Delete Records, Action Calls, and Subflows.",
+      "resources": []
+    },
+    {
+      "rule": "MissingFaultHandler",
+      "engine": "flow",
+      "severity": 2,
+      "tags": [
+        "BestPractices",
+        "XML"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "apps\\order-pricing\\force-app\\main\\default\\flows\\TF_Order_Escalation.flow-meta.xml",
+          "startLine": 67,
+          "startColumn": 1
+        }
+      ],
+      "message": "An element that can fire fault events is missing fault handlers. Add fault handlers to all Create Records, Update Records, Delete Records, Action Calls, and Subflows.",
+      "resources": []
+    },
+    {
+      "rule": "MissingFaultHandler",
+      "engine": "flow",
+      "severity": 2,
+      "tags": [
+        "BestPractices",
+        "XML"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "apps\\order-pricing\\force-app\\main\\default\\flows\\TF_Order_Escalation.flow-meta.xml",
+          "startLine": 47,
+          "startColumn": 1
+        }
+      ],
+      "message": "An element that can fire fault events is missing fault handlers. Add fault handlers to all Create Records, Update Records, Delete Records, Action Calls, and Subflows.",
+      "resources": []
+    },
+    {
+      "rule": "MissingDescription",
+      "engine": "flow",
+      "severity": 4,
+      "tags": [
+        "CodeStyle",
+        "XML"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "apps\\order-pricing\\force-app\\main\\default\\flows\\TF_Order_Escalation.flow-meta.xml",
+          "startLine": 67,
+          "startColumn": 1
+        }
+      ],
+      "message": "An element contains a label that is missing a description. Document all elements with labels to make the flow comprehensible to future maintainers.",
+      "resources": []
+    },
+    {
+      "rule": "MissingDescription",
+      "engine": "flow",
+      "severity": 4,
+      "tags": [
+        "CodeStyle",
+        "XML"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "apps\\order-pricing\\force-app\\main\\default\\flows\\TF_Order_Escalation.flow-meta.xml",
+          "startLine": 27,
+          "startColumn": 1
+        }
+      ],
+      "message": "An element contains a label that is missing a description. Document all elements with labels to make the flow comprehensible to future maintainers.",
+      "resources": []
+    },
+    {
+      "rule": "MissingDescription",
+      "engine": "flow",
+      "severity": 4,
+      "tags": [
+        "CodeStyle",
+        "XML"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "apps\\order-pricing\\force-app\\main\\default\\flows\\TF_Order_Escalation.flow-meta.xml",
+          "startLine": 47,
+          "startColumn": 1
+        }
+      ],
+      "message": "An element contains a label that is missing a description. Document all elements with labels to make the flow comprehensible to future maintainers.",
+      "resources": []
+    },
+    {
+      "rule": "SameRecordUpdate",
+      "engine": "flow",
+      "severity": 3,
+      "tags": [
+        "Recommended",
+        "Security",
+        "XML"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "apps\\order-pricing\\force-app\\main\\default\\flows\\TF_Order_Escalation.flow-meta.xml",
+          "startLine": 67,
+          "startColumn": 1,
+          "comment": "Mark_Escalated.Mark_Escalated: record value flows into record update"
+        }
+      ],
+      "message": "An AfterSave record trigger is modifying the same record. Record modifications should be done in BeforeSave triggers, not AfterSave triggers. The trigger definition may be in a parent flow that calls the current flow as a subflow, passing in the recordId of the trigger record.",
+      "resources": []
+    },
+    {
+      "rule": "UnreachableElement",
+      "engine": "flow",
+      "severity": 4,
+      "tags": [
+        "BestPractices",
+        "XML"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "apps\\order-pricing\\force-app\\main\\default\\flows\\TF_Order_Escalation.flow-meta.xml",
+          "startLine": 47,
+          "startColumn": 1
+        }
+      ],
+      "message": "An element is not connected to the start element of the flow. Unreachable elements are usually due to incomplete flows or developer error. Connect this element to the start element or remove it from the flow.",
+      "resources": []
+    },
+    {
+      "rule": "DatabaseOperationsMustUseWithSharing",
+      "engine": "sfge",
+      "severity": 2,
+      "tags": [
+        "DevPreview",
+        "Security",
+        "Apex"
+      ],
+      "primaryLocationIndex": 1,
+      "locations": [
+        {
+          "file": "apps\\order-pricing\\force-app\\main\\default\\classes\\TfOrderController.cls",
+          "startLine": 7,
+          "startColumn": 37
+        },
+        {
+          "file": "apps\\order-pricing\\force-app\\main\\default\\classes\\TfOrderController.cls",
+          "startLine": 14,
+          "startColumn": 43
+        }
+      ],
+      "message": "Database operation must be executed from a class that enforces sharing rules.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/salesforce-code-analyzer/guide/rules-sfge.html#databaseoperationsmustusewithsharing"
+      ]
+    }
+  ]
+}
