@@ -1,0 +1,23 @@
+{
+  "ApexClass->ApexClass": {
+    "tooling": 33,
+    "static": 33,
+    "both": 33,
+    "recallVsTooling": 1,
+    "precisionVsTooling": 1
+  },
+  "ApexTrigger->ApexClass": {
+    "tooling": 1,
+    "static": 1,
+    "both": 1,
+    "recallVsTooling": 1,
+    "precisionVsTooling": 1
+  },
+  "Flow->CustomField": {
+    "tooling": 7,
+    "static": 7,
+    "both": 7,
+    "recallVsTooling": 1,
+    "precisionVsTooling": 1
+  }
+}

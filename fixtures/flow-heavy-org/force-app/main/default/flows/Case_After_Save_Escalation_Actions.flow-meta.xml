@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <label>Case After Save - Escalation Actions</label>
+    <processType>AutoLaunchedFlow</processType>
+    <status>Active</status>
+    <interviewLabel>Case After Save - Escalation Actions {!$Flow.CurrentDateTime}</interviewLabel>
+    <subflows>
+        <name>Create_CSM_Task</name>
+        <label>Create CSM Task</label>
+        <locationX>176</locationX>
+        <locationY>276</locationY>
+        <connector><targetReference>Publish_Ops_Alert</targetReference></connector>
+        <flowName>Sub_Create_Followup_Task</flowName>
+        <inputAssignments>
+            <name>varOwnerId</name>
+            <value><elementReference>$Record.Account.CSM__c</elementReference></value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>varWhatId</name>
+            <value><elementReference>$Record.Id</elementReference></value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>varSubject</name>
+            <value><stringValue>Escalated case needs CSM review</stringValue></value>
+        </inputAssignments>
+    </subflows>
+    <recordCreates>
+        <name>Publish_Ops_Alert</name>
+        <label>Publish Ops Alert</label>
+        <locationX>176</locationX>
+        <locationY>396</locationY>
+        <inputAssignments>
+            <field>Case_Id__c</field>
+            <value><elementReference>$Record.Id</elementReference></value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Message__c</field>
+            <value><elementReference>$Record.Subject</elementReference></value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Severity__c</field>
+            <value><stringValue>High</stringValue></value>
+        </inputAssignments>
+        <object>Ops_Alert__e</object>
+    </recordCreates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector><targetReference>Create_CSM_Task</targetReference></connector>
+        <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Escalation_Status__c</field>
+            <operator>EqualTo</operator>
+            <value><stringValue>Escalated</stringValue></value>
+        </filters>
+        <object>Case</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+        <triggerOrder>10</triggerOrder>
+    </start>
+</Flow>

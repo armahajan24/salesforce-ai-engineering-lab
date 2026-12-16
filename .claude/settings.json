@@ -1,0 +1,37 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/readonly-guard.mjs\""
+          }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "deny": [
+      "Bash(sf project deploy:*)",
+      "Bash(sf project delete:*)",
+      "Bash(sf data create:*)",
+      "Bash(sf data update:*)",
+      "Bash(sf data delete:*)",
+      "Bash(sf data upsert:*)",
+      "Bash(sf data import:*)",
+      "Bash(sf apex run:*)",
+      "Bash(sf org create:*)",
+      "Bash(sf org delete:*)",
+      "Bash(sf config set:*)",
+      "Bash(sf package install:*)",
+      "Bash(sfdx:*)"
+    ],
+    "allow": [
+      "Bash(node scripts/discover.mjs:*)",
+      "Bash(node scripts/validate-design.mjs:*)",
+      "Bash(npm test)"
+    ]
+  }
+}

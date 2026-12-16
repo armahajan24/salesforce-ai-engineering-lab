@@ -1,0 +1,91 @@
+{
+  "runId": "r01-req001-apex-grounded",
+  "requirement": "REQ-001",
+  "requirementFile": "requirements/REQ-001-platinum-sla-escalation.md",
+  "target": "apex-heavy-org",
+  "mode": "grounded",
+  "modelRequested": "(CLI default)",
+  "maxTurns": 30,
+  "promptChars": 21692,
+  "promptSha256": "4b3a57556ad7f77c82ac2a97ead07c68965b16026bb5b698439ddbe85a0f41df",
+  "claudeArgs": [
+    "-p",
+    "--output-format",
+    "json",
+    "--no-session-persistence",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "<empty-mcp-config>",
+    "--setting-sources",
+    "project",
+    "--max-turns",
+    "30",
+    "--tools",
+    "Read,Grep,Glob",
+    "--allowedTools",
+    "Read,Grep,Glob"
+  ],
+  "startedAt": "2026-12-16T18:52:17.902Z",
+  "wallClockMs": 9252,
+  "exitCode": 1,
+  "claude": {
+    "subtype": "success",
+    "is_error": true,
+    "duration_ms": 1849,
+    "duration_api_ms": 0,
+    "num_turns": 1,
+    "total_cost_usd": 0,
+    "usage": {
+      "input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 0,
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "",
+      "iterations": [],
+      "speed": "standard"
+    },
+    "modelUsage": {}
+  },
+  "modelsUsed": [],
+  "finishedAt": "2026-12-16T18:52:27.180Z",
+  "metrics": {
+    "manifestPresent": false,
+    "manifestComponents": 0,
+    "existingClaims": 0,
+    "verifiedExisting": 0,
+    "hallucinatedExisting": 0,
+    "unverifiableExisting": 0,
+    "hallucinationRate": null,
+    "crossFixtureHallucinations": 0,
+    "newComponents": 0,
+    "newConflicts": 0,
+    "newPossibleDuplicates": 0,
+    "newOnUnknownParent": 0,
+    "textRefs": 0,
+    "textVerified": 0,
+    "textDeclaredNew": 0,
+    "textUnverified": 0,
+    "textUnverifiedRate": null,
+    "textUnverifiedFoundInOtherFixture": 0,
+    "erdItems": 0,
+    "erdUnverified": 0,
+    "missingSections": 13,
+    "hasErDiagram": false,
+    "impactExpected": null,
+    "impactRecall": null
+  },
+  "flowVsApex": {
+    "ai": null,
+    "baseline": "apex",
+    "agrees": false
+  }
+}

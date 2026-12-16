@@ -1,0 +1,1 @@
+The org is code-first: Apex triggers with a trigger handler framework, selector and service classes, Queueable and Batch Apex. Case escalation is partly automated already.

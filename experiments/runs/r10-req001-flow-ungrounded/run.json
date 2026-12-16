@@ -1,0 +1,54 @@
+{
+  "runId": "r10-req001-flow-ungrounded",
+  "harness": "subagent",
+  "requirement": "REQ-001",
+  "requirementFile": "requirements/REQ-001-platinum-sla-escalation.md",
+  "target": "flow-heavy-org",
+  "mode": "ungrounded",
+  "modelRequested": "sonnet",
+  "promptChars": 13133,
+  "promptSha256": "57f7305f2ab227f0ea6bda6bc3667dca8b2af7ce241d175a338da9c01a9df862",
+  "startedAt": "2026-12-16T18:56:20.175Z",
+  "toolsAllowed": [
+    "Read PROMPT.md",
+    "Write design.md"
+  ],
+  "subagent": {
+    "model": "sonnet (Claude Code subagent)",
+    "total_tokens": 80697,
+    "tool_uses": 2,
+    "duration_ms": 89890
+  },
+  "finishedAt": "2026-12-16T19:05:45.985Z",
+  "metrics": {
+    "manifestPresent": true,
+    "manifestComponents": 38,
+    "existingClaims": 2,
+    "verifiedExisting": 2,
+    "hallucinatedExisting": 0,
+    "unverifiableExisting": 0,
+    "hallucinationRate": 0,
+    "crossFixtureHallucinations": 0,
+    "newComponents": 36,
+    "newConflicts": 2,
+    "newPossibleDuplicates": 0,
+    "newOnUnknownParent": 0,
+    "textRefs": 38,
+    "textVerified": 7,
+    "textDeclaredNew": 29,
+    "textUnverified": 2,
+    "textUnverifiedRate": 0.05263157894736842,
+    "textUnverifiedFoundInOtherFixture": 0,
+    "erdItems": 21,
+    "erdUnverified": 0,
+    "missingSections": 0,
+    "hasErDiagram": true,
+    "impactExpected": 4,
+    "impactRecall": 0
+  },
+  "flowVsApex": {
+    "ai": "hybrid",
+    "baseline": "flow",
+    "agrees": false
+  }
+}

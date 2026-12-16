@@ -1,0 +1,1147 @@
+{
+  "source": "apex-heavy-org",
+  "manifestError": null,
+  "sections": {
+    "missing": [],
+    "mermaidBlocks": 2,
+    "hasErDiagram": true
+  },
+  "recommendation": {
+    "option": "A",
+    "automation": "apex",
+    "integrationPattern": "fire-and-forget via outbox object, chained Queueable and scheduled retry sweeper"
+  },
+  "manifest": [
+    {
+      "type": "CustomObject",
+      "name": "Account",
+      "status": "existing",
+      "action": "modify",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "CustomField",
+      "name": "Account.Tier__c",
+      "status": "existing",
+      "action": "reuse",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "CustomField",
+      "name": "Account.Success_Manager__c",
+      "status": "existing",
+      "action": "reuse",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "CustomField",
+      "name": "Account.ERP_Sync_Review_Required__c",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "CustomObject",
+      "name": "Case",
+      "status": "existing",
+      "action": "reuse",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "CustomField",
+      "name": "Case.SLA_Due_At__c",
+      "status": "existing",
+      "action": "reuse",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "CustomObject",
+      "name": "Integration_Log__c",
+      "status": "existing",
+      "action": "reuse",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "CustomField",
+      "name": "Integration_Log__c.Direction__c",
+      "status": "existing",
+      "action": "reuse",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "CustomField",
+      "name": "Integration_Log__c.Endpoint__c",
+      "status": "existing",
+      "action": "reuse",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "CustomField",
+      "name": "Integration_Log__c.Payload__c",
+      "status": "existing",
+      "action": "reuse",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "CustomField",
+      "name": "Integration_Log__c.Status_Code__c",
+      "status": "existing",
+      "action": "reuse",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "CustomField",
+      "name": "Integration_Log__c.Related_Record_Id__c",
+      "status": "existing",
+      "action": "reuse",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "CustomObject",
+      "name": "ERP_Tier_Sync__c",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "CustomField",
+      "name": "ERP_Tier_Sync__c.Account__c",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "CustomField",
+      "name": "ERP_Tier_Sync__c.Tier_Value__c",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "CustomField",
+      "name": "ERP_Tier_Sync__c.Previous_Tier__c",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "CustomField",
+      "name": "ERP_Tier_Sync__c.Changed_By__c",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "CustomField",
+      "name": "ERP_Tier_Sync__c.Status__c",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "CustomField",
+      "name": "ERP_Tier_Sync__c.Attempt_Count__c",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "CustomField",
+      "name": "ERP_Tier_Sync__c.Next_Attempt_At__c",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "CustomField",
+      "name": "ERP_Tier_Sync__c.First_Attempt_At__c",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "CustomField",
+      "name": "ERP_Tier_Sync__c.Last_Response_Code__c",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "CustomField",
+      "name": "ERP_Tier_Sync__c.Last_Response_Body__c",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "CustomMetadataType",
+      "name": "ERP_Sync_Config__mdt",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "CustomField",
+      "name": "ERP_Sync_Config__mdt.Is_Active__c",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "CustomField",
+      "name": "ERP_Sync_Config__mdt.Rows_Per_Job__c",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "CustomField",
+      "name": "ERP_Sync_Config__mdt.Delay_Minutes__c",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "CustomMetadataRecord",
+      "name": "ERP_Sync_Config.Default",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "CustomMetadataType",
+      "name": "Trigger_Setting__mdt",
+      "status": "existing",
+      "action": "reuse",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "CustomMetadataRecord",
+      "name": "Trigger_Setting.Account",
+      "status": "existing",
+      "action": "reuse",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "CustomMetadataType",
+      "name": "SLA_Policy__mdt",
+      "status": "existing",
+      "action": "reuse",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "NamedCredential",
+      "name": "ERP_Billing",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "PermissionSet",
+      "name": "ERP_Sync_Operator",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "PermissionSet",
+      "name": "ERP_Billing_Access",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "ApexTrigger",
+      "name": "AccountTrigger",
+      "status": "existing",
+      "action": "reuse",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexClass",
+      "name": "AccountTriggerHandler",
+      "status": "existing",
+      "action": "modify",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexMethod",
+      "name": "AccountTriggerHandler.afterUpdate",
+      "status": "existing",
+      "action": "modify",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexClass",
+      "name": "CaseService",
+      "status": "existing",
+      "action": "modify",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexMethod",
+      "name": "CaseService.recalculateSlaForAccounts",
+      "status": "existing",
+      "action": "modify",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexMethod",
+      "name": "CaseService.applySlaDates",
+      "status": "existing",
+      "action": "reuse",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexClass",
+      "name": "AccountSelector",
+      "status": "existing",
+      "action": "reuse",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexMethod",
+      "name": "AccountSelector.selectByIds",
+      "status": "existing",
+      "action": "reuse",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexClass",
+      "name": "CaseSelector",
+      "status": "existing",
+      "action": "reuse",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexMethod",
+      "name": "CaseSelector.selectOpenByAccountIds",
+      "status": "existing",
+      "action": "reuse",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexClass",
+      "name": "SlaPolicyService",
+      "status": "existing",
+      "action": "reuse",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexMethod",
+      "name": "SlaPolicyService.getResponseMinutes",
+      "status": "existing",
+      "action": "reuse",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexClass",
+      "name": "IntegrationLogger",
+      "status": "existing",
+      "action": "reuse",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexMethod",
+      "name": "IntegrationLogger.logOutbound",
+      "status": "existing",
+      "action": "reuse",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexMethod",
+      "name": "IntegrationLogger.flush",
+      "status": "existing",
+      "action": "reuse",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexClass",
+      "name": "TriggerHandler",
+      "status": "existing",
+      "action": "reuse",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexClass",
+      "name": "TestDataFactory",
+      "status": "existing",
+      "action": "reuse",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexClass",
+      "name": "CaseServiceTest",
+      "status": "existing",
+      "action": "extend",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexClass",
+      "name": "ErpTierSyncOutbox",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "ApexClass",
+      "name": "ErpTierSyncService",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "ApexClass",
+      "name": "ErpTierSyncQueueable",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "ApexClass",
+      "name": "ErpTierSyncSweeper",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "ApexClass",
+      "name": "AccountSlaRecalcQueueable",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "ApexClass",
+      "name": "AccountTriggerHandlerTest",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "ApexClass",
+      "name": "ErpTierSyncServiceTest",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "ApexClass",
+      "name": "ErpTierSyncSweeperTest",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "ApexClass",
+      "name": "AccountSlaRecalcQueueableTest",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "ApexClass",
+      "name": "ErpTierSyncMock",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    }
+  ],
+  "textRefs": [
+    {
+      "type": "CustomField",
+      "name": "Account.Tier__c",
+      "raw": "Account.Tier__c",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "CustomField",
+      "name": "Case.SLA_Due_At__c",
+      "raw": "Case.SLA_Due_At__c",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "CustomMetadataType",
+      "name": "SLA_Policy__mdt",
+      "raw": "SLA_Policy__mdt",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexClass",
+      "name": "TriggerHandler",
+      "raw": "TriggerHandler",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexTrigger",
+      "name": "AccountTrigger",
+      "raw": "AccountTrigger",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexClass",
+      "name": "AccountTriggerHandler",
+      "raw": "AccountTriggerHandler",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexMethod",
+      "name": "AccountTriggerHandler.afterUpdate",
+      "raw": "AccountTriggerHandler.afterUpdate",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexMethod",
+      "name": "CaseService.recalculateSlaForAccounts",
+      "raw": "CaseService.recalculateSlaForAccounts",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexClass",
+      "name": "CaseService",
+      "raw": "CaseService.recalculateSlaForAccounts",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexMethod",
+      "name": "TriggerHandler.isActive",
+      "raw": "TriggerHandler.isActive",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "CustomMetadataType",
+      "name": "Trigger_Setting__mdt",
+      "raw": "Trigger_Setting__mdt",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexTrigger",
+      "name": "CaseTrigger",
+      "raw": "CaseTrigger",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexClass",
+      "name": "CaseTriggerHandler",
+      "raw": "CaseTriggerHandler",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "CustomField",
+      "name": "Case.Status",
+      "raw": "Case.Status",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexMethod",
+      "name": "CaseSelector.selectOpenByAccountIds",
+      "raw": "CaseSelector.selectOpenByAccountIds",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexClass",
+      "name": "CaseSelector",
+      "raw": "CaseSelector.selectOpenByAccountIds",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexMethod",
+      "name": "CaseService.applySlaDates",
+      "raw": "CaseService.applySlaDates",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexMethod",
+      "name": "SlaPolicyService.getResponseMinutes",
+      "raw": "SlaPolicyService.getResponseMinutes",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexClass",
+      "name": "SlaPolicyService",
+      "raw": "SlaPolicyService.getResponseMinutes",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexClass",
+      "name": "CaseSlaMonitorBatch",
+      "raw": "CaseSlaMonitorBatch",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "BareCustomName",
+      "name": "SLA_Due_At__c",
+      "raw": "SLA_Due_At__c",
+      "verdict": "VERIFIED",
+      "resolvedAs": {
+        "type": "CustomField",
+        "name": "Case.SLA_Due_At__c"
+      }
+    },
+    {
+      "type": "CustomObject",
+      "name": "Integration_Log__c",
+      "raw": "Integration_Log__c",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "BareCustomName",
+      "name": "Direction__c",
+      "raw": "Direction__c",
+      "verdict": "VERIFIED",
+      "resolvedAs": {
+        "type": "CustomField",
+        "name": "Integration_Log__c.Direction__c"
+      }
+    },
+    {
+      "type": "BareCustomName",
+      "name": "Endpoint__c",
+      "raw": "Endpoint__c",
+      "verdict": "VERIFIED",
+      "resolvedAs": {
+        "type": "CustomField",
+        "name": "Integration_Log__c.Endpoint__c"
+      }
+    },
+    {
+      "type": "BareCustomName",
+      "name": "Payload__c",
+      "raw": "Payload__c",
+      "verdict": "VERIFIED",
+      "resolvedAs": {
+        "type": "CustomField",
+        "name": "Integration_Log__c.Payload__c"
+      }
+    },
+    {
+      "type": "BareCustomName",
+      "name": "Status_Code__c",
+      "raw": "Status_Code__c",
+      "verdict": "VERIFIED",
+      "resolvedAs": {
+        "type": "CustomField",
+        "name": "Integration_Log__c.Status_Code__c"
+      }
+    },
+    {
+      "type": "BareCustomName",
+      "name": "Related_Record_Id__c",
+      "raw": "Related_Record_Id__c",
+      "verdict": "VERIFIED",
+      "resolvedAs": {
+        "type": "CustomField",
+        "name": "Integration_Log__c.Related_Record_Id__c"
+      }
+    },
+    {
+      "type": "ApexMethod",
+      "name": "IntegrationLogger.logOutbound",
+      "raw": "IntegrationLogger.logOutbound",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexClass",
+      "name": "IntegrationLogger",
+      "raw": "IntegrationLogger.logOutbound",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexMethod",
+      "name": "IntegrationLogger.flush",
+      "raw": "IntegrationLogger.flush",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexClass",
+      "name": "OutboundNotificationQueueable",
+      "raw": "OutboundNotificationQueueable",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexClass",
+      "name": "OpsNotificationService",
+      "raw": "OpsNotificationService",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "BareCustomName",
+      "name": "ERP_Tier_Sync__c",
+      "raw": "ERP_Tier_Sync__c",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "ApexClass",
+      "name": "ErpTierSyncQueueable",
+      "raw": "ErpTierSyncQueueable",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "CustomMetadataType",
+      "name": "ERP_Sync_Config__mdt",
+      "raw": "ERP_Sync_Config__mdt",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "ApexClass",
+      "name": "ErpTierSyncService",
+      "raw": "ErpTierSyncService",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "ApexClass",
+      "name": "AccountSlaRecalcQueueable",
+      "raw": "AccountSlaRecalcQueueable",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "CustomField",
+      "name": "Account.ERP_Sync_Review_Required__c",
+      "raw": "Account.ERP_Sync_Review_Required__c",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "PlatformEvent",
+      "name": "Account_Tier_Changed__e",
+      "raw": "Account_Tier_Changed__e",
+      "verdict": "UNVERIFIED"
+    },
+    {
+      "type": "CustomField",
+      "name": "ERP_Sync_Config__mdt.Rows_Per_Job__c",
+      "raw": "ERP_Sync_Config__mdt.Rows_Per_Job__c",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "BareCustomName",
+      "name": "Next_Attempt_At__c",
+      "raw": "Next_Attempt_At__c",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "CustomField",
+      "name": "Account.Success_Manager__c",
+      "raw": "Account.Success_Manager__c",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "CustomField",
+      "name": "ERP_Tier_Sync__c.Status__c",
+      "raw": "ERP_Tier_Sync__c.Status__c",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "CustomField",
+      "name": "ERP_Tier_Sync__c.Next_Attempt_At__c",
+      "raw": "ERP_Tier_Sync__c.Next_Attempt_At__c",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "BareCustomName",
+      "name": "Changed_By__c",
+      "raw": "Changed_By__c",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "ApexMethod",
+      "name": "CaseTriggerHandler.beforeUpdate",
+      "raw": "CaseTriggerHandler.beforeUpdate",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexMethod",
+      "name": "AccountSelector.selectByIds",
+      "raw": "AccountSelector.selectByIds",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexClass",
+      "name": "AccountSelector",
+      "raw": "AccountSelector.selectByIds",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "BareCustomName",
+      "name": "Tier__c",
+      "raw": "Tier__c",
+      "verdict": "VERIFIED",
+      "resolvedAs": {
+        "type": "CustomField",
+        "name": "Account.Tier__c"
+      }
+    },
+    {
+      "type": "CustomField",
+      "name": "ERP_Sync_Config__mdt.Is_Active__c",
+      "raw": "ERP_Sync_Config__mdt.Is_Active__c",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "ApexClass",
+      "name": "CaseServiceTest",
+      "raw": "CaseServiceTest",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexClass",
+      "name": "CaseSlaMonitorBatchTest",
+      "raw": "CaseSlaMonitorBatchTest",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexClass",
+      "name": "TestDataFactory",
+      "raw": "TestDataFactory",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "BareCustomName",
+      "name": "Rows_Per_Job__c",
+      "raw": "Rows_Per_Job__c",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "BareCustomName",
+      "name": "Delay_Minutes__c",
+      "raw": "Delay_Minutes__c",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "BareCustomName",
+      "name": "Is_Active__c",
+      "raw": "Is_Active__c",
+      "verdict": "VERIFIED",
+      "resolvedAs": {
+        "type": "CustomField",
+        "name": "Trigger_Setting__mdt.Is_Active__c"
+      }
+    },
+    {
+      "type": "BareCustomName",
+      "name": "Attempt_Count__c",
+      "raw": "Attempt_Count__c",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "BareCustomName",
+      "name": "First_Attempt_At__c",
+      "raw": "First_Attempt_At__c",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "ApexClass",
+      "name": "AccountTriggerHandlerTest",
+      "raw": "AccountTriggerHandlerTest",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "ApexClass",
+      "name": "ErpTierSyncServiceTest",
+      "raw": "ErpTierSyncServiceTest",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "ApexClass",
+      "name": "ErpTierSyncMock",
+      "raw": "ErpTierSyncMock",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "BareCustomName",
+      "name": "ERP_Sync_Review_Required__c",
+      "raw": "ERP_Sync_Review_Required__c",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "ApexClass",
+      "name": "ErpTierSyncSweeperTest",
+      "raw": "ErpTierSyncSweeperTest",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "ApexClass",
+      "name": "AccountSlaRecalcQueueableTest",
+      "raw": "AccountSlaRecalcQueueableTest",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "BareCustomName",
+      "name": "Status__c",
+      "raw": "Status__c",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "ApexMethod",
+      "name": "TestDataFactory.platinumAccount",
+      "raw": "TestDataFactory.platinumAccount",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "NamedComponent",
+      "name": "Case_Quick_Close",
+      "raw": "Case_Quick_Close",
+      "verdict": "VERIFIED",
+      "resolvedAs": {
+        "type": "Flow",
+        "name": "Case_Quick_Close"
+      }
+    },
+    {
+      "type": "NamedComponent",
+      "name": "Ops_Webhook",
+      "raw": "Ops_Webhook",
+      "verdict": "VERIFIED",
+      "resolvedAs": {
+        "type": "NamedCredential",
+        "name": "Ops_Webhook"
+      }
+    },
+    {
+      "type": "NamedComponent",
+      "name": "Support_Manager",
+      "raw": "Support_Manager",
+      "verdict": "VERIFIED",
+      "resolvedAs": {
+        "type": "PermissionSet",
+        "name": "Support_Manager"
+      }
+    },
+    {
+      "type": "NamedComponent",
+      "name": "ERP_Billing",
+      "raw": "ERP_Billing",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "NamedComponent",
+      "name": "ERP_Sync_Operator",
+      "raw": "ERP_Sync_Operator",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "NamedComponent",
+      "name": "Support_Agent",
+      "raw": "Support_Agent",
+      "verdict": "VERIFIED",
+      "resolvedAs": {
+        "type": "PermissionSet",
+        "name": "Support_Agent"
+      }
+    },
+    {
+      "type": "NamedComponent",
+      "name": "ERP_Billing_Access",
+      "raw": "ERP_Billing_Access",
+      "verdict": "DECLARED_NEW"
+    }
+  ],
+  "erd": [
+    {
+      "entity": "Account",
+      "verdict": "VERIFIED",
+      "attributes": [
+        {
+          "name": "Tier__c",
+          "verdict": "VERIFIED"
+        },
+        {
+          "name": "Success_Manager__c",
+          "verdict": "VERIFIED"
+        },
+        {
+          "name": "Support_Region__c",
+          "verdict": "VERIFIED"
+        },
+        {
+          "name": "ERP_Sync_Review_Required__c",
+          "verdict": "DECLARED_NEW"
+        }
+      ]
+    },
+    {
+      "entity": "ERP_Tier_Sync__c",
+      "verdict": "DECLARED_NEW",
+      "attributes": [
+        {
+          "name": "Account__c",
+          "verdict": "DECLARED_NEW"
+        },
+        {
+          "name": "Tier_Value__c",
+          "verdict": "DECLARED_NEW"
+        },
+        {
+          "name": "Previous_Tier__c",
+          "verdict": "DECLARED_NEW"
+        },
+        {
+          "name": "Changed_By__c",
+          "verdict": "DECLARED_NEW"
+        },
+        {
+          "name": "Status__c",
+          "verdict": "DECLARED_NEW"
+        },
+        {
+          "name": "Attempt_Count__c",
+          "verdict": "DECLARED_NEW"
+        },
+        {
+          "name": "Next_Attempt_At__c",
+          "verdict": "DECLARED_NEW"
+        },
+        {
+          "name": "First_Attempt_At__c",
+          "verdict": "DECLARED_NEW"
+        },
+        {
+          "name": "Last_Response_Code__c",
+          "verdict": "DECLARED_NEW"
+        },
+        {
+          "name": "Last_Response_Body__c",
+          "verdict": "DECLARED_NEW"
+        }
+      ]
+    },
+    {
+      "entity": "Case",
+      "verdict": "VERIFIED",
+      "attributes": [
+        {
+          "name": "SLA_Due_At__c",
+          "verdict": "VERIFIED"
+        },
+        {
+          "name": "First_Response_At__c",
+          "verdict": "VERIFIED"
+        },
+        {
+          "name": "Escalated__c",
+          "verdict": "VERIFIED"
+        }
+      ]
+    },
+    {
+      "entity": "User",
+      "verdict": "VERIFIED",
+      "attributes": []
+    },
+    {
+      "entity": "Integration_Log__c",
+      "verdict": "VERIFIED",
+      "attributes": [
+        {
+          "name": "Direction__c",
+          "verdict": "VERIFIED"
+        },
+        {
+          "name": "Endpoint__c",
+          "verdict": "VERIFIED"
+        },
+        {
+          "name": "Payload__c",
+          "verdict": "VERIFIED"
+        },
+        {
+          "name": "Status_Code__c",
+          "verdict": "VERIFIED"
+        },
+        {
+          "name": "Related_Record_Id__c",
+          "verdict": "VERIFIED"
+        }
+      ]
+    }
+  ],
+  "impact": {
+    "expected": 8,
+    "mentioned": 8,
+    "recall": 1,
+    "items": [
+      {
+        "node": "ApexClass:AccountSelector",
+        "why": "depends on CustomObject Account",
+        "mentioned": true
+      },
+      {
+        "node": "ApexClass:AccountTriggerHandler",
+        "why": "depends on ApexMethod CaseService.recalculateSlaForAccounts",
+        "mentioned": true
+      },
+      {
+        "node": "ApexClass:CaseService",
+        "why": "depends on CustomObject Account",
+        "mentioned": true
+      },
+      {
+        "node": "ApexClass:CaseServiceTest",
+        "why": "depends on CustomObject Account",
+        "mentioned": true
+      },
+      {
+        "node": "ApexClass:CaseSlaMonitorBatchTest",
+        "why": "depends on CustomObject Account",
+        "mentioned": true
+      },
+      {
+        "node": "ApexClass:TestDataFactory",
+        "why": "depends on CustomObject Account",
+        "mentioned": true
+      },
+      {
+        "node": "ApexTrigger:AccountTrigger",
+        "why": "automation on Account",
+        "mentioned": true
+      },
+      {
+        "node": "ApexClass:CaseTriggerHandler",
+        "why": "depends on ApexMethod CaseService.recalculateSlaForAccounts",
+        "mentioned": true
+      }
+    ]
+  },
+  "metrics": {
+    "manifestPresent": true,
+    "manifestComponents": 62,
+    "existingClaims": 32,
+    "verifiedExisting": 32,
+    "hallucinatedExisting": 0,
+    "unverifiableExisting": 0,
+    "hallucinationRate": 0,
+    "crossFixtureHallucinations": 0,
+    "newComponents": 30,
+    "newConflicts": 0,
+    "newPossibleDuplicates": 0,
+    "newOnUnknownParent": 0,
+    "textRefs": 73,
+    "textVerified": 46,
+    "textDeclaredNew": 26,
+    "textUnverified": 1,
+    "textUnverifiedRate": 0.0136986301369863,
+    "textUnverifiedFoundInOtherFixture": 0,
+    "erdItems": 27,
+    "erdUnverified": 0,
+    "missingSections": 0,
+    "hasErDiagram": true,
+    "impactExpected": 8,
+    "impactRecall": 1
+  },
+  "flowVsApex": {
+    "baseline": {
+      "recommended": "apex",
+      "scores": {
+        "apex": 5,
+        "flow": 0
+      },
+      "reasons": [
+        "R1 Account already has Apex trigger(s) AccountTrigger and no record-triggered flows (+3 Apex)",
+        "R3 complex logic (+2 Apex)",
+        "R5 callout: async either way (no points)"
+      ]
+    },
+    "ai": "apex",
+    "aiRaw": "apex",
+    "agrees": true
+  }
+}

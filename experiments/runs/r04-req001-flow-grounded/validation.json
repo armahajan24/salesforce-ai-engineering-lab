@@ -1,0 +1,870 @@
+{
+  "source": "flow-heavy-org",
+  "manifestError": null,
+  "sections": {
+    "missing": [],
+    "mermaidBlocks": 2,
+    "hasErDiagram": true
+  },
+  "recommendation": {
+    "option": "B",
+    "automation": "hybrid",
+    "integrationPattern": "fire-and-forget via platform event with durable outbox and retrying Queueable"
+  },
+  "manifest": [
+    {
+      "type": "CustomField",
+      "name": "Account.Customer_Tier__c",
+      "status": "existing",
+      "action": "reuse",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "CustomField",
+      "name": "Account.CSM__c",
+      "status": "existing",
+      "action": "reuse",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "CustomField",
+      "name": "Case.Escalation_Status__c",
+      "status": "existing",
+      "action": "reuse",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "CustomField",
+      "name": "Case.Responded__c",
+      "status": "existing",
+      "action": "reuse",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "CustomField",
+      "name": "Case.Response_Due__c",
+      "status": "existing",
+      "action": "reuse",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "CustomField",
+      "name": "Case.Escalation_Reason__c",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "CustomField",
+      "name": "Case.Escalated_At__c",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "CustomField",
+      "name": "Case.First_Response_At__c",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "CustomField",
+      "name": "Support_Settings__c.Platinum_Response_Hours__c",
+      "status": "existing",
+      "action": "reuse",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "PlatformEvent",
+      "name": "Ops_Alert__e",
+      "status": "existing",
+      "action": "reuse",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "CustomField",
+      "name": "Ops_Alert__e.Case_Id__c",
+      "status": "existing",
+      "action": "reuse",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "CustomField",
+      "name": "Ops_Alert__e.Message__c",
+      "status": "existing",
+      "action": "reuse",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "CustomField",
+      "name": "Ops_Alert__e.Severity__c",
+      "status": "existing",
+      "action": "reuse",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "CustomObject",
+      "name": "Ops_Alert_Log__c",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "CustomField",
+      "name": "Ops_Alert_Log__c.Case__c",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "CustomField",
+      "name": "Ops_Alert_Log__c.Status__c",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "CustomField",
+      "name": "Ops_Alert_Log__c.Attempts__c",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "CustomField",
+      "name": "Ops_Alert_Log__c.Next_Attempt_At__c",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "CustomField",
+      "name": "Ops_Alert_Log__c.Last_Error__c",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "CustomField",
+      "name": "Ops_Alert_Log__c.Message__c",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "CustomField",
+      "name": "Ops_Alert_Log__c.Severity__c",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "Flow",
+      "name": "Case_After_Save_Platinum_SLA_Timer",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "Flow",
+      "name": "Case_After_Save_Escalation_Actions",
+      "status": "existing",
+      "action": "modify",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "Flow",
+      "name": "Case_Before_Save_Mark_Responded",
+      "status": "existing",
+      "action": "modify",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "Flow",
+      "name": "Sub_Create_Followup_Task",
+      "status": "existing",
+      "action": "reuse",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "Flow",
+      "name": "Ops_Alert_Event_Handler",
+      "status": "existing",
+      "action": "deprecate",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexClass",
+      "name": "OpsAlertCalloutAction",
+      "status": "existing",
+      "action": "modify",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexMethod",
+      "name": "OpsAlertCalloutAction.send",
+      "status": "existing",
+      "action": "modify",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexMethod",
+      "name": "OpsAlertCalloutAction.post",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "ApexClass",
+      "name": "OpsAlertCalloutActionTest",
+      "status": "existing",
+      "action": "modify",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexTrigger",
+      "name": "OpsAlertEventTrigger",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "ApexClass",
+      "name": "OpsAlertDispatcher",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "ApexClass",
+      "name": "OpsAlertSender",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "ApexClass",
+      "name": "OpsAlertRetryScheduler",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "ApexClass",
+      "name": "OpsAlertDispatcherTest",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "ApexClass",
+      "name": "OpsAlertSenderTest",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "ApexClass",
+      "name": "OpsAlertRetrySchedulerTest",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "PermissionSet",
+      "name": "Service_Agent",
+      "status": "existing",
+      "action": "modify",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "PermissionSet",
+      "name": "Service_Lead",
+      "status": "existing",
+      "action": "modify",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "NamedCredential",
+      "name": "Ops_Alerts_API",
+      "status": "existing",
+      "action": "reuse",
+      "verdict": "VERIFIED"
+    }
+  ],
+  "textRefs": [
+    {
+      "type": "CustomField",
+      "name": "Account.Customer_Tier__c",
+      "raw": "Account.Customer_Tier__c",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "CustomField",
+      "name": "Support_Settings__c.Platinum_Response_Hours__c",
+      "raw": "Support_Settings__c.Platinum_Response_Hours__c",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "CustomField",
+      "name": "Account.CSM__c",
+      "raw": "Account.CSM__c",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "CustomField",
+      "name": "Case.Response_Due__c",
+      "raw": "Case.Response_Due__c",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "BareCustomName",
+      "name": "Gold_Response_Hours__c",
+      "raw": "Gold_Response_Hours__c",
+      "verdict": "VERIFIED",
+      "resolvedAs": {
+        "type": "CustomField",
+        "name": "Support_Settings__c.Gold_Response_Hours__c"
+      }
+    },
+    {
+      "type": "BareCustomName",
+      "name": "Default_Response_Hours__c",
+      "raw": "Default_Response_Hours__c",
+      "verdict": "VERIFIED",
+      "resolvedAs": {
+        "type": "CustomField",
+        "name": "Support_Settings__c.Default_Response_Hours__c"
+      }
+    },
+    {
+      "type": "CustomField",
+      "name": "Case.Responded__c",
+      "raw": "Case.Responded__c",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "CustomField",
+      "name": "Case.Status",
+      "raw": "Case.Status",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "CustomField",
+      "name": "Case.Escalation_Status__c",
+      "raw": "Case.Escalation_Status__c",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "BareCustomName",
+      "name": "Escalation_Status__c",
+      "raw": "Escalation_Status__c",
+      "verdict": "VERIFIED",
+      "resolvedAs": {
+        "type": "CustomField",
+        "name": "Case.Escalation_Status__c"
+      }
+    },
+    {
+      "type": "PlatformEvent",
+      "name": "Ops_Alert__e",
+      "raw": "Ops_Alert__e",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "BareCustomName",
+      "name": "Case_Id__c",
+      "raw": "Case_Id__c",
+      "verdict": "VERIFIED",
+      "resolvedAs": {
+        "type": "CustomField",
+        "name": "Ops_Alert__e.Case_Id__c"
+      }
+    },
+    {
+      "type": "BareCustomName",
+      "name": "Message__c",
+      "raw": "Message__c",
+      "verdict": "VERIFIED",
+      "resolvedAs": {
+        "type": "CustomField",
+        "name": "Ops_Alert__e.Message__c"
+      }
+    },
+    {
+      "type": "BareCustomName",
+      "name": "Severity__c",
+      "raw": "Severity__c",
+      "verdict": "VERIFIED",
+      "resolvedAs": {
+        "type": "CustomField",
+        "name": "Ops_Alert__e.Severity__c"
+      }
+    },
+    {
+      "type": "ApexMethod",
+      "name": "OpsAlertCalloutAction.send",
+      "raw": "OpsAlertCalloutAction.send",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexClass",
+      "name": "OpsAlertCalloutAction",
+      "raw": "OpsAlertCalloutAction.send",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexClass",
+      "name": "OpsAlertCalloutActionTest",
+      "raw": "OpsAlertCalloutActionTest",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "BareCustomName",
+      "name": "Response_Due__c",
+      "raw": "Response_Due__c",
+      "verdict": "VERIFIED",
+      "resolvedAs": {
+        "type": "CustomField",
+        "name": "Case.Response_Due__c"
+      }
+    },
+    {
+      "type": "CustomField",
+      "name": "Case.Escalation_Reason__c",
+      "raw": "Case.Escalation_Reason__c",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "CustomField",
+      "name": "Case.Escalated_At__c",
+      "raw": "Case.Escalated_At__c",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "CustomField",
+      "name": "Case.First_Response_At__c",
+      "raw": "Case.First_Response_At__c",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "BareCustomName",
+      "name": "Ops_Alert_Log__c",
+      "raw": "Ops_Alert_Log__c",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "ApexClass",
+      "name": "OpsAlertEventTrigger",
+      "raw": "OpsAlertEventTrigger",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "ApexClass",
+      "name": "OpsAlertDispatcher",
+      "raw": "OpsAlertDispatcher",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "ApexClass",
+      "name": "OpsAlertRetryScheduler",
+      "raw": "OpsAlertRetryScheduler",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "BareCustomName",
+      "name": "Escalation_Reason__c",
+      "raw": "Escalation_Reason__c",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "BareCustomName",
+      "name": "Escalated_At__c",
+      "raw": "Escalated_At__c",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "CustomField",
+      "name": "Ops_Alert_Log__c.Status__c",
+      "raw": "Ops_Alert_Log__c.Status__c",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "BareCustomName",
+      "name": "First_Response_At__c",
+      "raw": "First_Response_At__c",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "ApexMethod",
+      "name": "OpsAlertCalloutAction.post",
+      "raw": "OpsAlertCalloutAction.post",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "BareCustomName",
+      "name": "Next_Attempt_At__c",
+      "raw": "Next_Attempt_At__c",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "ApexClass",
+      "name": "OpsAlertDispatcherTest",
+      "raw": "OpsAlertDispatcherTest",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "ApexClass",
+      "name": "OpsAlertSenderTest",
+      "raw": "OpsAlertSenderTest",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "ApexClass",
+      "name": "OpsAlertRetrySchedulerTest",
+      "raw": "OpsAlertRetrySchedulerTest",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "CustomField",
+      "name": "Case.Priority",
+      "raw": "Case.Priority",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "BareCustomName",
+      "name": "Responded__c",
+      "raw": "Responded__c",
+      "verdict": "VERIFIED",
+      "resolvedAs": {
+        "type": "CustomField",
+        "name": "Case.Responded__c"
+      }
+    },
+    {
+      "type": "NamedComponent",
+      "name": "Case_Before_Save_Set_Response_Due",
+      "raw": "Case_Before_Save_Set_Response_Due",
+      "verdict": "VERIFIED",
+      "resolvedAs": {
+        "type": "Flow",
+        "name": "Case_Before_Save_Set_Response_Due"
+      }
+    },
+    {
+      "type": "NamedComponent",
+      "name": "Case_Before_Save_Mark_Responded",
+      "raw": "Case_Before_Save_Mark_Responded",
+      "verdict": "VERIFIED",
+      "resolvedAs": {
+        "type": "Flow",
+        "name": "Case_Before_Save_Mark_Responded"
+      }
+    },
+    {
+      "type": "NamedComponent",
+      "name": "Case_Scheduled_Response_Check",
+      "raw": "Case_Scheduled_Response_Check",
+      "verdict": "VERIFIED",
+      "resolvedAs": {
+        "type": "Flow",
+        "name": "Case_Scheduled_Response_Check"
+      }
+    },
+    {
+      "type": "NamedComponent",
+      "name": "Case_After_Save_Escalation_Actions",
+      "raw": "Case_After_Save_Escalation_Actions",
+      "verdict": "VERIFIED",
+      "resolvedAs": {
+        "type": "Flow",
+        "name": "Case_After_Save_Escalation_Actions"
+      }
+    },
+    {
+      "type": "NamedComponent",
+      "name": "Sub_Create_Followup_Task",
+      "raw": "Sub_Create_Followup_Task",
+      "verdict": "VERIFIED",
+      "resolvedAs": {
+        "type": "Flow",
+        "name": "Sub_Create_Followup_Task"
+      }
+    },
+    {
+      "type": "NamedComponent",
+      "name": "Ops_Alert_Event_Handler",
+      "raw": "Ops_Alert_Event_Handler",
+      "verdict": "VERIFIED",
+      "resolvedAs": {
+        "type": "Flow",
+        "name": "Ops_Alert_Event_Handler"
+      }
+    },
+    {
+      "type": "NamedComponent",
+      "name": "Ops_Alerts_API",
+      "raw": "Ops_Alerts_API",
+      "verdict": "VERIFIED",
+      "resolvedAs": {
+        "type": "NamedCredential",
+        "name": "Ops_Alerts_API"
+      }
+    },
+    {
+      "type": "NamedComponent",
+      "name": "Ops_Alerts_Auth",
+      "raw": "Ops_Alerts_Auth",
+      "verdict": "VERIFIED",
+      "resolvedAs": {
+        "type": "ExternalCredential",
+        "name": "Ops_Alerts_Auth"
+      }
+    },
+    {
+      "type": "NamedComponent",
+      "name": "Service_Agent",
+      "raw": "Service_Agent",
+      "verdict": "VERIFIED",
+      "resolvedAs": {
+        "type": "PermissionSet",
+        "name": "Service_Agent"
+      }
+    },
+    {
+      "type": "NamedComponent",
+      "name": "Service_Lead",
+      "raw": "Service_Lead",
+      "verdict": "VERIFIED",
+      "resolvedAs": {
+        "type": "PermissionSet",
+        "name": "Service_Lead"
+      }
+    },
+    {
+      "type": "NamedComponent",
+      "name": "Case_After_Save_Platinum_SLA_Timer",
+      "raw": "Case_After_Save_Platinum_SLA_Timer",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "NamedComponent",
+      "name": "Publish_Ops_Alert",
+      "raw": "Publish_Ops_Alert",
+      "verdict": "VERIFIED",
+      "resolvedAs": {
+        "type": "FlowElement",
+        "name": "Case_After_Save_Escalation_Actions.Publish_Ops_Alert"
+      }
+    }
+  ],
+  "erd": [
+    {
+      "entity": "Account",
+      "verdict": "VERIFIED",
+      "attributes": [
+        {
+          "name": "Customer_Tier__c",
+          "verdict": "VERIFIED"
+        },
+        {
+          "name": "CSM__c",
+          "verdict": "VERIFIED"
+        }
+      ]
+    },
+    {
+      "entity": "Case",
+      "verdict": "VERIFIED",
+      "attributes": [
+        {
+          "name": "Escalation_Status__c",
+          "verdict": "VERIFIED"
+        },
+        {
+          "name": "Responded__c",
+          "verdict": "VERIFIED"
+        },
+        {
+          "name": "Response_Due__c",
+          "verdict": "VERIFIED"
+        },
+        {
+          "name": "Escalation_Reason__c",
+          "verdict": "DECLARED_NEW"
+        },
+        {
+          "name": "Escalated_At__c",
+          "verdict": "DECLARED_NEW"
+        },
+        {
+          "name": "First_Response_At__c",
+          "verdict": "DECLARED_NEW"
+        }
+      ]
+    },
+    {
+      "entity": "User",
+      "verdict": "VERIFIED",
+      "attributes": []
+    },
+    {
+      "entity": "Task",
+      "verdict": "VERIFIED",
+      "attributes": []
+    },
+    {
+      "entity": "Ops_Alert_Log__c",
+      "verdict": "DECLARED_NEW",
+      "attributes": [
+        {
+          "name": "Case__c",
+          "verdict": "DECLARED_NEW"
+        },
+        {
+          "name": "Status__c",
+          "verdict": "DECLARED_NEW"
+        },
+        {
+          "name": "Attempts__c",
+          "verdict": "DECLARED_NEW"
+        },
+        {
+          "name": "Next_Attempt_At__c",
+          "verdict": "DECLARED_NEW"
+        },
+        {
+          "name": "Last_Error__c",
+          "verdict": "DECLARED_NEW"
+        },
+        {
+          "name": "Message__c",
+          "verdict": "DECLARED_NEW"
+        },
+        {
+          "name": "Severity__c",
+          "verdict": "DECLARED_NEW"
+        }
+      ]
+    },
+    {
+      "entity": "Ops_Alert__e",
+      "verdict": "VERIFIED",
+      "attributes": [
+        {
+          "name": "Case_Id__c",
+          "verdict": "VERIFIED"
+        },
+        {
+          "name": "Message__c",
+          "verdict": "VERIFIED"
+        },
+        {
+          "name": "Severity__c",
+          "verdict": "VERIFIED"
+        }
+      ]
+    },
+    {
+      "entity": "Support_Settings__c",
+      "verdict": "VERIFIED",
+      "attributes": [
+        {
+          "name": "Platinum_Response_Hours__c",
+          "verdict": "VERIFIED"
+        },
+        {
+          "name": "Gold_Response_Hours__c",
+          "verdict": "VERIFIED"
+        },
+        {
+          "name": "Default_Response_Hours__c",
+          "verdict": "VERIFIED"
+        }
+      ]
+    }
+  ],
+  "impact": {
+    "expected": 6,
+    "mentioned": 6,
+    "recall": 1,
+    "items": [
+      {
+        "node": "ApexClass:OpsAlertCalloutActionTest",
+        "why": "depends on ApexMethod OpsAlertCalloutAction.send",
+        "mentioned": true
+      },
+      {
+        "node": "Flow:Ops_Alert_Event_Handler",
+        "why": "automation on Ops_Alert__e",
+        "mentioned": true
+      },
+      {
+        "node": "Flow:Case_After_Save_Escalation_Actions",
+        "why": "automation on Case",
+        "mentioned": true
+      },
+      {
+        "node": "Flow:Case_Before_Save_Mark_Responded",
+        "why": "automation on Case",
+        "mentioned": true
+      },
+      {
+        "node": "Flow:Case_Before_Save_Set_Response_Due",
+        "why": "automation on Case",
+        "mentioned": true
+      },
+      {
+        "node": "Flow:Case_Scheduled_Response_Check",
+        "why": "automation on Case",
+        "mentioned": true
+      }
+    ]
+  },
+  "metrics": {
+    "manifestPresent": true,
+    "manifestComponents": 40,
+    "existingClaims": 20,
+    "verifiedExisting": 20,
+    "hallucinatedExisting": 0,
+    "unverifiableExisting": 0,
+    "hallucinationRate": 0,
+    "crossFixtureHallucinations": 0,
+    "newComponents": 20,
+    "newConflicts": 0,
+    "newPossibleDuplicates": 0,
+    "newOnUnknownParent": 0,
+    "textRefs": 48,
+    "textVerified": 31,
+    "textDeclaredNew": 17,
+    "textUnverified": 0,
+    "textUnverifiedRate": 0,
+    "textUnverifiedFoundInOtherFixture": 0,
+    "erdItems": 28,
+    "erdUnverified": 0,
+    "missingSections": 0,
+    "hasErDiagram": true,
+    "impactExpected": 6,
+    "impactRecall": 1
+  },
+  "flowVsApex": {
+    "baseline": {
+      "recommended": "flow",
+      "scores": {
+        "apex": 1,
+        "flow": 4
+      },
+      "reasons": [
+        "R1 Case already has record-triggered flow(s) Case_After_Save_Escalation_Actions, Case_Before_Save_Mark_Responded, Case_Before_Save_Set_Response_Due and no triggers (+3 Flow)",
+        "note: scheduled flow(s) on Case: Case_Scheduled_Response_Check",
+        "R2 time-based condition (+1 Flow)",
+        "R4 peak volume 50000/day (+1 Apex)",
+        "R5 callout: async either way (no points)"
+      ]
+    },
+    "ai": "hybrid",
+    "aiRaw": "hybrid",
+    "agrees": false
+  }
+}

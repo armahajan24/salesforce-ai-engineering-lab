@@ -1,0 +1,32 @@
+{
+  "runId": "r01-req001-apex-grounded",
+  "requirement": "REQ-001",
+  "requirementFile": "requirements/REQ-001-platinum-sla-escalation.md",
+  "target": "apex-heavy-org",
+  "mode": "grounded",
+  "modelRequested": "(CLI default)",
+  "maxTurns": 30,
+  "promptChars": 21692,
+  "promptSha256": "4b3a57556ad7f77c82ac2a97ead07c68965b16026bb5b698439ddbe85a0f41df",
+  "claudeArgs": [
+    "-p",
+    "--output-format",
+    "json",
+    "--no-session-persistence",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "<empty-mcp-config>",
+    "--setting-sources",
+    "project",
+    "--max-turns",
+    "30",
+    "--tools",
+    "Read,Grep,Glob",
+    "--allowedTools",
+    "Read,Grep,Glob"
+  ],
+  "startedAt": "2026-12-16T18:47:23.732Z",
+  "wallClockMs": 3929,
+  "exitCode": 1,
+  "error": "claude output was not JSON (exit 1): Error: Claude Code cannot be launched inside another Claude Code session.\nNested sessions share runtime resources and will crash all active sessions.\nTo bypass this check, unset the CLAUDECODE environment variable.\n"
+}

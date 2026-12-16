@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <label>Case Before Save - Set Response Due</label>
+    <processType>AutoLaunchedFlow</processType>
+    <status>Active</status>
+    <interviewLabel>Case Before Save - Set Response Due {!$Flow.CurrentDateTime}</interviewLabel>
+    <formulas>
+        <name>ResponseHours</name>
+        <dataType>Number</dataType>
+        <scale>0</scale>
+        <expression>CASE(TEXT({!$Record.Account.Customer_Tier__c}), &quot;Platinum&quot;, {!$Setup.Support_Settings__c.Platinum_Response_Hours__c}, &quot;Gold&quot;, {!$Setup.Support_Settings__c.Gold_Response_Hours__c}, {!$Setup.Support_Settings__c.Default_Response_Hours__c})</expression>
+    </formulas>
+    <formulas>
+        <name>ResponseDue</name>
+        <dataType>DateTime</dataType>
+        <expression>{!$Flow.CurrentDateTime} + ({!ResponseHours} / 24)</expression>
+    </formulas>
+    <assignments>
+        <name>Set_Response_Due</name>
+        <label>Set Response Due</label>
+        <locationX>176</locationX>
+        <locationY>287</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Response_Due__c</assignToReference>
+            <operator>Assign</operator>
+            <value><elementReference>ResponseDue</elementReference></value>
+        </assignmentItems>
+    </assignments>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector><targetReference>Set_Response_Due</targetReference></connector>
+        <object>Case</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+        <triggerOrder>10</triggerOrder>
+    </start>
+</Flow>
