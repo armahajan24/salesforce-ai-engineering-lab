@@ -15,12 +15,12 @@
     "force-app/main/default/classes/TfDiscountService.cls",
     "force-app/main/default/classes/TfOrderController.cls"
   ],
-  "ms": 34526,
+  "ms": 16987,
   "summary": {
     "outcome": "Failed",
     "passing": 14,
     "failing": 1,
-    "testRunId": "707gK00001EN4O4"
+    "testRunId": "707gK00001EOBdJ"
   },
   "tests": [
     {
@@ -28,56 +28,56 @@
       "method": "applyDiscountsHandles200Orders",
       "outcome": "Pass",
       "message": "",
-      "ms": 1498
+      "ms": 2125
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "applyDiscountsRejectsInvalidAndDefaultsMissingTier",
       "outcome": "Pass",
       "message": "",
-      "ms": 73
+      "ms": 83
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "chargeMalformedAndInvalid",
       "outcome": "Pass",
       "message": "",
-      "ms": 17
+      "ms": 35
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "chargeServerErrorIsFailure",
       "outcome": "Pass",
       "message": "",
-      "ms": 9
+      "ms": 10
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "chargeSuccess",
       "outcome": "Pass",
       "message": "",
-      "ms": 9
+      "ms": 10
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "discountBulkThresholdIsInclusive",
       "outcome": "Pass",
       "message": "",
-      "ms": 9
+      "ms": 8
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "discountNullOrBlankTierIsBronze",
       "outcome": "Pass",
       "message": "",
-      "ms": 9
+      "ms": 8
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "discountRejectsInvalidInput",
       "outcome": "Pass",
       "message": "",
-      "ms": 10
+      "ms": 8
     },
     {
       "cls": "TfRefOrderPricingTest",
@@ -91,35 +91,35 @@
       "method": "flowEscalatesAtThreshold",
       "outcome": "Pass",
       "message": "",
-      "ms": 160
+      "ms": 163
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "flowFaultPathLogsAndDoesNotBlockSave",
       "outcome": "Pass",
       "message": "",
-      "ms": 142
+      "ms": 153
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "getOrdersEnforcesSharing",
       "outcome": "Pass",
       "message": "",
-      "ms": 1336
+      "ms": 1826
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "getOrdersFiltersByTierAndResistsInjection",
       "outcome": "Fail",
       "message": "System.QueryException: Key 'tier' does not exist in the bindMap",
-      "ms": 53
+      "ms": 59
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "getOrdersStripsUnreadableFields",
       "outcome": "Pass",
       "message": "",
-      "ms": 981
+      "ms": 973
     },
     {
       "cls": "TfRefOrderPricingTest",

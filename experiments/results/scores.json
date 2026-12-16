@@ -159,7 +159,27 @@
       },
       "failsOnShipped": 11,
       "mutation": {
-        "apex": null,
+        "apex": {
+          "killed": 14,
+          "total": 16,
+          "score": 0.875,
+          "killedIds": [
+            "AX01",
+            "AX02",
+            "AX03",
+            "AX04",
+            "AX05",
+            "AX06",
+            "AX07",
+            "AX08",
+            "AX10",
+            "AX11",
+            "AX12",
+            "AX13",
+            "AX15",
+            "AX16"
+          ]
+        },
         "js": {
           "killed": 12,
           "total": 16,

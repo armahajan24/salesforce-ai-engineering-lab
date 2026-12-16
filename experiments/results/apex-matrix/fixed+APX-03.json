@@ -5,12 +5,12 @@
   "deployedFiles": [
     "force-app/main/default/classes/TfOrderController.cls"
   ],
-  "ms": 39996,
+  "ms": 22480,
   "summary": {
     "outcome": "Failed",
     "passing": 14,
     "failing": 1,
-    "testRunId": "707gK00001ENF4l"
+    "testRunId": "707gK00001ENgj1"
   },
   "tests": [
     {
@@ -18,105 +18,105 @@
       "method": "applyDiscountsHandles200Orders",
       "outcome": "Pass",
       "message": "",
-      "ms": 2690
+      "ms": 1639
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "applyDiscountsRejectsInvalidAndDefaultsMissingTier",
       "outcome": "Pass",
       "message": "",
-      "ms": 94
+      "ms": 81
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "chargeMalformedAndInvalid",
       "outcome": "Pass",
       "message": "",
-      "ms": 54
+      "ms": 37
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "chargeServerErrorIsFailure",
       "outcome": "Pass",
       "message": "",
-      "ms": 13
+      "ms": 10
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "chargeSuccess",
       "outcome": "Pass",
       "message": "",
-      "ms": 13
+      "ms": 10
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "discountBulkThresholdIsInclusive",
       "outcome": "Pass",
       "message": "",
-      "ms": 11
+      "ms": 9
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "discountNullOrBlankTierIsBronze",
       "outcome": "Pass",
       "message": "",
-      "ms": 11
+      "ms": 9
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "discountRejectsInvalidInput",
       "outcome": "Pass",
       "message": "",
-      "ms": 13
+      "ms": 9
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "discountTierBasesAreCaseInsensitive",
       "outcome": "Pass",
       "message": "",
-      "ms": 12
+      "ms": 9
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "flowEscalatesAtThreshold",
       "outcome": "Pass",
       "message": "",
-      "ms": 182
+      "ms": 146
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "flowFaultPathLogsAndDoesNotBlockSave",
       "outcome": "Pass",
       "message": "",
-      "ms": 175
+      "ms": 149
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "getOrdersEnforcesSharing",
       "outcome": "Pass",
       "message": "",
-      "ms": 1484
+      "ms": 1227
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "getOrdersFiltersByTierAndResistsInjection",
       "outcome": "Pass",
       "message": "",
-      "ms": 111
+      "ms": 97
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "getOrdersStripsUnreadableFields",
       "outcome": "Fail",
       "message": "System.AssertException: Assertion Failed: Internal_Margin__c must not be returned to TF_Order_User",
-      "ms": 1080
+      "ms": 930
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "taxRates",
       "outcome": "Pass",
       "message": "",
-      "ms": 19
+      "ms": 14
     }
   ]
 }

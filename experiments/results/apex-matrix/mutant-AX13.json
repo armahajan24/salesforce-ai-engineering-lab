@@ -1,0 +1,132 @@
+{
+  "variant": "mutant-AX13",
+  "base": "fixed",
+  "mutation": {
+    "id": "AX13",
+    "op": "LIT",
+    "file": "force-app/main/default/classes/TfTaxCalculator.cls",
+    "from": "'US' => 0.0725",
+    "to": "'US' => 0.07",
+    "index": 0,
+    "line": 13,
+    "equivalent": false
+  },
+  "deployedFiles": [
+    "force-app/main/default/classes/TfPaymentGatewayClient.cls",
+    "force-app/main/default/classes/TfTaxCalculator.cls"
+  ],
+  "ms": 13993,
+  "summary": {
+    "outcome": "Failed",
+    "passing": 14,
+    "failing": 1,
+    "testRunId": "707gK00001ENmZ1"
+  },
+  "tests": [
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "applyDiscountsHandles200Orders",
+      "outcome": "Pass",
+      "message": "",
+      "ms": 1332
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "applyDiscountsRejectsInvalidAndDefaultsMissingTier",
+      "outcome": "Pass",
+      "message": "",
+      "ms": 57
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "chargeMalformedAndInvalid",
+      "outcome": "Pass",
+      "message": "",
+      "ms": 13
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "chargeServerErrorIsFailure",
+      "outcome": "Pass",
+      "message": "",
+      "ms": 6
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "chargeSuccess",
+      "outcome": "Pass",
+      "message": "",
+      "ms": 4
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "discountBulkThresholdIsInclusive",
+      "outcome": "Pass",
+      "message": "",
+      "ms": 5
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "discountNullOrBlankTierIsBronze",
+      "outcome": "Pass",
+      "message": "",
+      "ms": 5
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "discountRejectsInvalidInput",
+      "outcome": "Pass",
+      "message": "",
+      "ms": 5
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "discountTierBasesAreCaseInsensitive",
+      "outcome": "Pass",
+      "message": "",
+      "ms": 4
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "flowEscalatesAtThreshold",
+      "outcome": "Pass",
+      "message": "",
+      "ms": 96
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "flowFaultPathLogsAndDoesNotBlockSave",
+      "outcome": "Pass",
+      "message": "",
+      "ms": 94
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "getOrdersEnforcesSharing",
+      "outcome": "Pass",
+      "message": "",
+      "ms": 1154
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "getOrdersFiltersByTierAndResistsInjection",
+      "outcome": "Pass",
+      "message": "",
+      "ms": 75
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "getOrdersStripsUnreadableFields",
+      "outcome": "Pass",
+      "message": "",
+      "ms": 1065
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "taxRates",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: US 7.25%: Expected: 7.25, Actual: 7.00",
+      "ms": 7
+    }
+  ]
+}

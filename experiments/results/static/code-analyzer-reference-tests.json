@@ -1,9 +1,9 @@
 {
   "runDir": "C:\\salesforce-ai-testing-framework\\",
   "violationCounts": {
-    "total": 15,
+    "total": 14,
     "sev1": 0,
-    "sev2": 1,
+    "sev2": 0,
     "sev3": 0,
     "sev4": 14,
     "sev5": 0
@@ -11,34 +11,10 @@
   "versions": {
     "code-analyzer": "0.53.0",
     "regex": "0.40.0",
-    "pmd": "0.46.0",
-    "cpd": "0.46.0"
+    "cpd": "0.46.0",
+    "pmd": "0.46.0"
   },
   "violations": [
-    {
-      "rule": "EagerlyLoadedDescribeSObjectResult",
-      "engine": "pmd",
-      "severity": 2,
-      "tags": [
-        "Recommended",
-        "Performance",
-        "Apex"
-      ],
-      "primaryLocationIndex": 0,
-      "locations": [
-        {
-          "file": "reference-tests\\force-app\\main\\default\\classes\\TfRefOrderPricingTest.cls",
-          "startLine": 38,
-          "startColumn": 27,
-          "endLine": 38,
-          "endColumn": 64
-        }
-      ],
-      "message": "DescribeSObjectResult could be being loaded eagerly with all child relationships.",
-      "resources": [
-        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_performance.html#eagerlyloadeddescribesobjectresult"
-      ]
-    },
     {
       "rule": "ApexUnitTestClassShouldHaveRunAs",
       "engine": "pmd",

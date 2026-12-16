@@ -1,0 +1,131 @@
+{
+  "variant": "mutant-AX11",
+  "base": "fixed",
+  "mutation": {
+    "id": "AX11",
+    "op": "ROR",
+    "file": "force-app/main/default/classes/TfPaymentGatewayClient.cls",
+    "from": " <= ",
+    "to": " < ",
+    "index": 0,
+    "line": 14,
+    "equivalent": false
+  },
+  "deployedFiles": [
+    "force-app/main/default/classes/TfPaymentGatewayClient.cls"
+  ],
+  "ms": 25057,
+  "summary": {
+    "outcome": "Failed",
+    "passing": 14,
+    "failing": 1,
+    "testRunId": "707gK00001EPFGn"
+  },
+  "tests": [
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "applyDiscountsHandles200Orders",
+      "outcome": "Pass",
+      "message": "",
+      "ms": 2087
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "applyDiscountsRejectsInvalidAndDefaultsMissingTier",
+      "outcome": "Pass",
+      "message": "",
+      "ms": 80
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "chargeMalformedAndInvalid",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: zero amount rejected before callout: Expected: Invalid charge request, Actual: Malformed gateway response",
+      "ms": 38
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "chargeServerErrorIsFailure",
+      "outcome": "Pass",
+      "message": "",
+      "ms": 9
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "chargeSuccess",
+      "outcome": "Pass",
+      "message": "",
+      "ms": 9
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "discountBulkThresholdIsInclusive",
+      "outcome": "Pass",
+      "message": "",
+      "ms": 9
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "discountNullOrBlankTierIsBronze",
+      "outcome": "Pass",
+      "message": "",
+      "ms": 9
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "discountRejectsInvalidInput",
+      "outcome": "Pass",
+      "message": "",
+      "ms": 9
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "discountTierBasesAreCaseInsensitive",
+      "outcome": "Pass",
+      "message": "",
+      "ms": 9
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "flowEscalatesAtThreshold",
+      "outcome": "Pass",
+      "message": "",
+      "ms": 162
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "flowFaultPathLogsAndDoesNotBlockSave",
+      "outcome": "Pass",
+      "message": "",
+      "ms": 145
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "getOrdersEnforcesSharing",
+      "outcome": "Pass",
+      "message": "",
+      "ms": 1670
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "getOrdersFiltersByTierAndResistsInjection",
+      "outcome": "Pass",
+      "message": "",
+      "ms": 125
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "getOrdersStripsUnreadableFields",
+      "outcome": "Pass",
+      "message": "",
+      "ms": 1065
+    },
+    {
+      "cls": "TfRefOrderPricingTest",
+      "method": "taxRates",
+      "outcome": "Pass",
+      "message": "",
+      "ms": 13
+    }
+  ]
+}

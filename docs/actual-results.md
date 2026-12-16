@@ -40,7 +40,13 @@ competitor) passes on the FIXED app and fails on each single-fault variant:
 LWC: 5/5 on FIXED; LWC-01 and LWC-02 each fail 1 test with the default stubs. With the strict
 combobox stub, LWC-01 fails all 5 tests.
 
-Mutation: the reference Jest suite kills 12 of 16 JS mutants. It is not a perfect suite either.
+Mutation: the reference suite kills 14 of 16 Apex mutants (in the real org) and 12 of 16 JS mutants.
+It is not a perfect suite either. The two surviving Apex mutants:
+
+| Mutant | Change | Why it survives |
+|---|---|---|
+| AX09 | `TfPaymentGatewayClient`: `orderId == null \|\| amount == null \|\| ...` → `&&` | Measured: no reference test sends an invalid charge request (null id, null or non-positive amount). A real gap. |
+| AX14 | `TfTaxCalculator`: `amount <= 0` → `amount < 0` | Reasoned, not proven: for `amount = 0` both versions return zero (`0 * rate`), so this mutant is probably equivalent. It is still counted as live. |
 
 ## 2. Static analysis finds 3 of 10 defects
 
@@ -56,6 +62,12 @@ does fire when the same controller uses `Database.query`, but not with
 `Database.queryWithBinds(..., AccessLevel.SYSTEM_MODE)`. The PMD SOQL-injection rule flagged neither.
 
 Both static tools also flagged a second missing fault path (`Mark_Escalated`) that I did not plant.
+
+The reference test class itself, under Code Analyzer's Recommended rules, first had one severity-2
+finding (`EagerlyLoadedDescribeSObjectResult`). It was fixed with `getDescribe(SObjectDescribeOptions.DEFERRED)`,
+then redeployed and re-run with the same results (10/10 detected, 0 false alarms, 14/16 Apex mutants).
+What remains is 13 `ApexUnitTestClassShouldHaveRunAs` and 1 `ApexDoc` (severity 4), left as is:
+`static/code-analyzer-reference-tests.json`.
 
 ## 3. Golden datasets
 

@@ -14,12 +14,12 @@
   "deployedFiles": [
     "force-app/main/default/classes/TfDiscountService.cls"
   ],
-  "ms": 50522,
+  "ms": 21054,
   "summary": {
     "outcome": "Failed",
     "passing": 14,
     "failing": 1,
-    "testRunId": "707gK00001EOIwi"
+    "testRunId": "707gK00001EPklW"
   },
   "tests": [
     {
@@ -27,105 +27,105 @@
       "method": "applyDiscountsHandles200Orders",
       "outcome": "Pass",
       "message": "",
-      "ms": 1350
+      "ms": 2417
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "applyDiscountsRejectsInvalidAndDefaultsMissingTier",
       "outcome": "Pass",
       "message": "",
-      "ms": 67
+      "ms": 79
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "chargeMalformedAndInvalid",
       "outcome": "Pass",
       "message": "",
-      "ms": 24
+      "ms": 32
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "chargeServerErrorIsFailure",
       "outcome": "Pass",
       "message": "",
-      "ms": 6
+      "ms": 9
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "chargeSuccess",
       "outcome": "Pass",
       "message": "",
-      "ms": 7
+      "ms": 9
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "discountBulkThresholdIsInclusive",
       "outcome": "Fail",
       "message": "System.AssertException: Assertion Failed: 1000 qualifies for the bulk bonus: Expected: 10, Actual: 5",
-      "ms": 9
+      "ms": 13
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "discountNullOrBlankTierIsBronze",
       "outcome": "Pass",
       "message": "",
-      "ms": 6
+      "ms": 8
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "discountRejectsInvalidInput",
       "outcome": "Pass",
       "message": "",
-      "ms": 6
+      "ms": 9
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "discountTierBasesAreCaseInsensitive",
       "outcome": "Pass",
       "message": "",
-      "ms": 6
+      "ms": 8
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "flowEscalatesAtThreshold",
       "outcome": "Pass",
       "message": "",
-      "ms": 122
+      "ms": 143
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "flowFaultPathLogsAndDoesNotBlockSave",
       "outcome": "Pass",
       "message": "",
-      "ms": 118
+      "ms": 136
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "getOrdersEnforcesSharing",
       "outcome": "Pass",
       "message": "",
-      "ms": 1134
+      "ms": 1376
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "getOrdersFiltersByTierAndResistsInjection",
       "outcome": "Pass",
       "message": "",
-      "ms": 96
+      "ms": 120
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "getOrdersStripsUnreadableFields",
       "outcome": "Pass",
       "message": "",
-      "ms": 953
+      "ms": 976
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "taxRates",
       "outcome": "Pass",
       "message": "",
-      "ms": 8
+      "ms": 13
     }
   ]
 }

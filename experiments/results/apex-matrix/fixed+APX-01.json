@@ -5,12 +5,12 @@
   "deployedFiles": [
     "force-app/main/default/classes/TfOrderService.cls"
   ],
-  "ms": 20650,
+  "ms": 22381,
   "summary": {
     "outcome": "Failed",
     "passing": 14,
     "failing": 1,
-    "testRunId": "707gK00001ELh27"
+    "testRunId": "707gK00001EPUwt"
   },
   "tests": [
     {
@@ -18,105 +18,105 @@
       "method": "applyDiscountsHandles200Orders",
       "outcome": "Fail",
       "message": "System.LimitException: Too many SOQL queries: 101",
-      "ms": 871
+      "ms": 1376
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "applyDiscountsRejectsInvalidAndDefaultsMissingTier",
       "outcome": "Pass",
       "message": "",
-      "ms": 54
+      "ms": 108
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "chargeMalformedAndInvalid",
       "outcome": "Pass",
       "message": "",
-      "ms": 14
+      "ms": 45
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "chargeServerErrorIsFailure",
       "outcome": "Pass",
       "message": "",
-      "ms": 6
+      "ms": 12
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "chargeSuccess",
       "outcome": "Pass",
       "message": "",
-      "ms": 6
+      "ms": 11
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "discountBulkThresholdIsInclusive",
       "outcome": "Pass",
       "message": "",
-      "ms": 5
+      "ms": 11
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "discountNullOrBlankTierIsBronze",
       "outcome": "Pass",
       "message": "",
-      "ms": 4
+      "ms": 11
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "discountRejectsInvalidInput",
       "outcome": "Pass",
       "message": "",
-      "ms": 5
+      "ms": 11
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "discountTierBasesAreCaseInsensitive",
       "outcome": "Pass",
       "message": "",
-      "ms": 5
+      "ms": 11
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "flowEscalatesAtThreshold",
       "outcome": "Pass",
       "message": "",
-      "ms": 101
+      "ms": 416
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "flowFaultPathLogsAndDoesNotBlockSave",
       "outcome": "Pass",
       "message": "",
-      "ms": 99
+      "ms": 177
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "getOrdersEnforcesSharing",
       "outcome": "Pass",
       "message": "",
-      "ms": 1123
+      "ms": 1565
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "getOrdersFiltersByTierAndResistsInjection",
       "outcome": "Pass",
       "message": "",
-      "ms": 73
+      "ms": 153
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "getOrdersStripsUnreadableFields",
       "outcome": "Pass",
       "message": "",
-      "ms": 727
+      "ms": 1149
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "taxRates",
       "outcome": "Pass",
       "message": "",
-      "ms": 6
+      "ms": 18
     }
   ]
 }

@@ -14,12 +14,12 @@
   "deployedFiles": [
     "force-app/main/default/classes/TfDiscountService.cls"
   ],
-  "ms": 29361,
+  "ms": 18976,
   "summary": {
     "outcome": "Failed",
     "passing": 13,
     "failing": 2,
-    "testRunId": "707gK00001EOtj9"
+    "testRunId": "707gK00001EO4IN"
   },
   "tests": [
     {
@@ -27,35 +27,35 @@
       "method": "applyDiscountsHandles200Orders",
       "outcome": "Pass",
       "message": "",
-      "ms": 2350
+      "ms": 2324
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "applyDiscountsRejectsInvalidAndDefaultsMissingTier",
       "outcome": "Fail",
       "message": "System.AssertException: Assertion Failed: negative amount is rejected: Expected: Rejected, Actual: Approved",
-      "ms": 104
+      "ms": 94
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "chargeMalformedAndInvalid",
       "outcome": "Pass",
       "message": "",
-      "ms": 30
+      "ms": 50
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "chargeServerErrorIsFailure",
       "outcome": "Pass",
       "message": "",
-      "ms": 13
+      "ms": 12
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "chargeSuccess",
       "outcome": "Pass",
       "message": "",
-      "ms": 12
+      "ms": 14
     },
     {
       "cls": "TfRefOrderPricingTest",
@@ -69,14 +69,14 @@
       "method": "discountNullOrBlankTierIsBronze",
       "outcome": "Pass",
       "message": "",
-      "ms": 12
+      "ms": 11
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "discountRejectsInvalidInput",
       "outcome": "Fail",
       "message": "System.AssertException: Assertion Failed: Assertion failed: expected DiscountException for (null, Gold)",
-      "ms": 14
+      "ms": 13
     },
     {
       "cls": "TfRefOrderPricingTest",
@@ -90,35 +90,35 @@
       "method": "flowEscalatesAtThreshold",
       "outcome": "Pass",
       "message": "",
-      "ms": 188
+      "ms": 186
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "flowFaultPathLogsAndDoesNotBlockSave",
       "outcome": "Pass",
       "message": "",
-      "ms": 174
+      "ms": 181
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "getOrdersEnforcesSharing",
       "outcome": "Pass",
       "message": "",
-      "ms": 1500
+      "ms": 1694
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "getOrdersFiltersByTierAndResistsInjection",
       "outcome": "Pass",
       "message": "",
-      "ms": 148
+      "ms": 154
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "getOrdersStripsUnreadableFields",
       "outcome": "Pass",
       "message": "",
-      "ms": 1082
+      "ms": 1158
     },
     {
       "cls": "TfRefOrderPricingTest",

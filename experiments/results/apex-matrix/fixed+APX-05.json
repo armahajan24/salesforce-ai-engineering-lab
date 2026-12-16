@@ -5,12 +5,12 @@
   "deployedFiles": [
     "force-app/main/default/classes/TfDiscountService.cls"
   ],
-  "ms": 16686,
+  "ms": 23137,
   "summary": {
     "outcome": "Failed",
     "passing": 13,
     "failing": 2,
-    "testRunId": "707gK00001EMY39"
+    "testRunId": "707gK00001EPiYP"
   },
   "tests": [
     {
@@ -18,21 +18,21 @@
       "method": "applyDiscountsHandles200Orders",
       "outcome": "Pass",
       "message": "",
-      "ms": 1121
+      "ms": 1459
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "applyDiscountsRejectsInvalidAndDefaultsMissingTier",
       "outcome": "Fail",
       "message": "System.NullPointerException: Attempt to de-reference a null object",
-      "ms": 32
+      "ms": 36
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "chargeMalformedAndInvalid",
       "outcome": "Pass",
       "message": "",
-      "ms": 18
+      "ms": 15
     },
     {
       "cls": "TfRefOrderPricingTest",
@@ -46,21 +46,21 @@
       "method": "chargeSuccess",
       "outcome": "Pass",
       "message": "",
-      "ms": 5
+      "ms": 7
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "discountBulkThresholdIsInclusive",
       "outcome": "Pass",
       "message": "",
-      "ms": 3
+      "ms": 4
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "discountNullOrBlankTierIsBronze",
       "outcome": "Fail",
       "message": "System.NullPointerException: Attempt to de-reference a null object",
-      "ms": 3
+      "ms": 4
     },
     {
       "cls": "TfRefOrderPricingTest",
@@ -81,42 +81,42 @@
       "method": "flowEscalatesAtThreshold",
       "outcome": "Pass",
       "message": "",
-      "ms": 97
+      "ms": 99
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "flowFaultPathLogsAndDoesNotBlockSave",
       "outcome": "Pass",
       "message": "",
-      "ms": 94
+      "ms": 105
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "getOrdersEnforcesSharing",
       "outcome": "Pass",
       "message": "",
-      "ms": 1000
+      "ms": 1054
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "getOrdersFiltersByTierAndResistsInjection",
       "outcome": "Pass",
       "message": "",
-      "ms": 62
+      "ms": 63
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "getOrdersStripsUnreadableFields",
       "outcome": "Pass",
       "message": "",
-      "ms": 759
+      "ms": 706
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "taxRates",
       "outcome": "Pass",
       "message": "",
-      "ms": 5
+      "ms": 6
     }
   ]
 }

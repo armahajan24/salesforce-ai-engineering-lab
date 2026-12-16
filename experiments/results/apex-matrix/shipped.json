@@ -2,25 +2,13 @@
   "variant": "shipped",
   "base": "shipped",
   "mutation": null,
-  "deployedFiles": [
-    "force-app/main/default/classes/TfDiscountService.cls",
-    "force-app/main/default/classes/TfDiscountService.cls-meta.xml",
-    "force-app/main/default/classes/TfOrderController.cls",
-    "force-app/main/default/classes/TfOrderController.cls-meta.xml",
-    "force-app/main/default/classes/TfOrderService.cls",
-    "force-app/main/default/classes/TfOrderService.cls-meta.xml",
-    "force-app/main/default/classes/TfPaymentGatewayClient.cls",
-    "force-app/main/default/classes/TfPaymentGatewayClient.cls-meta.xml",
-    "force-app/main/default/classes/TfTaxCalculator.cls",
-    "force-app/main/default/classes/TfTaxCalculator.cls-meta.xml",
-    "force-app/main/default/flows/TF_Order_Escalation.flow-meta.xml"
-  ],
-  "ms": 22838,
+  "deployedFiles": [],
+  "ms": 27034,
   "summary": {
     "outcome": "Failed",
     "passing": 6,
     "failing": 9,
-    "testRunId": "707gK00001ENBc6"
+    "testRunId": "707gK00001EOAkj"
   },
   "tests": [
     {
@@ -28,105 +16,105 @@
       "method": "applyDiscountsHandles200Orders",
       "outcome": "Fail",
       "message": "System.LimitException: Too many SOQL queries: 101",
-      "ms": 1935
+      "ms": 1126
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "applyDiscountsRejectsInvalidAndDefaultsMissingTier",
       "outcome": "Fail",
       "message": "System.NullPointerException: Attempt to de-reference a null object",
-      "ms": 63
+      "ms": 49
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "chargeMalformedAndInvalid",
       "outcome": "Pass",
       "message": "",
-      "ms": 69
+      "ms": 41
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "chargeServerErrorIsFailure",
       "outcome": "Fail",
       "message": "System.AssertException: Assertion Failed: 500 is a failure",
-      "ms": 13
+      "ms": 12
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "chargeSuccess",
       "outcome": "Pass",
       "message": "",
-      "ms": 12
+      "ms": 11
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "discountBulkThresholdIsInclusive",
       "outcome": "Fail",
       "message": "System.AssertException: Assertion Failed: 1000 qualifies for the bulk bonus: Expected: 10, Actual: 5",
-      "ms": 19
+      "ms": 16
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "discountNullOrBlankTierIsBronze",
       "outcome": "Fail",
       "message": "System.NullPointerException: Attempt to de-reference a null object",
-      "ms": 12
+      "ms": 10
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "discountRejectsInvalidInput",
       "outcome": "Pass",
       "message": "",
-      "ms": 12
+      "ms": 11
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "discountTierBasesAreCaseInsensitive",
       "outcome": "Pass",
       "message": "",
-      "ms": 12
+      "ms": 10
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "flowEscalatesAtThreshold",
       "outcome": "Pass",
       "message": "",
-      "ms": 212
+      "ms": 174
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "flowFaultPathLogsAndDoesNotBlockSave",
       "outcome": "Fail",
       "message": "System.AssertException: Assertion Failed: save must not be blocked by the audit failure: (Database.Error[getFields=();getMessage=We can't save this record because the “TF Order Escalation” process failed. Give your Salesforce admin these details. CANNOT_EXECUTE_FLOW_TRIGGER: This error occurred when the flow tried to create records: REQUIRED_FIELD_MISSING: Required fields are missing: [Reason__c].",
-      "ms": 96
+      "ms": 81
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "getOrdersEnforcesSharing",
       "outcome": "Fail",
       "message": "System.AssertException: Assertion Failed: user sees only the order they own (Private OWD): Expected: 1, Actual: 2",
-      "ms": 1509
+      "ms": 1549
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "getOrdersFiltersByTierAndResistsInjection",
       "outcome": "Fail",
       "message": "System.AssertException: Assertion Failed: injection payload matches nothing: Expected: 0, Actual: 2",
-      "ms": 107
+      "ms": 96
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "getOrdersStripsUnreadableFields",
       "outcome": "Fail",
       "message": "System.AssertException: Assertion Failed: Internal_Margin__c must not be returned to TF_Order_User",
-      "ms": 1042
+      "ms": 1055
     },
     {
       "cls": "TfRefOrderPricingTest",
       "method": "taxRates",
       "outcome": "Pass",
       "message": "",
-      "ms": 38
+      "ms": 20
     }
   ]
 }

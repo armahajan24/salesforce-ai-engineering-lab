@@ -30,7 +30,8 @@ Read these before quoting any number from this repo.
 - **Non-compiling Apex classes are dropped,** and recorded. A run whose classes fail to compile
   scores 0 on Apex defects even if its intent was right.
 - **Mutation scores include possible equivalent mutants.** None were manually confirmed equivalent
-  (`EQUIVALENT` set in `generate-mutants.mjs` is empty). Apex mutants are a deterministic sample of
+  (`EQUIVALENT` set in `generate-mutants.mjs` is empty). AX14 (`<= 0` → `< 0` in the tax
+  calculator) looks equivalent on reading, but it is still counted, so Apex scores may be 1/16 low. Apex mutants are a deterministic sample of
   16 (cost: one deploy plus one full test run each).
 - **Assertion-quality heuristics are syntactic.** They count assertions, messages and trivial
   patterns. They cannot tell whether an assertion checks the right thing.

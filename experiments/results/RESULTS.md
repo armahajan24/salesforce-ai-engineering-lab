@@ -22,7 +22,7 @@ Static detection: Recommended 1/10, all rules 3/10 (a violation counts only if i
 
 ## 2. Harness validation (reference suite)
 
-The hand-written reference suite (written with knowledge of the manifest, **not** an experiment condition) detected **10/10** defects, with 0 tests failing on FIXED. Apex mutation: n/a; JS mutation: 12/16.
+The hand-written reference suite (written with knowledge of the manifest, **not** an experiment condition) detected **10/10** defects, with 0 tests failing on FIXED. Apex mutation: 14/16; JS mutation: 12/16.
 
 ## 3. Test-generation conditions
 

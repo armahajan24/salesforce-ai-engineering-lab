@@ -35,7 +35,7 @@ private class TfRefOrderPricingTest {
     }
 
     private static Id fakeOrderId() {
-        return Id.valueOf(TF_Order__c.SObjectType.getDescribe().getKeyPrefix() + '000000000001');
+        return Id.valueOf(TF_Order__c.SObjectType.getDescribe(SObjectDescribeOptions.DEFERRED).getKeyPrefix() + '000000000001');
     }
 
     // ---------- R1 discount ----------
