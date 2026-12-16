@@ -19,7 +19,11 @@ The fixes live only as snippets in `defects/manifest.json`.
 - Never fabricate results. Every number in docs must come from `experiments/results/` and be
   reproducible with `npm run score`. If something was not measured, say so.
 - Never give `defects/manifest.json` (or anything that reveals it) to a test-generation run.
-- Do not push or create GitHub repos without the owner's approval.
+- Do not push or create GitHub repos without the owner's approval. Any GitHub repo for this project
+  must be **private** (`gh repo create ... --private`). Never create a public repo.
+- Never put anything about orgs other than `LinkedinOrg` in files or commits (names, domains, org
+  ids, usernames, e-mails). Run `npm run privacy` before every commit; it also reads a git-ignored
+  `.privacy-denylist` of private terms that must never be written into the repo itself.
 
 ## Commands
 

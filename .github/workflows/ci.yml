@@ -29,6 +29,8 @@ jobs:
       - run: npm run test:unit
       - run: npm run test:stubs
       - run: npm run selfcheck
+      # Generic checks only in CI (org ids, instance domains, e-mails); the private deny-list stays local.
+      - run: npm run privacy
 
   scorer:
     name: Re-score committed raw results (reproducibility)
