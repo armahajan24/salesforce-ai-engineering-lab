@@ -1,8 +1,8 @@
 // Creates (idempotently) the least-privilege AI integration user in the LAB org and logs it
 // into the sf CLI with the JWT bearer flow. No password ever exists for this user.
 //   license/profile : Salesforce Integration / "Minimum Access - API Only Integrations"
-//   PSL             : Salesforce API Integration
-//   permission set  : Hal_Integration_Access (also the ECA pre-authorization)
+//   PSL             : Salesforce API Integration, Einstein Prompt Templates
+//   permission sets : Hal_Integration_Access (also the ECA pre-authorization), Prompt Template User
 //   public group    : Hal_AI_Integration (target of the Case sharing rule)
 // Usage: node setup/create-integration-user.mjs [adminAlias=LinkedinOrg] [integrationAlias=HalIntegration]
 import { execFileSync } from 'node:child_process';
@@ -50,14 +50,21 @@ if (!user) {
   console.log('integration user exists');
 }
 
-const psl = one("SELECT Id FROM PermissionSetLicense WHERE DeveloperName='SalesforceAPIIntegrationPsl'");
-if (!one(`SELECT Id FROM PermissionSetLicenseAssign WHERE AssigneeId='${user.Id}' AND PermissionSetLicenseId='${psl.Id}'`)) {
-  create('PermissionSetLicenseAssign', { AssigneeId: user.Id, PermissionSetLicenseId: psl.Id });
+// Licenses and permission sets. Prompt Templates is needed for Prompt Builder generations over REST
+// (without it: 403 FUNCTIONALITY_NOT_ENABLED, experiment log F13).
+for (const name of ['SalesforceAPIIntegrationPsl', 'EinsteinGPTPromptTemplatesPsl']) {
+  const psl = one(`SELECT Id FROM PermissionSetLicense WHERE DeveloperName='${name}'`);
+  if (!one(`SELECT Id FROM PermissionSetLicenseAssign WHERE AssigneeId='${user.Id}' AND PermissionSetLicenseId='${psl.Id}'`)) {
+    create('PermissionSetLicenseAssign', { AssigneeId: user.Id, PermissionSetLicenseId: psl.Id });
+  }
+}
+for (const name of ['Hal_Integration_Access', 'EinsteinGPTPromptTemplateUser']) {
+  const ps = one(`SELECT Id FROM PermissionSet WHERE Name='${name}'`);
+  if (!one(`SELECT Id FROM PermissionSetAssignment WHERE AssigneeId='${user.Id}' AND PermissionSetId='${ps.Id}'`)) {
+    create('PermissionSetAssignment', { AssigneeId: user.Id, PermissionSetId: ps.Id });
+  }
 }
 const ps = one("SELECT Id FROM PermissionSet WHERE Name='Hal_Integration_Access'");
-if (!one(`SELECT Id FROM PermissionSetAssignment WHERE AssigneeId='${user.Id}' AND PermissionSetId='${ps.Id}'`)) {
-  create('PermissionSetAssignment', { AssigneeId: user.Id, PermissionSetId: ps.Id });
-}
 const group = one("SELECT Id FROM Group WHERE DeveloperName='Hal_AI_Integration'");
 if (!one(`SELECT Id FROM GroupMember WHERE GroupId='${group.Id}' AND UserOrGroupId='${user.Id}'`)) {
   create('GroupMember', { GroupId: group.Id, UserOrGroupId: user.Id });
