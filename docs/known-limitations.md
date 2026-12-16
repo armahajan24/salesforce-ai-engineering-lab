@@ -56,3 +56,7 @@ Read these before quoting any number from this repo.
 - **Agentforce agent has no knowledge source or custom actions,** so the Agentforce tests cover
   routing, refusal and "does not invent facts", not correct answers.
 - **Apex coverage per run** is measured on the SHIPPED app only.
+- **LinkedIn post 07 (generic vs skills vs subagents) is a template only.**
+  `linkedin-content/posts/07-DRAFT-ai-conditions.md` has placeholders and no numbers, because the
+  generation runs it would report on have not been executed. It must not be published until
+  `RESULTS.md` section 3 has measured results.
