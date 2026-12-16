@@ -1,0 +1,22 @@
+# Secrets - never commit
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+certs/
+# Runtime state
+app/.data/
+evals/raw/
+# Salesforce
+.sf/
+.sfdx/
+.localdevserver/
+# Node
+node_modules/
+dist/
+coverage/
+*.log
+*.tsbuildinfo
+.DS_Store
+Thumbs.db

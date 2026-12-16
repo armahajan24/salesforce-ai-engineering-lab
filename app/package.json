@@ -1,0 +1,31 @@
+{
+  "name": "@hal/app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Salesforce Headless AI Lab - MCP server, approval service and Claude runtimes",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "mcp": "tsx src/mcp/stdio.ts",
+    "server": "tsx src/server/index.ts",
+    "approve": "tsx src/cli/proposals.ts"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.22.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "express": "^5.3.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vitest": "^3.2.7"
+  }
+}

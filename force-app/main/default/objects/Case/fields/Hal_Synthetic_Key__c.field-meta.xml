@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Hal_Synthetic_Key__c</fullName>
+    <description>Headless AI Lab: stable key for idempotent upsert of synthetic demo data. Never holds real data.</description>
+    <externalId>true</externalId>
+    <label>HAL Synthetic Key</label>
+    <length>40</length>
+    <required>false</required>
+    
+    <type>Text</type>
+    <unique>true</unique>
+    <caseSensitive>false</caseSensitive>
+</CustomField>

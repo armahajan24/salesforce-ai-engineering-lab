@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Headless AI Lab: immutable-by-convention audit trail of every AI-proposed, human-approved write. Idempotency_Key__c is unique, so replaying the same approval fails at the database.</description>
+    <enableActivities>false</enableActivities>
+    <enableBulkApi>true</enableBulkApi>
+    <enableFeeds>false</enableFeeds>
+    <enableHistory>false</enableHistory>
+    <enableReports>true</enableReports>
+    <enableSearch>false</enableSearch>
+    <enableSharing>true</enableSharing>
+    <enableStreamingApi>true</enableStreamingApi>
+    <externalSharingModel>Private</externalSharingModel>
+    <label>HAL Action Audit</label>
+    <nameField>
+        <displayFormat>AUD-{000000}</displayFormat>
+        <label>Audit Number</label>
+        <type>AutoNumber</type>
+    </nameField>
+    <pluralLabel>HAL Action Audits</pluralLabel>
+    <sharingModel>Private</sharingModel>
+    <visibility>Public</visibility>
+</CustomObject>
