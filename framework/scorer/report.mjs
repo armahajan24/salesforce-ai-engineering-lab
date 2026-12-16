@@ -78,6 +78,16 @@ if (ref) {
 
 // ---- conditions ----
 p('## 3. Test-generation conditions', '');
+// Run status from the runner. "not-run" and "blocked-auth" runs produced no model output and are never scored.
+const runStatus = maybe(path.join(RES, 'generation-runs-status.json'));
+if (runStatus && Object.keys(runStatus.runs).length) {
+  const groups = {};
+  for (const [id, r] of Object.entries(runStatus.runs)) (groups[`${r.status}: ${r.reason || ''}`.replace(/: $/, '')] ||= []).push(`${id}`);
+  p('Run status (`generation-runs-status.json`):', '');
+  p('| Status | Runs |', '|---|---|');
+  for (const [k, ids] of Object.entries(groups)) p(`| ${k} | ${ids.join(' ')} |`);
+  p('');
+}
 const conds = scores ? scores.conditions : {};
 if (!Object.keys(conds).length) {
   p('No generation runs have been scored yet.', '');
@@ -133,7 +143,7 @@ if (qa && qa.runs.length) {
   p('| Run | Correct (of 10) | Answerable correct (of 8) | Abstained correctly (of 2) | Citation precision | Cost USD |', '|---|---|---|---|---|---|');
   for (const r of qa.runs) p(r.parseError ? `| ${r.runId} | unparseable | | | | |` : `| ${r.runId} | ${r.correct} | ${r.answerableCorrect} | ${r.abstainedCorrectly} | ${pct(r.citationPrecision)} (${r.citations} citations) | ${num(r.cost, 2)} |`);
   p('');
-} else p('Not run yet.', '');
+} else p('Not run (Q1–Q3; see the run status in section 3).', '');
 
 // ---- agentforce ----
 p('## 6. Agentforce evaluation (TF_Order_Assistant, AiEvaluationDefinition)', '');

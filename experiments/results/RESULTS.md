@@ -26,6 +26,12 @@ The hand-written reference suite (written with knowledge of the manifest, **not*
 
 ## 3. Test-generation conditions
 
+Run status (`generation-runs-status.json`):
+
+| Status | Runs |
+|---|---|
+| not-run: standalone claude CLI not logged in (claude auth status: loggedIn false) | A1 A2 A3 A4 B1 B2 B3 B4 C1 C2 C3 C4 Q1 Q2 Q3 |
+
 No generation runs have been scored yet.
 
 ## 4. Golden datasets (anonymous Apex against the org)
@@ -37,7 +43,7 @@ No generation runs have been scored yet.
 
 ## 5. Groundedness QA (golden questions with citations)
 
-Not run yet.
+Not run (Q1–Q3; see the run status in section 3).
 
 ## 6. Agentforce evaluation (TF_Order_Assistant, AiEvaluationDefinition)
 

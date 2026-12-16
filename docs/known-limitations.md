@@ -46,8 +46,9 @@ Read these before quoting any number from this repo.
 ## Things not done or not working
 
 - **Generation runs were blocked** at the time of writing: the standalone Claude Code CLI on the
-  build machine was not logged in (see experiment log #3). Section 3 of `RESULTS.md` stays empty
-  until the runs are executed; nothing in it is estimated.
+  build machine was not logged in (see experiment log #3 and #15). All 12 runs and the 3 QA runs are
+  recorded as `not-run` in `generation-runs-status.json`. Section 3 of `RESULTS.md` shows that status
+  and no scores until the runs are executed; nothing in it is estimated.
 - **Browser E2E was written but not executed.** It needs a browser session the user creates; the
   framework deliberately never automates sign-in.
 - **Agentforce topic assertions fail for generated topic names** (reported topic `"p"`), so topic

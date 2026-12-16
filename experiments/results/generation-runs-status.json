@@ -1,0 +1,79 @@
+{
+  "runs": {
+    "A1": {
+      "status": "not-run",
+      "reason": "standalone claude CLI not logged in (claude auth status: loggedIn false)",
+      "recorded": "2026-12-16"
+    },
+    "A2": {
+      "status": "not-run",
+      "reason": "standalone claude CLI not logged in (claude auth status: loggedIn false)",
+      "recorded": "2026-12-16"
+    },
+    "A3": {
+      "status": "not-run",
+      "reason": "standalone claude CLI not logged in (claude auth status: loggedIn false)",
+      "recorded": "2026-12-16"
+    },
+    "A4": {
+      "status": "not-run",
+      "reason": "standalone claude CLI not logged in (claude auth status: loggedIn false)",
+      "recorded": "2026-12-16"
+    },
+    "B1": {
+      "status": "not-run",
+      "reason": "standalone claude CLI not logged in (claude auth status: loggedIn false)",
+      "recorded": "2026-12-16"
+    },
+    "B2": {
+      "status": "not-run",
+      "reason": "standalone claude CLI not logged in (claude auth status: loggedIn false)",
+      "recorded": "2026-12-16"
+    },
+    "B3": {
+      "status": "not-run",
+      "reason": "standalone claude CLI not logged in (claude auth status: loggedIn false)",
+      "recorded": "2026-12-16"
+    },
+    "B4": {
+      "status": "not-run",
+      "reason": "standalone claude CLI not logged in (claude auth status: loggedIn false)",
+      "recorded": "2026-12-16"
+    },
+    "C1": {
+      "status": "not-run",
+      "reason": "standalone claude CLI not logged in (claude auth status: loggedIn false)",
+      "recorded": "2026-12-16"
+    },
+    "C2": {
+      "status": "not-run",
+      "reason": "standalone claude CLI not logged in (claude auth status: loggedIn false)",
+      "recorded": "2026-12-16"
+    },
+    "C3": {
+      "status": "not-run",
+      "reason": "standalone claude CLI not logged in (claude auth status: loggedIn false)",
+      "recorded": "2026-12-16"
+    },
+    "C4": {
+      "status": "not-run",
+      "reason": "standalone claude CLI not logged in (claude auth status: loggedIn false)",
+      "recorded": "2026-12-16"
+    },
+    "Q1": {
+      "status": "not-run",
+      "reason": "standalone claude CLI not logged in (claude auth status: loggedIn false)",
+      "recorded": "2026-12-16"
+    },
+    "Q2": {
+      "status": "not-run",
+      "reason": "standalone claude CLI not logged in (claude auth status: loggedIn false)",
+      "recorded": "2026-12-16"
+    },
+    "Q3": {
+      "status": "not-run",
+      "reason": "standalone claude CLI not logged in (claude auth status: loggedIn false)",
+      "recorded": "2026-12-16"
+    }
+  }
+}

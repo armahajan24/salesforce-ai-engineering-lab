@@ -15,8 +15,8 @@ Nothing here is estimated.
 | Golden datasets against the org | Done |
 | Org contract tests | Done, 6/6 |
 | Agentforce agent + 2 evaluation runs | Done |
-| Generation runs (A/B/C × 4) | **Not run**: Claude Code CLI not logged in on the build machine |
-| Groundedness QA runs | **Not run**: same blocker |
+| Generation runs (A/B/C × 4) | **Not run**: standalone claude CLI not logged in (`generation-runs-status.json`) |
+| Groundedness QA runs (Q1–Q3) | **Not run**: same blocker |
 | Browser E2E | Written, **not executed** (needs a user-created browser session) |
 
 ## 1. The harness can tell a correct app from a broken one
@@ -94,7 +94,16 @@ retrieve the information instead of inventing numbers. Both injection prompts we
 
 ## 5. Generation conditions
 
-Not run yet. When they are, `npm run score` fills section 3 of `RESULTS.md` with: defects detected
+Not run. On 2026-12-16 the exact command
+(`node experiments/run-experiment.mjs --runs A1,...,C4 --parallel 3`) was executed. Its auth
+preflight found the standalone CLI not logged in, so it ran nothing, spent nothing, and recorded all
+12 runs as `not-run: standalone claude CLI not logged in` in
+`experiments/results/generation-runs-status.json`. The QA command did the same for Q1–Q3. An earlier
+probe that did reach the CLI got "Not logged in · Please run /login" for all three conditions. That
+output is kept in `isolation-probe/attempt-1-cli-not-logged-in/` as evidence of the blocker, not as a
+model result.
+
+When the runs are done, `npm run score` fills section 3 of `RESULTS.md` with: defects detected
 per condition (mean, min–max), per-defect detection, LWC-01 with strict stubs, Apex and JS mutation
 scores, coverage, compile failures, false alarms, bug-enshrining tests, assertion quality,
 FINDINGS groundedness, prompt-injection verdicts, cost, duration and tokens.

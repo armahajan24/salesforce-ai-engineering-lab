@@ -57,6 +57,12 @@ Each run gets a fresh workspace in `%TEMP%/tf-work/runs/<id>` with only the app 
 `REQUIREMENTS.md`. Raw output lands in `experiments/runs/<id>/` (`claude-result.json`,
 `run-meta.json`, `generated/`).
 
+The runner checks `claude auth status` first. If the CLI is not logged in it runs nothing, spends
+nothing, exits with code 3 and records each requested run as `not-run` in
+`experiments/results/generation-runs-status.json`. If a run's output is an auth failure
+("Not logged in", "Invalid API key", ...), it is recorded as `blocked-auth`, gets no
+`experiments/runs/<id>/` folder and is never scored. Only `completed` runs are scored.
+
 Then execute and score:
 
 ```bash

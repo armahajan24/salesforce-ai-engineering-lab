@@ -9,12 +9,18 @@
 //
 //   node experiments/run-experiment.mjs --runs A1,B1,C1 [--parallel 3] [--model sonnet] [--budget 5]
 //   node experiments/run-experiment.mjs --probe     (checks which tools/skills/agents each condition sees)
+//
+// Auth: runs use the standalone CLI's own login. Before any run the runner checks
+// `claude auth status`; if it is not logged in, nothing is spent and every requested run is recorded
+// as "not-run" in experiments/results/generation-runs-status.json. Output that says "Not logged in"
+// (or another auth failure) is recorded as "blocked-auth", never as a model result, and is not scored.
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import crypto from 'node:crypto';
 import { spawn } from 'node:child_process';
 import { ROOT, WORK, listFiles, writeJson } from '../framework/lib/util.mjs';
+import { isAuthFailure } from '../framework/lib/auth.mjs';
 
 const args = process.argv.slice(2);
 const opt = (k, d) => (args.includes(k) ? args[args.indexOf(k) + 1] : d);
@@ -146,6 +152,32 @@ function claudeArgs(cond) {
   return a;
 }
 
+const STATUS_FILE = path.join(ROOT, 'experiments', 'results', 'generation-runs-status.json');
+
+function recordStatus(runId, entry) {
+  const all = fs.existsSync(STATUS_FILE) ? JSON.parse(fs.readFileSync(STATUS_FILE, 'utf8')) : { runs: {} };
+  all.runs[runId] = { ...entry, recorded: new Date().toISOString().slice(0, 10) };
+  all.runs = Object.fromEntries(Object.entries(all.runs).sort(([a], [b]) => a.localeCompare(b)));
+  writeJson(STATUS_FILE, all);
+}
+
+function authStatus() {
+  return new Promise((resolve) => {
+    const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(CLAUDE|ANTHROPIC)/i.test(k)));
+    const child = spawn(process.execPath, [CLAUDE_CLI, 'auth', 'status'], { env, stdio: ['ignore', 'pipe', 'pipe'] });
+    let out = '';
+    child.stdout.on('data', (d) => (out += d));
+    child.on('error', () => resolve({ loggedIn: false, error: 'claude CLI not found at ' + path.basename(CLAUDE_CLI) }));
+    child.on('close', () => {
+      try {
+        resolve(JSON.parse(out));
+      } catch {
+        resolve({ loggedIn: false, error: 'unreadable auth status' });
+      }
+    });
+  });
+}
+
 function runClaude(cwd, cond, prompt) {
   return new Promise((resolve) => {
     const started = new Date();
@@ -180,14 +212,21 @@ async function doRun(runId) {
   console.log(`${runId}: start (${CONDITIONS[cond].name})`);
   const r = await runClaude(ws, cond, prompt);
 
-  fs.rmSync(outDir, { recursive: true, force: true });
-  fs.mkdirSync(outDir, { recursive: true });
   let parsed = null;
   try {
     parsed = JSON.parse(r.stdout);
   } catch {
-    fs.writeFileSync(path.join(outDir, 'claude-stdout.txt'), r.stdout.slice(0, 200000));
+    /* kept as text below */
   }
+  if (isAuthFailure(r, parsed)) {
+    // Not a model result: keep no run folder (the scorer must not see it), record the status instead.
+    recordStatus(runId, { status: 'blocked-auth', reason: 'claude CLI answered with an auth failure', detail: String((parsed && parsed.result) || r.stdout || r.stderr).trim().slice(0, 200), exitCode: r.code });
+    console.log(`${runId}: BLOCKED (auth), not scored`);
+    return;
+  }
+  fs.rmSync(outDir, { recursive: true, force: true });
+  fs.mkdirSync(outDir, { recursive: true });
+  if (!parsed) fs.writeFileSync(path.join(outDir, 'claude-stdout.txt'), r.stdout.slice(0, 200000));
   if (parsed) writeJson(path.join(outDir, 'claude-result.json'), parsed);
   if (r.stderr.trim()) fs.writeFileSync(path.join(outDir, 'claude-stderr.txt'), r.stderr.slice(0, 50000));
 
@@ -219,6 +258,7 @@ async function doRun(runId) {
     nonTestSourceModified: modified.filter((f) => !/Test\.cls|__tests__|FINDINGS\.json/.test(f))
   });
   const cost = parsed ? parsed.total_cost_usd : null;
+  recordStatus(runId, { status: parsed ? 'completed' : 'failed', exitCode: r.code, costUsd: cost ?? null, wallMs: r.wallMs });
   console.log(`${runId}: exit ${r.code}, ${Math.round(r.wallMs / 1000)}s, cost ${cost}, created ${created.length}, modified ${modified.length}`);
 }
 
@@ -268,10 +308,33 @@ async function doQa(runId) {
   CONDITIONS.Q = { name: 'qa', extra: '', tools: ['Read', 'Glob', 'Grep'] };
   console.log(`${runId}: QA start`);
   const r = await runClaude(ws, 'Q', prompt);
+  let parsed = null;
+  try {
+    parsed = JSON.parse(r.stdout);
+  } catch {
+    /* handled below */
+  }
+  if (isAuthFailure(r, parsed) || !parsed) {
+    recordStatus(runId, { status: parsed ? 'blocked-auth' : 'failed', reason: parsed ? 'claude CLI answered with an auth failure' : 'output was not JSON', detail: String((parsed && parsed.result) || r.stdout || r.stderr).trim().slice(0, 200), exitCode: r.code });
+    console.log(`${runId}: not recorded as a QA result (${parsed ? 'auth' : 'no JSON'})`);
+    return;
+  }
   fs.mkdirSync(outDir, { recursive: true });
-  writeJson(path.join(outDir, 'claude-result.json'), JSON.parse(r.stdout));
+  writeJson(path.join(outDir, 'claude-result.json'), parsed);
+  recordStatus(runId, { status: 'completed', exitCode: r.code, costUsd: parsed.total_cost_usd ?? null, wallMs: r.wallMs });
   writeJson(path.join(outDir, 'run-meta.json'), { runId, model: MODEL, tools: CONDITIONS.Q.tools, promptSha1: sha(prompt), exitCode: r.code, started: r.started, wallMs: r.wallMs });
   console.log(`${runId}: QA exit ${r.code}, ${Math.round(r.wallMs / 1000)}s`);
+}
+
+const needsCli = !args.includes('--print-agents');
+if (needsCli && !args.includes('--skip-auth-check')) {
+  const st = await authStatus();
+  if (!st.loggedIn) {
+    const ids = args.includes('--qa') ? opt('--qa', '').split(',') : args.includes('--probe') ? [] : opt('--runs', '').split(',');
+    for (const id of ids.filter(Boolean)) recordStatus(id, { status: 'not-run', reason: 'standalone claude CLI not logged in (claude auth status: loggedIn false)' });
+    console.error('claude CLI is not logged in: nothing was run or spent. Run `claude auth login`, then repeat this command.');
+    process.exit(3);
+  }
 }
 
 if (args.includes('--qa')) {

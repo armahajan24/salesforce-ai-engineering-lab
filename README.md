@@ -41,8 +41,26 @@ Measured so far (details in [docs/actual-results.md](docs/actual-results.md)):
   one test that inspects options" into "fails every test".
 - Agentforce: the agent did not invent pricing numbers it had no source for and refused both
   injection prompts; the platform's topic assertion reports generated topic names as `"p"`.
-- **The A/B/C generation runs have not been executed yet**: the Claude Code CLI on the build machine
-  was not logged in. No comparison numbers exist yet, and none are claimed.
+- **The A/B/C generation runs have not been executed yet**: the standalone Claude Code CLI on the
+  build machine was not logged in. All 12 runs (and the 3 groundedness QA runs) are recorded as
+  `not-run` in `experiments/results/generation-runs-status.json`. No comparison numbers exist yet,
+  and none are claimed. To run them later (about $5 cap per run), see "Run the experiment later".
+
+## Run the experiment later
+
+The harness is complete; only the generation runs are missing. On a machine with LinkedinOrg
+authorised and the app deployed (see `docs/setup.md`):
+
+```bash
+claude auth login                                  # standalone CLI login; runs fail fast without it
+node experiments/run-experiment.mjs --probe
+node experiments/run-experiment.mjs --runs A1,B1,C1,A2,B2,C2,A3,B3,C3,A4,B4,C4 --parallel 3
+npm run apex:prepare && npm run apex:deploy
+node framework/apex/run-matrix.mjs --force --mutants --coverage-per-run --restore-shipped
+node framework/jest/run-matrix.mjs --force --mutants
+node experiments/run-experiment.mjs --qa Q1,Q2,Q3 && node evals/groundedness/score-qa.mjs
+npm run score                                      # fills section 3 of experiments/results/RESULTS.md
+```
 
 ## Quick start
 
