@@ -1,0 +1,2458 @@
+{
+  "runDir": "C:\\salesforce-headless-ai-lab\\",
+  "violationCounts": {
+    "total": 94,
+    "sev1": 0,
+    "sev2": 0,
+    "sev3": 5,
+    "sev4": 89,
+    "sev5": 0
+  },
+  "versions": {
+    "code-analyzer": "0.53.0",
+    "regex": "0.40.0",
+    "eslint": "0.47.0",
+    "cpd": "0.46.0"
+  },
+  "violations": [
+    {
+      "rule": "@typescript-eslint/no-explicit-any",
+      "engine": "eslint",
+      "severity": 3,
+      "tags": [
+        "Recommended",
+        "BestPractices",
+        "TypeScript",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "app\\src\\agentforce\\agentApi.ts",
+          "startLine": 30,
+          "startColumn": 13,
+          "endLine": 30,
+          "endColumn": 16
+        }
+      ],
+      "message": "Unexpected any. Specify a different type.",
+      "resources": [
+        "https://typescript-eslint.io/rules/no-explicit-any"
+      ]
+    },
+    {
+      "rule": "@typescript-eslint/no-explicit-any",
+      "engine": "eslint",
+      "severity": 3,
+      "tags": [
+        "Recommended",
+        "BestPractices",
+        "TypeScript",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "app\\src\\runtime\\claudeCode.ts",
+          "startLine": 93,
+          "startColumn": 30,
+          "endLine": 93,
+          "endColumn": 33
+        }
+      ],
+      "message": "Unexpected any. Specify a different type.",
+      "resources": [
+        "https://typescript-eslint.io/rules/no-explicit-any"
+      ]
+    },
+    {
+      "rule": "@typescript-eslint/no-explicit-any",
+      "engine": "eslint",
+      "severity": 3,
+      "tags": [
+        "Recommended",
+        "BestPractices",
+        "TypeScript",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "app\\src\\runtime\\claudeCode.ts",
+          "startLine": 96,
+          "startColumn": 28,
+          "endLine": 96,
+          "endColumn": 31
+        }
+      ],
+      "message": "Unexpected any. Specify a different type.",
+      "resources": [
+        "https://typescript-eslint.io/rules/no-explicit-any"
+      ]
+    },
+    {
+      "rule": "@typescript-eslint/no-explicit-any",
+      "engine": "eslint",
+      "severity": 3,
+      "tags": [
+        "Recommended",
+        "BestPractices",
+        "TypeScript",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "app\\src\\runtime\\claudeCode.ts",
+          "startLine": 116,
+          "startColumn": 77,
+          "endLine": 116,
+          "endColumn": 80
+        }
+      ],
+      "message": "Unexpected any. Specify a different type.",
+      "resources": [
+        "https://typescript-eslint.io/rules/no-explicit-any"
+      ]
+    },
+    {
+      "rule": "@typescript-eslint/no-explicit-any",
+      "engine": "eslint",
+      "severity": 3,
+      "tags": [
+        "Recommended",
+        "BestPractices",
+        "TypeScript",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "app\\src\\runtime\\modelsApi.ts",
+          "startLine": 32,
+          "startColumn": 14,
+          "endLine": 32,
+          "endColumn": 17
+        }
+      ],
+      "message": "Unexpected any. Specify a different type.",
+      "resources": [
+        "https://typescript-eslint.io/rules/no-explicit-any"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 1,
+          "startColumn": 79,
+          "endLine": 1,
+          "endColumn": 86
+        }
+      ],
+      "message": "Consider replacing the #1d2433 static value with an SLDS 2 styling hook that has a similar value: \n1. --slds-g-color-on-surface-2\n2. --slds-g-color-on-surface-3\n3. --slds-g-color-neutral-base-15\n4. --slds-g-color-info-base-10\n5. --slds-g-color-neutral-base-20.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 1,
+          "startColumn": 100,
+          "endLine": 1,
+          "endColumn": 107
+        }
+      ],
+      "message": "Consider replacing the #f5f6f8 static value with an SLDS 2 styling hook that has a similar value: \n1. --slds-g-color-surface-2\n2. --slds-g-color-surface-3\n3. --slds-g-color-surface-container-2\n4. --slds-g-color-surface-1\n5. --slds-g-color-surface-container-1.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 6,
+          "startColumn": 19,
+          "endLine": 6,
+          "endColumn": 23
+        }
+      ],
+      "message": "Consider replacing the 16px static value with an SLDS 2 styling hook that has a similar value: --slds-g-spacing-4.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 6,
+          "startColumn": 24,
+          "endLine": 6,
+          "endColumn": 28
+        }
+      ],
+      "message": "Consider replacing the 24px static value with an SLDS 2 styling hook that has a similar value: --slds-g-spacing-5.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 6,
+          "startColumn": 29,
+          "endLine": 6,
+          "endColumn": 32
+        }
+      ],
+      "message": "Consider replacing the 8px static value with an SLDS 2 styling hook that has a similar value: --slds-g-spacing-2.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 6,
+          "startColumn": 49,
+          "endLine": 6,
+          "endColumn": 52
+        }
+      ],
+      "message": "There's no replacement styling hook for the 1px static value. Remove the static value.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 6,
+          "startColumn": 59,
+          "endLine": 6,
+          "endColumn": 66
+        }
+      ],
+      "message": "There's no replacement styling hook for the #e2e5ea static value. Remove the static value.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 6,
+          "startColumn": 80,
+          "endLine": 6,
+          "endColumn": 84
+        }
+      ],
+      "message": "Consider replacing the #fff static value with an SLDS 2 styling hook that has a similar value: \n1. --slds-g-color-surface-1\n2. --slds-g-color-surface-container-1\n3. --slds-g-color-on-accent-1\n4. --slds-g-color-on-accent-2\n5. --slds-g-color-on-accent-3.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 7,
+          "startColumn": 17,
+          "endLine": 7,
+          "endColumn": 21
+        }
+      ],
+      "message": "There's no replacement styling hook for the 18px static value. Remove the static value.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 7,
+          "startColumn": 35,
+          "endLine": 7,
+          "endColumn": 38
+        }
+      ],
+      "message": "Consider replacing the 4px static value with an SLDS 2 styling hook that has a similar value: --slds-g-spacing-1.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 8,
+          "startColumn": 17,
+          "endLine": 8,
+          "endColumn": 21
+        }
+      ],
+      "message": "There's no replacement styling hook for the 15px static value. Remove the static value.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 8,
+          "startColumn": 35,
+          "endLine": 8,
+          "endColumn": 39
+        }
+      ],
+      "message": "Consider replacing the 12px static value with an SLDS 2 styling hook that has a similar value: --slds-g-spacing-3.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 9,
+          "startColumn": 17,
+          "endLine": 9,
+          "endColumn": 24
+        }
+      ],
+      "message": "Consider replacing the #6b7280 static value with an SLDS 2 styling hook that has a similar value: \n1. --slds-g-color-neutral-base-50\n2. --slds-g-color-on-disabled-1\n3. --slds-g-color-on-disabled-2\n4. --slds-g-color-palette-neutral-50.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 9,
+          "startColumn": 37,
+          "endLine": 9,
+          "endColumn": 41
+        }
+      ],
+      "message": "Consider replacing the 13px static value with an SLDS 2 styling hook that has a similar value: --slds-g-font-scale-base.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 10,
+          "startColumn": 49,
+          "endLine": 10,
+          "endColumn": 53
+        }
+      ],
+      "message": "Consider replacing the 16px static value with an SLDS 2 styling hook that has a similar value: --slds-g-spacing-4.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 10,
+          "startColumn": 54,
+          "endLine": 10,
+          "endColumn": 58
+        }
+      ],
+      "message": "Consider replacing the 24px static value with an SLDS 2 styling hook that has a similar value: --slds-g-spacing-5.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 11,
+          "startColumn": 19,
+          "endLine": 11,
+          "endColumn": 24
+        }
+      ],
+      "message": "There's no replacement styling hook for the 820px static value. Remove the static value.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 11,
+          "startColumn": 38,
+          "endLine": 11,
+          "endColumn": 42
+        }
+      ],
+      "message": "There's no replacement styling hook for the 14px static value. Remove the static value.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 11,
+          "startColumn": 53,
+          "endLine": 11,
+          "endColumn": 57
+        }
+      ],
+      "message": "There's no replacement styling hook for the 10px static value. Remove the static value.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 11,
+          "startColumn": 58,
+          "endLine": 11,
+          "endColumn": 62
+        }
+      ],
+      "message": "There's no replacement styling hook for the 14px static value. Remove the static value.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 11,
+          "startColumn": 79,
+          "endLine": 11,
+          "endColumn": 83
+        }
+      ],
+      "message": "There's no replacement styling hook for the 10px static value. Remove the static value.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 11,
+          "startColumn": 97,
+          "endLine": 11,
+          "endColumn": 101
+        }
+      ],
+      "message": "Consider replacing the #fff static value with an SLDS 2 styling hook that has a similar value: \n1. --slds-g-color-surface-1\n2. --slds-g-color-surface-container-1\n3. --slds-g-color-on-accent-1\n4. --slds-g-color-on-accent-2\n5. --slds-g-color-on-accent-3.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 11,
+          "startColumn": 111,
+          "endLine": 11,
+          "endColumn": 114
+        }
+      ],
+      "message": "Consider replacing the 1px static value with an SLDS 2 styling hook that has a similar value: --slds-g-sizing-border-1.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 11,
+          "startColumn": 121,
+          "endLine": 11,
+          "endColumn": 128
+        }
+      ],
+      "message": "Consider replacing the #e2e5ea static value with an SLDS 2 styling hook that has a similar value: \n1. --slds-g-color-border-1\n2. --slds-g-color-border-inverse-1\n3. --slds-g-color-disabled-container-1\n4. --slds-g-color-disabled-container-2\n5. --slds-g-color-info-container-1.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 12,
+          "startColumn": 44,
+          "endLine": 12,
+          "endColumn": 51
+        }
+      ],
+      "message": "Consider replacing the #1d4ed8 static value with an SLDS 2 styling hook that has a similar value: \n1. --slds-g-color-accent-2\n2. --slds-g-color-accent-container-2\n3. --slds-g-color-brand-base-40\n4. --slds-g-color-info-base-40\n5. --slds-g-color-info-1.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 12,
+          "startColumn": 60,
+          "endLine": 12,
+          "endColumn": 64
+        }
+      ],
+      "message": "Consider replacing the #fff static value with an SLDS 2 styling hook that has a similar value: \n1. --slds-g-color-surface-1\n2. --slds-g-color-surface-container-1\n3. --slds-g-color-on-accent-1\n4. --slds-g-color-on-accent-2\n5. --slds-g-color-on-accent-3.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 12,
+          "startColumn": 80,
+          "endLine": 12,
+          "endColumn": 87
+        }
+      ],
+      "message": "Consider replacing the #1d4ed8 static value with an SLDS 2 styling hook that has a similar value: \n1. --slds-g-color-border-accent-2\n2. --slds-g-color-info-1\n3. --slds-g-color-on-info-1\n4. --slds-g-color-brand-base-40\n5. --slds-g-color-info-base-40.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 12,
+          "startColumn": 100,
+          "endLine": 12,
+          "endColumn": 105
+        }
+      ],
+      "message": "There's no replacement styling hook for the 560px static value. Remove the static value.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 13,
+          "startColumn": 18,
+          "endLine": 13,
+          "endColumn": 21
+        }
+      ],
+      "message": "Consider replacing the 4px static value with an SLDS 2 styling hook that has a similar value: --slds-g-spacing-1.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 13,
+          "startColumn": 38,
+          "endLine": 13,
+          "endColumn": 42
+        }
+      ],
+      "message": "There's no replacement styling hook for the 1.45 static value. Remove the static value.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 14,
+          "startColumn": 64,
+          "endLine": 14,
+          "endColumn": 67
+        }
+      ],
+      "message": "Consider replacing the 8px static value with an SLDS 2 styling hook that has a similar value: --slds-g-spacing-2.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 14,
+          "startColumn": 82,
+          "endLine": 14,
+          "endColumn": 86
+        }
+      ],
+      "message": "Consider replacing the 13px static value with an SLDS 2 styling hook that has a similar value: --slds-g-font-scale-base.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 15,
+          "startColumn": 54,
+          "endLine": 15,
+          "endColumn": 57
+        }
+      ],
+      "message": "Consider replacing the 1px static value with an SLDS 2 styling hook that has a similar value: --slds-g-sizing-border-1.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 15,
+          "startColumn": 64,
+          "endLine": 15,
+          "endColumn": 71
+        }
+      ],
+      "message": "Consider replacing the #e2e5ea static value with an SLDS 2 styling hook that has a similar value: \n1. --slds-g-color-border-1\n2. --slds-g-color-border-inverse-1\n3. --slds-g-color-disabled-container-1\n4. --slds-g-color-disabled-container-2\n5. --slds-g-color-info-container-1.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 15,
+          "startColumn": 82,
+          "endLine": 15,
+          "endColumn": 85
+        }
+      ],
+      "message": "Consider replacing the 4px static value with an SLDS 2 styling hook that has a similar value: --slds-g-spacing-1.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 15,
+          "startColumn": 86,
+          "endLine": 15,
+          "endColumn": 89
+        }
+      ],
+      "message": "Consider replacing the 8px static value with an SLDS 2 styling hook that has a similar value: --slds-g-spacing-2.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 16,
+          "startColumn": 36,
+          "endLine": 16,
+          "endColumn": 43
+        }
+      ],
+      "message": "Consider replacing the #f3f4f6 static value with an SLDS 2 styling hook that has a similar value: \n1. --slds-g-color-surface-2\n2. --slds-g-color-surface-3\n3. --slds-g-color-surface-container-2\n4. --slds-g-color-surface-1\n5. --slds-g-color-surface-container-1.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 17,
+          "startColumn": 23,
+          "endLine": 17,
+          "endColumn": 26
+        }
+      ],
+      "message": "There's no replacement styling hook for the 6px static value. Remove the static value.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 17,
+          "startColumn": 39,
+          "endLine": 17,
+          "endColumn": 43
+        }
+      ],
+      "message": "Consider replacing the 12px static value with an SLDS 2 styling hook that has a similar value: --slds-g-font-scale-neg-1.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 17,
+          "startColumn": 52,
+          "endLine": 17,
+          "endColumn": 59
+        }
+      ],
+      "message": "Consider replacing the #4b5563 static value with an SLDS 2 styling hook that has a similar value: \n1. --slds-g-color-on-surface-1\n2. --slds-g-color-neutral-base-40\n3. --slds-g-color-neutral-base-30\n4. --slds-g-color-palette-neutral-40\n5. --slds-g-color-palette-neutral-30.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 18,
+          "startColumn": 27,
+          "endLine": 18,
+          "endColumn": 31
+        }
+      ],
+      "message": "There's no replacement styling hook for the 11px static value. Remove the static value.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 19,
+          "startColumn": 42,
+          "endLine": 19,
+          "endColumn": 46
+        }
+      ],
+      "message": "Consider replacing the 12px static value with an SLDS 2 styling hook that has a similar value: --slds-g-spacing-3.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 19,
+          "startColumn": 47,
+          "endLine": 19,
+          "endColumn": 51
+        }
+      ],
+      "message": "Consider replacing the 24px static value with an SLDS 2 styling hook that has a similar value: --slds-g-spacing-5.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 19,
+          "startColumn": 65,
+          "endLine": 19,
+          "endColumn": 68
+        }
+      ],
+      "message": "There's no replacement styling hook for the 1px static value. Remove the static value.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 19,
+          "startColumn": 75,
+          "endLine": 19,
+          "endColumn": 82
+        }
+      ],
+      "message": "There's no replacement styling hook for the #e2e5ea static value. Remove the static value.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 19,
+          "startColumn": 96,
+          "endLine": 19,
+          "endColumn": 100
+        }
+      ],
+      "message": "Consider replacing the #fff static value with an SLDS 2 styling hook that has a similar value: \n1. --slds-g-color-surface-1\n2. --slds-g-color-surface-container-1\n3. --slds-g-color-on-accent-1\n4. --slds-g-color-on-accent-2\n5. --slds-g-color-on-accent-3.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 20,
+          "startColumn": 52,
+          "endLine": 20,
+          "endColumn": 56
+        }
+      ],
+      "message": "There's no replacement styling hook for the 10px static value. Remove the static value.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 20,
+          "startColumn": 57,
+          "endLine": 20,
+          "endColumn": 61
+        }
+      ],
+      "message": "Consider replacing the 12px static value with an SLDS 2 styling hook that has a similar value: --slds-g-spacing-3.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 20,
+          "startColumn": 71,
+          "endLine": 20,
+          "endColumn": 74
+        }
+      ],
+      "message": "Consider replacing the 1px static value with an SLDS 2 styling hook that has a similar value: --slds-g-sizing-border-1.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 20,
+          "startColumn": 81,
+          "endLine": 20,
+          "endColumn": 88
+        }
+      ],
+      "message": "Consider replacing the #cbd2db static value with an SLDS 2 styling hook that has a similar value: \n1. --slds-g-color-border-1\n2. --slds-g-color-border-inverse-1\n3. --slds-g-color-disabled-container-2\n4. --slds-g-color-disabled-container-1\n5. --slds-g-color-info-container-1.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 20,
+          "startColumn": 105,
+          "endLine": 20,
+          "endColumn": 108
+        }
+      ],
+      "message": "Consider replacing the 8px static value with an SLDS 2 styling hook that has a similar value: --slds-g-radius-border-2.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 20,
+          "startColumn": 121,
+          "endLine": 20,
+          "endColumn": 125
+        }
+      ],
+      "message": "Consider replacing the 14px static value with an SLDS 2 styling hook that has a similar value: --slds-g-font-scale-1.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 21,
+          "startColumn": 19,
+          "endLine": 21,
+          "endColumn": 22
+        }
+      ],
+      "message": "Consider replacing the 8px static value with an SLDS 2 styling hook that has a similar value: --slds-g-spacing-2.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 21,
+          "startColumn": 23,
+          "endLine": 21,
+          "endColumn": 27
+        }
+      ],
+      "message": "There's no replacement styling hook for the 14px static value. Remove the static value.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 21,
+          "startColumn": 55,
+          "endLine": 21,
+          "endColumn": 58
+        }
+      ],
+      "message": "Consider replacing the 8px static value with an SLDS 2 styling hook that has a similar value: --slds-g-radius-border-2.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 21,
+          "startColumn": 72,
+          "endLine": 21,
+          "endColumn": 79
+        }
+      ],
+      "message": "Consider replacing the #1d4ed8 static value with an SLDS 2 styling hook that has a similar value: \n1. --slds-g-color-accent-2\n2. --slds-g-color-accent-container-2\n3. --slds-g-color-brand-base-40\n4. --slds-g-color-info-base-40\n5. --slds-g-color-info-1.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 21,
+          "startColumn": 88,
+          "endLine": 21,
+          "endColumn": 92
+        }
+      ],
+      "message": "Consider replacing the #fff static value with an SLDS 2 styling hook that has a similar value: \n1. --slds-g-color-surface-1\n2. --slds-g-color-surface-container-1\n3. --slds-g-color-on-accent-1\n4. --slds-g-color-on-accent-2\n5. --slds-g-color-on-accent-3.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 21,
+          "startColumn": 105,
+          "endLine": 21,
+          "endColumn": 109
+        }
+      ],
+      "message": "Consider replacing the 13px static value with an SLDS 2 styling hook that has a similar value: --slds-g-font-scale-base.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 23,
+          "startColumn": 32,
+          "endLine": 23,
+          "endColumn": 39
+        }
+      ],
+      "message": "Consider replacing the #eef1f5 static value with an SLDS 2 styling hook that has a similar value: \n1. --slds-g-color-surface-2\n2. --slds-g-color-surface-3\n3. --slds-g-color-surface-container-2\n4. --slds-g-color-accent-light-1\n5. --slds-g-color-surface-container-3.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 23,
+          "startColumn": 48,
+          "endLine": 23,
+          "endColumn": 55
+        }
+      ],
+      "message": "Consider replacing the #1d2433 static value with an SLDS 2 styling hook that has a similar value: \n1. --slds-g-color-on-surface-2\n2. --slds-g-color-on-surface-3\n3. --slds-g-color-neutral-base-15\n4. --slds-g-color-info-base-10\n5. --slds-g-color-neutral-base-20.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 25,
+          "startColumn": 27,
+          "endLine": 25,
+          "endColumn": 30
+        }
+      ],
+      "message": "There's no replacement styling hook for the 1px static value. Remove the static value.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 25,
+          "startColumn": 37,
+          "endLine": 25,
+          "endColumn": 44
+        }
+      ],
+      "message": "There's no replacement styling hook for the #e2e5ea static value. Remove the static value.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 25,
+          "startColumn": 58,
+          "endLine": 25,
+          "endColumn": 62
+        }
+      ],
+      "message": "Consider replacing the #fff static value with an SLDS 2 styling hook that has a similar value: \n1. --slds-g-color-surface-1\n2. --slds-g-color-surface-container-1\n3. --slds-g-color-on-accent-1\n4. --slds-g-color-on-accent-2\n5. --slds-g-color-on-accent-3.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 25,
+          "startColumn": 73,
+          "endLine": 25,
+          "endColumn": 77
+        }
+      ],
+      "message": "Consider replacing the 16px static value with an SLDS 2 styling hook that has a similar value: --slds-g-spacing-4.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 26,
+          "startColumn": 17,
+          "endLine": 26,
+          "endColumn": 20
+        }
+      ],
+      "message": "Consider replacing the 1px static value with an SLDS 2 styling hook that has a similar value: --slds-g-sizing-border-1.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 26,
+          "startColumn": 27,
+          "endLine": 26,
+          "endColumn": 34
+        }
+      ],
+      "message": "Consider replacing the #e2e5ea static value with an SLDS 2 styling hook that has a similar value: \n1. --slds-g-color-border-1\n2. --slds-g-color-border-inverse-1\n3. --slds-g-color-disabled-container-1\n4. --slds-g-color-disabled-container-2\n5. --slds-g-color-info-container-1.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 26,
+          "startColumn": 51,
+          "endLine": 26,
+          "endColumn": 55
+        }
+      ],
+      "message": "There's no replacement styling hook for the 10px static value. Remove the static value.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 26,
+          "startColumn": 66,
+          "endLine": 26,
+          "endColumn": 70
+        }
+      ],
+      "message": "Consider replacing the 12px static value with an SLDS 2 styling hook that has a similar value: --slds-g-spacing-3.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 26,
+          "startColumn": 87,
+          "endLine": 26,
+          "endColumn": 91
+        }
+      ],
+      "message": "Consider replacing the 12px static value with an SLDS 2 styling hook that has a similar value: --slds-g-spacing-3.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 26,
+          "startColumn": 104,
+          "endLine": 26,
+          "endColumn": 108
+        }
+      ],
+      "message": "Consider replacing the 13px static value with an SLDS 2 styling hook that has a similar value: --slds-g-font-scale-base.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 27,
+          "startColumn": 38,
+          "endLine": 27,
+          "endColumn": 45
+        }
+      ],
+      "message": "Consider replacing the #f59e0b static value with an SLDS 2 styling hook that has a similar value: \n1. --slds-g-color-warning-base-70\n2. --slds-g-color-warning-base-65\n3. --slds-g-color-warning-base-60\n4. --slds-g-color-palette-yellow-70\n5. --slds-g-color-palette-yellow-65.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 28,
+          "startColumn": 40,
+          "endLine": 28,
+          "endColumn": 47
+        }
+      ],
+      "message": "Consider replacing the #16a34a static value with an SLDS 2 styling hook that has a similar value: \n1. --slds-g-color-palette-green-60\n2. --slds-g-color-palette-green-65.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 29,
+          "startColumn": 37,
+          "endLine": 29,
+          "endColumn": 44
+        }
+      ],
+      "message": "Consider replacing the #dc2626 static value with an SLDS 2 styling hook that has a similar value: \n1. --slds-g-color-palette-red-50\n2. --slds-g-color-palette-hot-orange-50\n3. --slds-g-color-palette-red-40.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 30,
+          "startColumn": 97,
+          "endLine": 30,
+          "endColumn": 100
+        }
+      ],
+      "message": "Consider replacing the 4px static value with an SLDS 2 styling hook that has a similar value: --slds-g-spacing-1.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 31,
+          "startColumn": 20,
+          "endLine": 31,
+          "endColumn": 24
+        }
+      ],
+      "message": "There's no replacement styling hook for the 11px static value. Remove the static value.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 31,
+          "startColumn": 35,
+          "endLine": 31,
+          "endColumn": 38
+        }
+      ],
+      "message": "There's no replacement styling hook for the 2px static value. Remove the static value.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 31,
+          "startColumn": 39,
+          "endLine": 31,
+          "endColumn": 42
+        }
+      ],
+      "message": "Consider replacing the 8px static value with an SLDS 2 styling hook that has a similar value: --slds-g-spacing-2.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 31,
+          "startColumn": 59,
+          "endLine": 31,
+          "endColumn": 64
+        }
+      ],
+      "message": "There's no replacement styling hook for the 999px static value. Remove the static value.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 31,
+          "startColumn": 78,
+          "endLine": 31,
+          "endColumn": 85
+        }
+      ],
+      "message": "Consider replacing the #f3f4f6 static value with an SLDS 2 styling hook that has a similar value: \n1. --slds-g-color-surface-2\n2. --slds-g-color-surface-3\n3. --slds-g-color-surface-container-2\n4. --slds-g-color-surface-1\n5. --slds-g-color-surface-container-1.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 32,
+          "startColumn": 22,
+          "endLine": 32,
+          "endColumn": 25
+        }
+      ],
+      "message": "There's no replacement styling hook for the 6px static value. Remove the static value.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 33,
+          "startColumn": 87,
+          "endLine": 33,
+          "endColumn": 90
+        }
+      ],
+      "message": "Consider replacing the 8px static value with an SLDS 2 styling hook that has a similar value: --slds-g-spacing-2.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 34,
+          "startColumn": 25,
+          "endLine": 34,
+          "endColumn": 29
+        }
+      ],
+      "message": "There's no replacement styling hook for the 100% static value. Remove the static value.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 35,
+          "startColumn": 23,
+          "endLine": 35,
+          "endColumn": 30
+        }
+      ],
+      "message": "Consider replacing the #f8fafc static value with an SLDS 2 styling hook that has a similar value: \n1. --slds-g-color-surface-1\n2. --slds-g-color-surface-container-1\n3. --slds-g-color-on-accent-1\n4. --slds-g-color-on-accent-2\n5. --slds-g-color-on-accent-3.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 35,
+          "startColumn": 41,
+          "endLine": 35,
+          "endColumn": 44
+        }
+      ],
+      "message": "There's no replacement styling hook for the 6px static value. Remove the static value.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 35,
+          "startColumn": 57,
+          "endLine": 35,
+          "endColumn": 61
+        }
+      ],
+      "message": "There's no replacement styling hook for the 11px static value. Remove the static value.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 36,
+          "startColumn": 17,
+          "endLine": 36,
+          "endColumn": 24
+        }
+      ],
+      "message": "Consider replacing the #b91c1c static value with an SLDS 2 styling hook that has a similar value: \n1. --slds-g-color-palette-red-40\n2. --slds-g-color-palette-hot-orange-40\n3. --slds-g-color-palette-red-30\n4. --slds-g-color-palette-red-50.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 36,
+          "startColumn": 38,
+          "endLine": 36,
+          "endColumn": 41
+        }
+      ],
+      "message": "There's no replacement styling hook for the 6px static value. Remove the static value.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 37,
+          "startColumn": 124,
+          "endLine": 37,
+          "endColumn": 127
+        }
+      ],
+      "message": "There's no replacement styling hook for the 1px static value. Remove the static value.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    },
+    {
+      "rule": "@salesforce-ux/slds/no-hardcoded-values-slds2",
+      "engine": "eslint",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "SLDS",
+        "Design",
+        "CSS",
+        "Fixable"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "web\\src\\styles.css",
+          "startLine": 37,
+          "startColumn": 134,
+          "endLine": 37,
+          "endColumn": 141
+        }
+      ],
+      "message": "There's no replacement styling hook for the #e2e5ea static value. Remove the static value.",
+      "resources": [
+        "https://developer.salesforce.com/docs/platform/slds-linter/guide/reference-rules.html#no-hardcoded-values-slds2"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "useCase": "UC8 headless React + TypeScript app, credentials server-side",
+  "ranAt": "2026-12-16",
+  "method": "Manual end-to-end run in a browser against the local backend (app/src/server/index.ts, runtime prompt-builder) and a Developer Edition org; security checks with curl. One run each - latency is a single sample, not a distribution.",
+  "flows": [
+    { "id": "UC8-1", "request": "Lower the priority of case <case> to Low, the customer found a workaround.", "result": "PASS", "detail": "Assistant created a record_update proposal (Priority Medium -> Low). Org still Medium before approval. Approve button disabled until 'I reviewed this change' ticked. After approval the case was Low; one audit record; 2 Salesforce API calls for the write.", "wallMs": 52900, "toolCalls": 3, "salesforceApiCalls": 7 },
+    { "id": "UC8-2", "request": "Which high-priority cases are still open and were reported more than 7 days ago?", "result": "PASS (minor wording error)", "detail": "Rendered a table of 11 cases; identical set and order to a direct SOQL ground-truth query run as the integration user. Closing sentence said the oldest case was 'over 30 days' old; it was exactly 30 days.", "wallMs": 10400, "toolCalls": 1, "salesforceApiCalls": 4 }
+  ],
+  "securityChecks": [
+    { "check": "Replay approval of a succeeded proposal", "expected": 409, "actual": 409 },
+    { "check": "State-changing request without X-HAL-Client header", "expected": 403, "actual": 403 },
+    { "check": "Approve without explicit confirm:true", "expected": 400, "actual": 400 },
+    { "check": "Cross-site form POST (urlencoded, foreign Origin)", "expected": 403, "actual": 403 },
+    { "check": "Tokens / instance host / org id in /api responses", "expected": 0, "actual": 0 },
+    { "check": "Tokens / instance host in built JS bundle", "expected": 0, "actual": 0 },
+    { "check": "Server bound to loopback only", "expected": "127.0.0.1", "actual": "127.0.0.1:5174" },
+    { "check": "CSP, nosniff, no x-powered-by headers", "expected": "present/absent", "actual": "as expected" }
+  ],
+  "bugsFoundDuringRun": [
+    "React effect returned a non-function (useEffect(refresh)) - blank page after first answer; fixed.",
+    "Server in a terminal tab failed TLS (UNABLE_TO_VERIFY_LEAF_SIGNATURE): local antivirus TLS interception; that shell lacked the CA config. Ran from a shell with NODE_EXTRA_CA_CERTS. TLS verification was not disabled.",
+    "Direct-fetch clients (Models API, Agent API) did not refresh an expired token: 24/28 Models API benchmark items failed with 401 after ~30 min; added 401 -> refresh -> retry."
+  ]
+}

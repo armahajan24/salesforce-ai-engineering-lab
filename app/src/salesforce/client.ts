@@ -49,6 +49,11 @@ export class SalesforceClient {
     return this.auth.getSession();
   }
 
+  /** For callers that use fetch directly (Models API, Agent API): get a fresh session after a 401. */
+  async refreshSession(): Promise<SfSession> {
+    return this.auth.refresh();
+  }
+
   /** Refuse to talk to an unexpected org or to production unless explicitly allowed. */
   async assertSafeOrg(): Promise<void> {
     if (this.guardChecked) return;
@@ -115,7 +120,8 @@ export class SalesforceClient {
       const isTimeout = err instanceof Error && (err.name === 'TimeoutError' || err.name === 'AbortError');
       this.calls.push({ method, path: redactPath(path), status: isTimeout ? 'timeout' : 'network', ms: Date.now() - started });
       if (isTimeout) throw new SalesforceError('TIMEOUT', `Salesforce did not answer within ${this.opts.timeoutMs} ms.`);
-      throw new SalesforceError('NETWORK', 'Could not reach Salesforce.');
+      const cause = (err as { cause?: { code?: string } })?.cause?.code ?? (err instanceof Error ? err.name : 'unknown');
+      throw new SalesforceError('NETWORK', `Could not reach Salesforce (${cause}).`);
     }
   }
 }

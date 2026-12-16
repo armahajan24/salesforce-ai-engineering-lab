@@ -14,18 +14,20 @@ export const ASSISTANT_TEMPLATE = 'Hal_Assistant_Turn';
 export function modelsApiCompleter(ctx: ToolContext, model = DEFAULT_MODELS_API_MODEL): Completer {
   const system = buildSystemPrompt();
   return async (turns: Turn[]) => {
-    const s = await ctx.client.session();
-    const res = await fetch(`https://api.salesforce.com/einstein/platform/v1/models/${model}/chat-generations`, {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${s.accessToken}`,
-        'Content-Type': 'application/json',
-        'x-sfdc-app-context': 'EinsteinGPT',
-        'x-client-feature-id': 'ai-platform-models-connected-app',
-      },
-      body: JSON.stringify({ messages: [{ role: 'system', content: system }, ...turns] }),
-      signal: AbortSignal.timeout(120_000),
-    });
+    const send = (token: string) =>
+      fetch(`https://api.salesforce.com/einstein/platform/v1/models/${model}/chat-generations`, {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${token}`,
+          'Content-Type': 'application/json',
+          'x-sfdc-app-context': 'EinsteinGPT',
+          'x-client-feature-id': 'ai-platform-models-connected-app',
+        },
+        body: JSON.stringify({ messages: [{ role: 'system', content: system }, ...turns] }),
+        signal: AbortSignal.timeout(120_000),
+      });
+    let res = await send((await ctx.client.session()).accessToken);
+    if (res.status === 401) res = await send((await ctx.client.refreshSession()).accessToken); // expired token (F18)
     if (!res.ok) throw new Error(`Models API HTTP ${res.status}: ${(await res.text()).slice(0, 400)}`);
     const j: any = await res.json();
     const p = j.generationDetails?.parameters ?? {};

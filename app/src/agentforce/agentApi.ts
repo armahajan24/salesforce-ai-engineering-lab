@@ -17,13 +17,15 @@ export interface AgentReply {
 }
 
 async function call(client: SalesforceClient, method: string, url: string, body?: unknown, headers: Record<string, string> = {}) {
-  const s = await client.session();
-  const res = await fetch(url, {
-    method,
-    headers: { Authorization: `Bearer ${s.accessToken}`, 'Content-Type': 'application/json', ...headers },
-    ...(body === undefined ? {} : { body: JSON.stringify(body) }),
-    signal: AbortSignal.timeout(130_000), // the Agent API times out at 120 s
-  });
+  const send = async (token: string) =>
+    fetch(url, {
+      method,
+      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json', ...headers },
+      ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+      signal: AbortSignal.timeout(130_000), // the Agent API times out at 120 s
+    });
+  let res = await send((await client.session()).accessToken);
+  if (res.status === 401) res = await send((await client.refreshSession()).accessToken); // expired token (experiment log F18)
   const text = await res.text();
   let json: any = undefined;
   try {

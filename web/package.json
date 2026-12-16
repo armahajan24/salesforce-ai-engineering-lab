@@ -1,0 +1,24 @@
+{
+  "name": "hal-headless-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Headless AI Lab - React + TypeScript chat and approval UI. Talks only to the local backend in ../app; no Salesforce credentials in the browser.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4"
+  }
+}

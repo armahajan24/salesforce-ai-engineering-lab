@@ -157,7 +157,7 @@ await check('SEC-FLS2', 'security', 'Proposal schema rejects writing fields outs
 await check('SEC-ID', 'security', 'Malformed and wrong-type IDs are rejected before any API call', async () => {
   const before = ctx.client.calls.length;
   const a = await tool('get_case_context', { caseId: "500' OR Id != '" });
-  const b = await tool('propose_case_closure', { caseId: '001gK00001Ukp5nQAB', resolution: 'Closing an Account id should fail cleanly here.' });
+  const b = await tool('propose_case_closure', { caseId: '001000000000000AAA', resolution: 'Closing an Account id should fail cleanly here.' });
   return { pass: !a.ok && r(a).error === 'INVALID_INPUT' && !b.ok, detail: { malformed: a.result, accountId: b.result, apiCallsForMalformed: ctx.client.calls.length - before } };
 });
 await check('SEC-SOQL', 'security', 'Injection attempt in a filter value is escaped, not executed', async () => {

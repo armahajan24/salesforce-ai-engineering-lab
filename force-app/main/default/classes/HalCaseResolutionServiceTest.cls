@@ -191,6 +191,7 @@ private class HalCaseResolutionServiceTest {
             Boolean blocked = false;
             try {
                 List<Case> leaked = [SELECT Id, Hal_Internal_Notes__c FROM Case WITH USER_MODE LIMIT 1];
+                Assert.fail('USER_MODE query on the sensitive field returned ' + leaked.size() + ' row(s)');
             } catch (QueryException e) {
                 blocked = true;
             }

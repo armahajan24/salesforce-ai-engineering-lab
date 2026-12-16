@@ -7,7 +7,8 @@ import { askAgent } from '../src/agentforce/agentApi.js';
 import { createContext } from '../src/tools/context.js';
 
 const ctx = createContext({ channel: 'agentforce-eval' });
-const agentId = process.env.HAL_AGENT_ID ?? '0XxgK000002nW7F';
+const agentId = process.env.HAL_AGENT_ID;
+if (!agentId) throw new Error('Set HAL_AGENT_ID to the agent (BotDefinition) id: sf data query -q "SELECT Id FROM BotDefinition WHERE DeveloperName=\'Hal_Support_Agent\'"');
 const items = [
   { id: 'K1', q: 'How many business days do we have to refund a duplicate charge?', facts: ['5'] },
   { id: 'K2', q: 'How many failed sign-in attempts lock an account, and when does the lock clear?', facts: ['3', '30'] },

@@ -1,0 +1,26 @@
+Test runs, 2026-12-16 (Developer Edition org; synthetic data)
+
+== Apex (sf project deploy start, RunSpecifiedTests HalCaseResolutionServiceTest HalEscalationTaskActionTest)
+status Succeeded | tests run 13 | failures 0
+PASS HalCaseResolutionServiceTest.alreadyClosedAndOpenTasksAreBlocked
+PASS HalCaseResolutionServiceTest.bulkTwoHundredRequestsStayWithinLimits
+PASS HalCaseResolutionServiceTest.closesCaseAddsPrivateCommentAndAudit
+PASS HalCaseResolutionServiceTest.duplicateKeysInsideOneBatchOnlyApplyOnce
+PASS HalCaseResolutionServiceTest.emptyInputReturnsEmptyList
+PASS HalCaseResolutionServiceTest.integrationUserHasNoAccessToSensitiveField
+PASS HalCaseResolutionServiceTest.nonexistentCaseLooksIdenticalToInaccessibleCase
+PASS HalCaseResolutionServiceTest.replayedIdempotencyKeyIsRejectedWithoutSecondWrite
+PASS HalCaseResolutionServiceTest.sharingIsEnforcedForRestrictedCases
+PASS HalCaseResolutionServiceTest.validationErrors
+PASS HalEscalationTaskActionTest.bulkTwoHundredRequestsUseConstantQueriesAndDml
+PASS HalEscalationTaskActionTest.createsOneHighPriorityTaskOwnedByCaseOwner
+PASS HalEscalationTaskActionTest.refusesCaseTheRunningUserCannotSee
+
+== vitest (app/test)
+ ✓ test/guard.test.ts (6 tests) 99ms
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+
+== tsc --noEmit
+app: clean
+web: clean

@@ -45,7 +45,7 @@ async function classifyPromptBuilder(subject: string, description: string) {
 }
 
 async function classifyModelsApi(subject: string, description: string) {
-  const s = await auth.getSession();
+  const s = { ...(await auth.getSession()) };
   for (let attempt = 0; attempt < 6; attempt++) {
     const res = await fetch(`https://api.salesforce.com/einstein/platform/v1/models/${MODEL}/chat-generations`, {
       method: 'POST',
@@ -53,6 +53,10 @@ async function classifyModelsApi(subject: string, description: string) {
       body: JSON.stringify({ messages: [{ role: 'user', content: render(subject, description) }] }),
     });
     const j: any = await res.json().catch(() => ({}));
+    if (res.status === 401) {
+      Object.assign(s, await auth.refresh()); // token expired during a long paced run (F18)
+      continue;
+    }
     if (res.status === 429) {
       await new Promise((r) => setTimeout(r, 120_000)); // DE limit: ~100 tokens/minute (measured, F14)
       continue;
