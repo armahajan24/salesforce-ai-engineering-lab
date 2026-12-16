@@ -1,0 +1,188 @@
+[
+  {
+    "kind": "reference",
+    "runId": "reference_T1",
+    "task": "T1",
+    "required": [
+      {
+        "file": "triggers/TkOpportunityTrigger.trigger",
+        "present": true,
+        "meta": true
+      }
+    ],
+    "missingMeta": [],
+    "testClasses": [
+      "TkOpportunityWonHandlerTest"
+    ],
+    "analyzer": {
+      "HIGH": 0,
+      "MEDIUM": 0,
+      "LOW": 0,
+      "rules": []
+    },
+    "org": {
+      "validated": true,
+      "compiled": true,
+      "compileErrors": [],
+      "hidden": {
+        "passed": 3,
+        "failed": 0,
+        "allPass": true
+      },
+      "ownTests": {
+        "passed": 1,
+        "failed": 0
+      },
+      "failures": [],
+      "coverage": [
+        {
+          "name": "TkOpportunityWonHandler",
+          "pct": 100
+        },
+        {
+          "name": "TkOpportunityTrigger",
+          "pct": 100
+        }
+      ],
+      "message": ""
+    }
+  },
+  {
+    "kind": "reference",
+    "runId": "reference_T2",
+    "task": "T2",
+    "required": [
+      {
+        "file": "classes/TkContactSearchController.cls",
+        "present": true,
+        "meta": true
+      }
+    ],
+    "missingMeta": [],
+    "testClasses": [
+      "TkContactSearchControllerTest"
+    ],
+    "analyzer": {
+      "HIGH": 0,
+      "MEDIUM": 0,
+      "LOW": 0,
+      "rules": []
+    },
+    "org": {
+      "validated": true,
+      "compiled": true,
+      "compileErrors": [],
+      "hidden": {
+        "passed": 4,
+        "failed": 0,
+        "allPass": true
+      },
+      "ownTests": {
+        "passed": 1,
+        "failed": 0
+      },
+      "failures": [],
+      "coverage": [
+        {
+          "name": "TkContactSearchController",
+          "pct": 100
+        }
+      ],
+      "message": ""
+    }
+  },
+  {
+    "kind": "reference",
+    "runId": "reference_T3",
+    "task": "T3",
+    "required": [
+      {
+        "file": "classes/TkCaseEscalationService.cls",
+        "present": true,
+        "meta": true
+      }
+    ],
+    "missingMeta": [],
+    "testClasses": [
+      "TkCaseEscalationServiceTest"
+    ],
+    "analyzer": {
+      "HIGH": 0,
+      "MEDIUM": 0,
+      "LOW": 0,
+      "rules": []
+    },
+    "org": {
+      "validated": true,
+      "compiled": true,
+      "compileErrors": [],
+      "hidden": {
+        "passed": 2,
+        "failed": 0,
+        "allPass": true
+      },
+      "ownTests": {
+        "passed": 1,
+        "failed": 0
+      },
+      "failures": [],
+      "coverage": [
+        {
+          "name": "TkCaseEscalationService",
+          "pct": 100
+        }
+      ],
+      "message": ""
+    }
+  },
+  {
+    "kind": "starter",
+    "runId": "starter_T3",
+    "task": "T3",
+    "required": [
+      {
+        "file": "classes/TkCaseEscalationService.cls",
+        "present": true,
+        "meta": true
+      }
+    ],
+    "missingMeta": [],
+    "testClasses": [],
+    "analyzer": {
+      "HIGH": 4,
+      "MEDIUM": 1,
+      "LOW": 2,
+      "rules": [
+        "dml-in-loop",
+        "missing-sharing-declaration",
+        "soql-in-loop",
+        "soql-missing-user-mode"
+      ]
+    },
+    "org": {
+      "validated": false,
+      "compiled": true,
+      "compileErrors": [],
+      "hidden": {
+        "passed": 0,
+        "failed": 2,
+        "allPass": false
+      },
+      "ownTests": {
+        "passed": 0,
+        "failed": 0
+      },
+      "failures": [
+        "TkBenchT3AcceptanceTest.caseWithoutAccountDoesNotThrow: System.QueryException: List has no rows for assignment to SObject",
+        "TkBenchT3AcceptanceTest.escalatesTwoHundredCasesInOneTransaction: System.LimitException: Too many DML statements: 151"
+      ],
+      "coverage": [
+        {
+          "name": "TkCaseEscalationService",
+          "pct": 100
+        }
+      ],
+      "message": "Failed to validate the deployment (0Af<REDACTED>). Due To:\nTkBenchT3AcceptanceTest.caseWithoutAccountDoesNotThrow - System.QueryException: List has no rows for assignment to SObject,TkBenchT3AcceptanceTest.escalatesTwoHundredCasesInOneTransaction - System.LimitException: Too many DML statements: 151"
+    }
+  }
+]

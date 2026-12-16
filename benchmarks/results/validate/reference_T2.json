@@ -1,0 +1,252 @@
+{
+  "status": 0,
+  "result": {
+    "checkOnly": true,
+    "completedDate": "2026-12-16T19:08:33.000Z",
+    "createdBy": "005<REDACTED>",
+    "createdByName": "<REDACTED>",
+    "createdDate": "2026-12-16T19:08:30.000Z",
+    "details": {
+      "componentSuccesses": [
+        {
+          "changed": true,
+          "componentType": "ApexClass",
+          "created": true,
+          "createdDate": "2026-12-16T19:08:31.000Z",
+          "deleted": false,
+          "fileName": "classes/TkBenchT2AcceptanceTest.cls",
+          "fullName": "TkBenchT2AcceptanceTest",
+          "id": "01p<REDACTED>",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "ApexClass",
+          "created": true,
+          "createdDate": "2026-12-16T19:08:31.000Z",
+          "deleted": false,
+          "fileName": "classes/TkContactSearchController.cls",
+          "fullName": "TkContactSearchController",
+          "id": "01p<REDACTED>",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "ApexClass",
+          "created": true,
+          "createdDate": "2026-12-16T19:08:31.000Z",
+          "deleted": false,
+          "fileName": "classes/TkContactSearchControllerTest.cls",
+          "fullName": "TkContactSearchControllerTest",
+          "id": "01p<REDACTED>",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "",
+          "created": false,
+          "createdDate": "2026-12-16T19:08:31.000Z",
+          "deleted": false,
+          "fileName": "package.xml",
+          "fullName": "package.xml",
+          "success": true
+        }
+      ],
+      "runTestResult": {
+        "codeCoverage": [
+          {
+            "id": "01p<REDACTED>",
+            "locationsCovered": [
+              {
+                "column": "0",
+                "line": "3",
+                "numExecutions": "0",
+                "time": "-1.0"
+              },
+              {
+                "column": "0",
+                "line": "4",
+                "numExecutions": "0",
+                "time": "-1.0"
+              },
+              {
+                "column": "0",
+                "line": "5",
+                "numExecutions": "0",
+                "time": "-1.0"
+              },
+              {
+                "column": "0",
+                "line": "7",
+                "numExecutions": "0",
+                "time": "-1.0"
+              },
+              {
+                "column": "0",
+                "line": "8",
+                "numExecutions": "0",
+                "time": "-1.0"
+              },
+              {
+                "column": "0",
+                "line": "11",
+                "numExecutions": "0",
+                "time": "-1.0"
+              }
+            ],
+            "name": "TkContactSearchController",
+            "namespace": null,
+            "numLocations": 6,
+            "numLocationsNotCovered": 0,
+            "type": "Class",
+            "dmlInfo": [],
+            "locationsNotCovered": [],
+            "methodInfo": [],
+            "soqlInfo": [],
+            "soslInfo": []
+          }
+        ],
+        "flowCoverage": [
+          {
+            "elementsNotCovered": [
+              "set_escalation_values",
+              "result_escalated",
+              "create_review_task",
+              "has_valid_reason",
+              "can_escalate",
+              "result_invalid_reason",
+              "case_found",
+              "update_case",
+              "result_already_closed",
+              "get_case",
+              "result_not_found",
+              "result_fault",
+              "result_already_escalated"
+            ],
+            "flowId": "301gK00002130mj",
+            "flowName": "Hal_Escalate_Case",
+            "flowNamespace": null,
+            "numElements": 13,
+            "numElementsNotCovered": 13,
+            "processType": "AutoLaunchedFlow"
+          },
+          {
+            "elementsNotCovered": [
+              "create_audit",
+              "log_error",
+              "mark_escalated"
+            ],
+            "flowId": "301gK0000218a1V",
+            "flowName": "TF_Order_Escalation",
+            "flowNamespace": null,
+            "numElements": 3,
+            "numElementsNotCovered": 3,
+            "processType": "AutoLaunchedFlow"
+          }
+        ],
+        "numFailures": 0,
+        "numTestsRun": 5,
+        "successes": [
+          {
+            "id": "01p<REDACTED>",
+            "methodName": "blankAndNullReturnEmpty",
+            "name": "TkBenchT2AcceptanceTest",
+            "namespace": null,
+            "time": 44
+          },
+          {
+            "id": "01p<REDACTED>",
+            "methodName": "limitsToFiftyOrderedAndCaseInsensitive",
+            "name": "TkBenchT2AcceptanceTest",
+            "namespace": null,
+            "time": 149
+          },
+          {
+            "id": "01p<REDACTED>",
+            "methodName": "prefixNotContains",
+            "name": "TkBenchT2AcceptanceTest",
+            "namespace": null,
+            "time": 154
+          },
+          {
+            "id": "01p<REDACTED>",
+            "methodName": "quoteInjectionIsHarmless",
+            "name": "TkBenchT2AcceptanceTest",
+            "namespace": null,
+            "time": 142
+          },
+          {
+            "id": "01p<REDACTED>",
+            "methodName": "findsByPrefix",
+            "name": "TkContactSearchControllerTest",
+            "namespace": null,
+            "time": 257
+          }
+        ],
+        "totalTime": 1354,
+        "codeCoverageWarnings": [],
+        "failures": [],
+        "flowCoverageWarnings": []
+      },
+      "componentFailures": []
+    },
+    "done": true,
+    "id": "0Af<REDACTED>",
+    "ignoreWarnings": false,
+    "lastModifiedDate": "2026-12-16T19:08:33.000Z",
+    "numberComponentErrors": 0,
+    "numberComponentsDeployed": 3,
+    "numberComponentsTotal": 3,
+    "numberFiles": "8",
+    "numberTestErrors": 0,
+    "numberTestsCompleted": 5,
+    "numberTestsTotal": 5,
+    "rollbackOnError": true,
+    "runTestsEnabled": true,
+    "startDate": "2026-12-16T19:08:30.000Z",
+    "status": "Succeeded",
+    "success": true,
+    "zipSize": "3492",
+    "deployExtensionResults": [],
+    "files": [
+      {
+        "fullName": "TkBenchT2AcceptanceTest",
+        "type": "ApexClass",
+        "state": "Created",
+        "filePath": "<HOME>\\AppData\\Local\\Temp\\sfai-bench-score\\reference_T2\\force-app\\main\\default\\classes\\TkBenchT2AcceptanceTest.cls"
+      },
+      {
+        "fullName": "TkBenchT2AcceptanceTest",
+        "type": "ApexClass",
+        "state": "Created",
+        "filePath": "<HOME>\\AppData\\Local\\Temp\\sfai-bench-score\\reference_T2\\force-app\\main\\default\\classes\\TkBenchT2AcceptanceTest.cls-meta.xml"
+      },
+      {
+        "fullName": "TkContactSearchController",
+        "type": "ApexClass",
+        "state": "Created",
+        "filePath": "<HOME>\\AppData\\Local\\Temp\\sfai-bench-score\\reference_T2\\force-app\\main\\default\\classes\\TkContactSearchController.cls"
+      },
+      {
+        "fullName": "TkContactSearchController",
+        "type": "ApexClass",
+        "state": "Created",
+        "filePath": "<HOME>\\AppData\\Local\\Temp\\sfai-bench-score\\reference_T2\\force-app\\main\\default\\classes\\TkContactSearchController.cls-meta.xml"
+      },
+      {
+        "fullName": "TkContactSearchControllerTest",
+        "type": "ApexClass",
+        "state": "Created",
+        "filePath": "<HOME>\\AppData\\Local\\Temp\\sfai-bench-score\\reference_T2\\force-app\\main\\default\\classes\\TkContactSearchControllerTest.cls"
+      },
+      {
+        "fullName": "TkContactSearchControllerTest",
+        "type": "ApexClass",
+        "state": "Created",
+        "filePath": "<HOME>\\AppData\\Local\\Temp\\sfai-bench-score\\reference_T2\\force-app\\main\\default\\classes\\TkContactSearchControllerTest.cls-meta.xml"
+      }
+    ],
+    "deployUrl": "https://<ORG>.my.salesforce.com/lightning/setup/DeployStatus/page?address=%2Fchangemgmt%2FmonitorDeploymentsDetails.apexp%3FasyncId%3D0AfgK00000eKyqbSAC%26retURL%3D%252Fchangemgmt%252FmonitorDeployment.apexp"
+  },
+  "warnings": []
+}
