@@ -1,0 +1,7 @@
+{
+  "allowedOrgs": ["LinkedinOrg"],
+  "requireExplicitTargetOrg": true,
+  "blockDefaultOrgChange": true,
+  "blockScratchOrgs": true,
+  "blockRunAllTests": true
+}

@@ -1,0 +1,23 @@
+{
+  "name": "sf-ai-toolkit",
+  "version": "0.1.0",
+  "description": "Guard rails and deterministic quality gates for AI-assisted Salesforce development. Complements (does not replace) Salesforce's official salesforce-development plugin: zero-dependency Apex/LWC/Flow/permission analyzers wired into PostToolUse hooks, an org-allowlist guard for sf CLI commands, local metadata impact analysis, deployment preflight, scoped review subagents and 9 skills.",
+  "author": {
+    "name": "Akshay Mahajan",
+    "url": "https://github.com/armahajan24"
+  },
+  "homepage": "https://github.com/armahajan24/salesforce-ai-engineering-toolkit",
+  "repository": "https://github.com/armahajan24/salesforce-ai-engineering-toolkit",
+  "license": "MIT",
+  "keywords": [
+    "salesforce",
+    "apex",
+    "lwc",
+    "flow",
+    "agentforce",
+    "static-analysis",
+    "hooks",
+    "governor-limits",
+    "security"
+  ]
+}

@@ -1,0 +1,115 @@
+ »   Warning: @salesforce/cli update available from 2.159.7 to 2.161.16.
+
+Streaming logs in real time to:
+    <HOME>\AppData\Local\Temp\sfca-2026_12_16_13_57_05_118.log
+
+Selecting rules... Eligible engines: retire-js, regex, uibundle, eslint, apexguru, pmd, cpd, flow, sfge; Completion: 0%; Elapsed time: 0sSelecting rules... Eligible engines: retire-js, regex, uibundle, eslint, apexguru, pmd, cpd, flow, sfge; Completion: 11%; Elapsed time: 0sSelecting rules... Eligible engines: retire-js, regex, uibundle, eslint, apexguru, pmd, cpd, flow, sfge; Completion: 22%; Elapsed time: 0sSelecting rules... Eligible engines: retire-js, regex, uibundle, eslint, apexguru, pmd, cpd, flow, sfge; Completion: 33%; Elapsed time: 0sSelecting rules... Eligible engines: retire-js, regex, uibundle, eslint, apexguru, pmd, cpd, flow, sfge; Completion: 34%; Elapsed time: 0sSelecting rules... Eligible engines: retire-js, regex, uibundle, eslint, apexguru, pmd, cpd, flow, sfge; Completion: 35%; Elapsed time: 0sSelecting rules... Eligible engines: retire-js, regex, uibundle, eslint, apexguru, pmd, cpd, flow, sfge; Completion: 42%; Elapsed time: 0sSelecting rules... Eligible engines: retire-js, regex, uibundle, eslint, apexguru, pmd, cpd, flow, sfge; Completion: 43%; Elapsed time: 0sSelecting rules... Eligible engines: retire-js, regex, uibundle, eslint, apexguru, pmd, cpd, flow, sfge; Completion: 44%; Elapsed time: 0sSelecting rules... Eligible engines: retire-js, regex, uibundle, eslint, apexguru, pmd, cpd, flow, sfge; Completion: 55%; Elapsed time: 0sSelecting rules... Eligible engines: retire-js, regex, uibundle, eslint, apexguru, pmd, cpd, flow, sfge; Completion: 56%; Elapsed time: 0sSelecting rules... Eligible engines: retire-js, regex, uibundle, eslint, apexguru, pmd, cpd, flow, sfge; Completion: 57%; Elapsed time: 0sSelecting rules... Eligible engines: retire-js, regex, uibundle, eslint, apexguru, pmd, cpd, flow, sfge; Completion: 61%; Elapsed time: 1sSelecting rules... Eligible engines: retire-js, regex, uibundle, eslint, apexguru, pmd, cpd, flow, sfge; Completion: 68%; Elapsed time: 1sSelecting rules... Eligible engines: retire-js, regex, uibundle, eslint, apexguru, pmd, cpd, flow, sfge; Completion: 79%; Elapsed time: 1sSelecting rules... Eligible engines: retire-js, regex, uibundle, eslint, apexguru, pmd, cpd, flow, sfge; Completion: 80%; Elapsed time: 1sSelecting rules... Eligible engines: retire-js, regex, uibundle, eslint, apexguru, pmd, cpd, flow, sfge; Completion: 80%; Elapsed time: 2sSelecting rules... Eligible engines: retire-js, regex, uibundle, eslint, apexguru, pmd, cpd, flow, sfge; Completion: 80%; Elapsed time: 3sSelecting rules... Eligible engines: retire-js, regex, uibundle, eslint, apexguru, pmd, cpd, flow, sfge; Completion: 80%; Elapsed time: 4sSelecting rules... Eligible engines: retire-js, regex, uibundle, eslint, apexguru, pmd, cpd, flow, sfge; Completion: 87%; Elapsed time: 4sSelecting rules... Eligible engines: retire-js, regex, uibundle, eslint, apexguru, pmd, cpd, flow, sfge; Completion: 88%; Elapsed time: 4sSelecting rules... Eligible engines: retire-js, regex, uibundle, eslint, apexguru, pmd, cpd, flow, sfge; Completion: 89%; Elapsed time: 4sSelecting rules... Eligible engines: retire-js, regex, uibundle, eslint, apexguru, pmd, cpd, flow, sfge; Completion: 90%; Elapsed time: 4sSelecting rules... Eligible engines: retire-js, regex, uibundle, eslint, apexguru, pmd, cpd, flow, sfge; Completion: 97%; Elapsed time: 4sSelecting rules... Eligible engines: retire-js, regex, uibundle, eslint, apexguru, pmd, cpd, flow, sfge; Completion: 98%; Elapsed time: 4sSelecting rules... Eligible engines: retire-js, regex, uibundle, eslint, apexguru, pmd, cpd, flow, sfge; Completion: 99%; Elapsed time: 4sSelecting rules... Eligible engines: retire-js, regex, uibundle, eslint, apexguru, pmd, cpd, flow, sfge; Completion: 100%; Elapsed time: 4sSelecting rules... done.
+Executing rules... 0 of 1 engines finished after 0s.
+- pmd at 0% completion.Executing rules... 0 of 1 engines finished after 0s.
+- pmd at 2% completion.Executing rules... 0 of 1 engines finished after 0s.
+- pmd at 6.86% completion.Executing rules... 0 of 2 engines finished after 0s.
+- pmd at 6.86% completion.
+- cpd at 0% completion.Executing rules... 0 of 2 engines finished after 0s.
+- pmd at 6.86% completion.
+- cpd at 2% completion.Executing rules... 0 of 2 engines finished after 0s.
+- pmd at 6.86% completion.
+- cpd at 5% completion.Executing rules... 0 of 2 engines finished after 0s.
+- pmd at 6.86% completion.
+- cpd at 9.65% completion.Executing rules... 0 of 3 engines finished after 0s.
+- pmd at 6.86% completion.
+- cpd at 9.65% completion.
+- regex at 0% completion.Executing rules... 0 of 3 engines finished after 0s.
+- pmd at 10.58% completion.
+- cpd at 9.65% completion.
+- regex at 0% completion.Executing rules... 0 of 3 engines finished after 0s.
+- pmd at 10.58% completion.
+- cpd at 14.3% completion.
+- regex at 0% completion.Executing rules... 0 of 3 engines finished after 0s.
+- pmd at 14.3% completion.
+- cpd at 14.3% completion.
+- regex at 0% completion.Executing rules... 1 of 3 engines finished after 0s.
+- pmd at 14.3% completion.
+- cpd at 14.3% completion.
+- regex at 100% completion.Executing rules... 1 of 3 engines finished after 1s.
+- pmd at 14.3% completion.
+- cpd at 14.3% completion.
+- regex at 100% completion.Executing rules... 1 of 3 engines finished after 1s.
+- pmd at 14.3% completion.
+- cpd at 23.6% completion.
+- regex at 100% completion.Executing rules... 1 of 3 engines finished after 1s.
+- pmd at 14.3% completion.
+- cpd at 32.9% completion.
+- regex at 100% completion.Executing rules... 1 of 3 engines finished after 1s.
+- pmd at 14.3% completion.
+- cpd at 51.5% completion.
+- regex at 100% completion.Executing rules... 1 of 3 engines finished after 1s.
+- pmd at 14.3% completion.
+- cpd at 70.1% completion.
+- regex at 100% completion.Executing rules... 1 of 3 engines finished after 1s.
+- pmd at 14.3% completion.
+- cpd at 88.7% completion.
+- regex at 100% completion.Executing rules... 1 of 3 engines finished after 1s.
+- pmd at 14.3% completion.
+- cpd at 93.35% completion.
+- regex at 100% completion.Executing rules... 1 of 3 engines finished after 1s.
+- pmd at 14.3% completion.
+- cpd at 98% completion.
+- regex at 100% completion.Executing rules... 2 of 3 engines finished after 1s.
+- pmd at 14.3% completion.
+- cpd at 100% completion.
+- regex at 100% completion.Executing rules... 2 of 3 engines finished after 2s.
+- pmd at 14.3% completion.
+- cpd at 100% completion.
+- regex at 100% completion.Executing rules... 2 of 3 engines finished after 3s.
+- pmd at 14.3% completion.
+- cpd at 100% completion.
+- regex at 100% completion.Executing rules... 2 of 3 engines finished after 4s.
+- pmd at 14.3% completion.
+- cpd at 100% completion.
+- regex at 100% completion.Executing rules... 2 of 3 engines finished after 4s.
+- pmd at 51.5% completion.
+- cpd at 100% completion.
+- regex at 100% completion.Executing rules... 2 of 3 engines finished after 4s.
+- pmd at 88.7% completion.
+- cpd at 100% completion.
+- regex at 100% completion.Executing rules... 2 of 3 engines finished after 5s.
+- pmd at 88.7% completion.
+- cpd at 100% completion.
+- regex at 100% completion.Executing rules... 2 of 3 engines finished after 6s.
+- pmd at 88.7% completion.
+- cpd at 100% completion.
+- regex at 100% completion.Executing rules... 2 of 3 engines finished after 6s.
+- pmd at 93.35% completion.
+- cpd at 100% completion.
+- regex at 100% completion.Executing rules... 2 of 3 engines finished after 6s.
+- pmd at 98% completion.
+- cpd at 100% completion.
+- regex at 100% completion.Executing rules... 3 of 3 engines finished after 6s.
+- pmd at 100% completion.
+- cpd at 100% completion.
+- regex at 100% completion.Executing rules... done. Executed rules from pmd, cpd, regex.
+
+Violation file paths relative to 'C:\salesforce-ai-engineering-toolkit\validation\sample-project\force-app\main\default\classes'.
+  #   Severity   Rule                                   Location                               Message
+ ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  1   4 (Low)    pmd:ApexDoc                            TkContactRollupService.cls:7:19        Missing ApexDoc comment
+  2   4 (Low)    pmd:AnnotationsNamingConventions       TkContactRollupServiceTest.cls:1:1     The annotation @isTest should be in PascalCase: @IsTest
+  3   4 (Low)    pmd:AnnotationsNamingConventions       TkContactRollupServiceTest.cls:20:5    The annotation @isTest should be in PascalCase: @IsTest
+  4   4 (Low)    pmd:ApexUnitTestClassShouldHaveRunAs   TkContactRollupServiceTest.cls:21:12   Apex unit test classes should have at least one System.runAs() call
+  5   4 (Low)    pmd:AnnotationsNamingConventions       TkContactRollupServiceTest.cls:34:5    The annotation @isTest should be in PascalCase: @IsTest
+  6   4 (Low)    pmd:ApexUnitTestClassShouldHaveRunAs   TkContactRollupServiceTest.cls:35:12   Apex unit test classes should have at least one System.runAs() call
+  7   4 (Low)    pmd:AnnotationsNamingConventions       TkContactRollupServiceTest.cls:44:5    The annotation @isTest should be in PascalCase: @IsTest
+  8   4 (Low)    pmd:ApexUnitTestClassShouldHaveRunAs   TkContactRollupServiceTest.cls:45:12   Apex unit test classes should have at least one System.runAs() call
+
+
+
+=== Summary
+
+Found 8 violation(s) across 2 file(s):
+    8 Low severity violation(s) found.
+
+Results written to:
+    validation/evidence/code-analyzer-sample.json
+
+Additional log information written to:
+    <HOME>\AppData\Local\Temp\sfca-2026_12_16_13_57_05_118.log

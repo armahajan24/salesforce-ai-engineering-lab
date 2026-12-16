@@ -1,0 +1,18 @@
+{
+  "name": "salesforce-ai-engineering-toolkit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Claude Code plugin marketplace + Salesforce AI Engineering Lab toolkit: skills, scoped subagents, guard hooks, deterministic analyzers, benchmarks.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/apex/*.test.js tests/lwc/*.test.js tests/flow/*.test.js tests/metadata/*.test.js tests/impact/*.test.js tests/hooks/*.test.js tests/cli/*.test.js tests/privacy/*.test.js",
+    "scan": "node plugins/sf-ai-toolkit/bin/sfai-scan.js",
+    "impact": "node plugins/sf-ai-toolkit/bin/sfai-impact.js",
+    "preflight": "node plugins/sf-ai-toolkit/bin/sfai-preflight.js",
+    "validate:plugin": "claude plugin validate . && claude plugin validate plugins/sf-ai-toolkit",
+    "bench:score": "node benchmarks/score.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

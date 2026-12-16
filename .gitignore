@@ -1,0 +1,11 @@
+node_modules/
+.sf/
+.sfdx/
+.localdevserver/
+coverage/
+*.log
+# benchmark scratch workspaces (raw run JSON under benchmarks/results is committed)
+benchmarks/work/
+# local-only privacy denylist (never commit)
+.privacy-denylist.txt
+.claude/settings.local.json

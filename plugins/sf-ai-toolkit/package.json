@@ -1,0 +1,16 @@
+{
+  "name": "sf-ai-toolkit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Claude Code plugin: Salesforce skills, scoped subagents, guard hooks and zero-dependency deterministic analyzers (Apex, LWC, Flow, permissions, metadata impact).",
+  "license": "MIT",
+  "bin": {
+    "sfai-scan": "bin/sfai-scan.js",
+    "sfai-impact": "bin/sfai-impact.js",
+    "sfai-preflight": "bin/sfai-preflight.js",
+    "sf-flow-check": "bin/flow-check.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

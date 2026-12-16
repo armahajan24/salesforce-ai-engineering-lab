@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Case_Get_Open_Tasks (anti-pattern fixture). Queries each Case's Tasks one at a time inside the loop instead of querying once before the loop.</description>
+    <interviewLabel>Case_Get_Open_Tasks {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Case Get Open Tasks</label>
+    <processType>AutoLaunchedFlow</processType>
+    <status>Draft</status>
+    <start>
+        <locationX>50</locationX>
+        <locationY>50</locationY>
+        <connector>
+            <targetReference>Loop_Cases</targetReference>
+        </connector>
+    </start>
+
+    <loops>
+        <name>Loop_Cases</name>
+        <label>Loop Cases</label>
+        <locationX>176</locationX>
+        <locationY>158</locationY>
+        <collectionReference>colCases</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Get_Task</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Assign_Done</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+
+    <recordLookups>
+        <name>Get_Task</name>
+        <label>Get Task</label>
+        <locationX>176</locationX>
+        <locationY>266</locationY>
+        <connector>
+            <targetReference>Loop_Cases</targetReference>
+        </connector>
+        <object>Task</object>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>WhatId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Loop_Cases.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+    </recordLookups>
+
+    <assignments>
+        <name>Assign_Done</name>
+        <label>Assign Done</label>
+        <locationX>176</locationX>
+        <locationY>374</locationY>
+        <assignmentItems>
+            <assignToReference>varDone</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+
+    <variables>
+        <name>colCases</name>
+        <dataType>SObject</dataType>
+        <objectType>Case</objectType>
+        <isCollection>true</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>varDone</name>
+        <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+</Flow>

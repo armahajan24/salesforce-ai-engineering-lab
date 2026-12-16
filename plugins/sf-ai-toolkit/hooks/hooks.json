@@ -1,0 +1,29 @@
+{
+  "description": "sf-ai-toolkit guard rails: org allowlist on sf CLI commands, deterministic analyzer feedback after every Apex/LWC/Flow/permission edit.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/org-guard.js\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/post-edit-scan.js\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}

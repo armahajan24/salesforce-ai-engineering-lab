@@ -1,0 +1,8 @@
+{
+  "allowedOrgs": ["DevSandboxOrg"],
+  "requireExplicitTargetOrg": true,
+  "blockDefaultOrgChange": true,
+  "blockScratchOrgs": true,
+  "blockRunAllTests": true,
+  "hookFeedbackSeverity": "MEDIUM"
+}
