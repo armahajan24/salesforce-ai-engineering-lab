@@ -11,6 +11,9 @@
 
 ## 1. Get the code
 
+The GitHub repository is private. Cloning it, or adding it as a marketplace by `owner/repo`,
+needs an account with access (`gh auth login`).
+
 ```bash
 git clone https://github.com/armahajan24/salesforce-ai-engineering-toolkit.git
 cd salesforce-ai-engineering-toolkit

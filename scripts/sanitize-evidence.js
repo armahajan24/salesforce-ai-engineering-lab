@@ -9,8 +9,10 @@
  *   node scripts/sanitize-evidence.js <file-or-dir> [...]      # rewrites in place
  *   node scripts/sanitize-evidence.js --check <file-or-dir>    # exit 1 if anything would change
  *
- * An optional, git-ignored `.privacy-denylist.txt` (one term per line) adds extra
- * terms, e.g. employer or client names that must never appear in the repo.
+ * An optional local denylist (one term per line) adds extra terms, e.g. employer or
+ * client names that must never appear in the repo. It is read from the path in
+ * SFAI_PRIVACY_DENYLIST, else from the git-ignored `.privacy-denylist.txt`.
+ * Never commit it; `.privacy-denylist.example.txt` shows the format.
  */
 
 const fs = require('fs');
@@ -18,7 +20,7 @@ const path = require('path');
 const os = require('os');
 
 const ROOT = path.join(__dirname, '..');
-const denyFile = path.join(ROOT, '.privacy-denylist.txt');
+const denyFile = process.env.SFAI_PRIVACY_DENYLIST || path.join(ROOT, '.privacy-denylist.txt');
 const denylist = fs.existsSync(denyFile)
   ? fs.readFileSync(denyFile, 'utf8').split(/\r?\n/).map((s) => s.trim()).filter((s) => s && !s.startsWith('#'))
   : [];

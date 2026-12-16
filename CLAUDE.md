@@ -19,7 +19,7 @@ its tests, real-org validation evidence, benchmarks and docs. Public, MIT, perso
 - **Privacy:** synthetic data only (`TK ...` names, `example.com` emails). Run
   `node scripts/sanitize-evidence.js <dir>` on any CLI/benchmark output before committing.
   `tests/privacy` fails the build on Ids, emails, org URLs, home paths, or terms from the
-  git-ignored `.privacy-denylist.txt`. Never put employer or client names in this repo.
+  git-ignored `.privacy-denylist.txt` (or the path in `SFAI_PRIVACY_DENYLIST`); only `.privacy-denylist.example.txt` is committed. Never put employer or client names in this repo.
 - **`sf` exit codes are unreliable on this machine** (exit 1 on success); read `--json` output.
 - Do not push or create the GitHub repo without the owner's explicit approval.
 

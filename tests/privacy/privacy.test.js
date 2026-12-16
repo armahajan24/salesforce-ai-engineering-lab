@@ -2,7 +2,7 @@
 
 /**
  * Public-repo hygiene: no org/user Ids, org URLs, personal emails, home paths, or
- * (if the git-ignored .privacy-denylist.txt exists locally) employer/client terms.
+ * (if a local denylist exists: SFAI_PRIVACY_DENYLIST or the git-ignored .privacy-denylist.txt) employer/client terms.
  */
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -52,8 +52,8 @@ test('no org-specific My Domain URLs or home-directory paths', () => {
 });
 
 test('no terms from the local privacy denylist', (t) => {
-  const deny = path.join(ROOT, '.privacy-denylist.txt');
-  if (!fs.existsSync(deny)) return t.skip('no local .privacy-denylist.txt');
+  const deny = process.env.SFAI_PRIVACY_DENYLIST || path.join(ROOT, '.privacy-denylist.txt');
+  if (!fs.existsSync(deny)) return t.skip('no local denylist (SFAI_PRIVACY_DENYLIST or .privacy-denylist.txt)');
   const terms = fs.readFileSync(deny, 'utf8').split(/\r?\n/).map((s) => s.trim()).filter((s) => s && !s.startsWith('#'));
   const re = new RegExp(`\\b(${terms.map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})\\b`, 'gi');
   assert.deepEqual(offenders(re), []);

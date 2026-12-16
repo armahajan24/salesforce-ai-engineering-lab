@@ -1,5 +1,7 @@
 # Reproduce every claim in these posts
 
+The repository is private; you need access to clone it.
+
 ```bash
 git clone https://github.com/armahajan24/salesforce-ai-engineering-toolkit && cd salesforce-ai-engineering-toolkit
 npm test                                                       # 99 tests

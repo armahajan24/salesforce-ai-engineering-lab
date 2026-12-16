@@ -35,7 +35,9 @@ and least-privilege org users for that.
   org/user/deploy Ids, user names, emails, My Domain URLs, session ids and home-directory
   paths are redacted. Measured numbers and structure are kept.
 - `tests/privacy/privacy.test.js` fails the build if Ids, personal emails, My Domain URLs,
-  home paths, or any term from a local git-ignored `.privacy-denylist.txt` appear in the repo.
+  home paths, or any term from a local denylist appear in the repo. The denylist is read from
+  `SFAI_PRIVACY_DENYLIST` (a path) or the git-ignored `.privacy-denylist.txt`, and is never
+  committed; `.privacy-denylist.example.txt` shows the format with placeholder terms.
 - Commits use a GitHub `noreply` address.
 
 ## Validation org used for the evidence
