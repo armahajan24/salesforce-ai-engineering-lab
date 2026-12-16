@@ -7,7 +7,13 @@ const fs = require('fs');
 const path = require('path');
 
 const RESULTS = path.join(__dirname, 'results');
-const scores = JSON.parse(fs.readFileSync(path.join(RESULTS, 'scores.json'), 'utf8'));
+const scoresFile = path.join(RESULTS, 'scores.json');
+if (!fs.existsSync(scoresFile)) {
+  console.error('No scores.json: the benchmark has not been run and scored, so there is nothing to summarise.');
+  console.error('Run benchmarks/run.js, then benchmarks/score.js --org <alias>.');
+  process.exit(3);
+}
+const scores = JSON.parse(fs.readFileSync(scoresFile, 'utf8'));
 
 const mean = (xs) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null);
 const fmt = (x, d = 2) => (x == null || Number.isNaN(x) ? 'n/a' : Number(x).toFixed(d));

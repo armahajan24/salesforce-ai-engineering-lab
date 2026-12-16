@@ -88,12 +88,24 @@ coverage). Run against the unfixed T3 starter: 0/2. So the hidden tests discrimi
 
 ### Benchmark: generic Claude vs Claude + toolkit
 
-**Status: not run.** The harness is complete and dry-run verified (24 planned runs), but the
-headless `claude` CLI on the measurement machine is not logged in (`claude auth status` →
-`loggedIn: false`). A desktop-app session does not log in the terminal CLI, no API key is
+**Status: not run: standalone claude CLI not logged in.** The harness is complete and dry-run verified (24 planned
+runs), but the headless `claude` CLI on the measurement machine is not logged in
+(`claude auth status` → `loggedIn: false`). The one attempted run returned an auth error; it is
+not a result and no cost, token or timing figure from it is reported. `run.js` now checks the login
+first and records nothing when logged out. A desktop-app session does not log in the terminal CLI, no API key is
 configured, and the desktop app's internal credentials were deliberately not reused.
 
-When run, results appear in `benchmarks/results/summary.md`, raw stream JSON in
+To run it later (≤ 30 runs, `--max-budget-usd 3` each):
+
+```bash
+claude auth login
+node benchmarks/run.js --reps 4 --model sonnet
+node benchmarks/score.js --org LinkedinOrg
+node benchmarks/summarize.js
+node scripts/sanitize-evidence.js benchmarks/results
+```
+
+Results then appear in `benchmarks/results/summary.md`, raw stream JSON in
 `benchmarks/results/raw/`. No benchmark numbers are claimed anywhere in this repo until then.
 
 ### Also not measured

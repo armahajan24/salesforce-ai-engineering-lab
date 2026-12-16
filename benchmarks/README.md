@@ -1,5 +1,12 @@
 # Benchmark: generic Claude Code vs Claude Code + sf-ai-toolkit
 
+## Status
+
+**Status: not run: standalone claude CLI not logged in.** No runs have been recorded, and no
+cost, token or timing numbers exist yet. Reference solutions and the T3 starter have been scored
+against the hidden tests (`results/reference-scores.json`) to show the tests can tell working code
+from broken code. `run.js` refuses to start while `claude auth status` reports `loggedIn: false`.
+
 ## Question
 
 On the same Salesforce tasks, with the same model and the same tools, does loading the

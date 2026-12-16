@@ -128,7 +128,21 @@ function summarise(events) {
   };
 }
 
+/** Refuse to start (and record nothing) unless the standalone CLI is logged in. */
+function assertLoggedIn() {
+  const [exe, ...pre] = claudeCommand();
+  const r = spawnSync(exe, [...pre, 'auth', 'status'], { env: childEnv(), encoding: 'utf8', timeout: 60000 });
+  let status = null;
+  try { status = JSON.parse(r.stdout || ''); } catch { /* not JSON */ }
+  if (!status || status.loggedIn !== true) {
+    console.error('Benchmark not run: standalone claude CLI not logged in (`claude auth status`).');
+    console.error('Run `claude auth login` in a terminal, then re-run this command. Nothing was recorded.');
+    process.exit(3);
+  }
+}
+
 function main() {
+  if (!DRY) assertLoggedIn();
   const tasks = fs.readdirSync(TASKS_DIR).filter((t) => taskFilter.some((f) => t.startsWith(f))).sort();
   fs.mkdirSync(path.join(RESULTS, 'raw'), { recursive: true });
   fs.mkdirSync(path.join(RESULTS, 'runs'), { recursive: true });
@@ -202,6 +216,8 @@ function main() {
     if (s.result && /Not logged in/i.test(s.result.result || '')) {
       console.error('claude CLI is not logged in. Run `claude auth login` in a terminal, then re-run.');
       fs.rmSync(runFile);
+      fs.rmSync(path.join(RESULTS, 'raw', `${runId}.jsonl`), { force: true });
+      fs.rmSync(outDir, { recursive: true, force: true });
       process.exit(3);
     }
   }

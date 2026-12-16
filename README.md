@@ -34,8 +34,9 @@ All numbers below come from files committed in this repo. See [docs/RESULTS.md](
   for it*, so that number is not a fair recall comparison. What it does show is the defect classes
   Code Analyzer's defaults miss: Agentforce descriptions, indirect SOQL/DML in loops, permission
   sets, literal credentials/endpoints, test assertions.
-- **Benchmark (generic Claude vs Claude + toolkit):** see [benchmarks/results/summary.md](benchmarks/results/summary.md)
-  and [docs/RESULTS.md](docs/RESULTS.md) for status and numbers.
+- **Benchmark (generic Claude vs Claude + toolkit):** not run: standalone claude CLI not logged in.
+  The harness, hidden acceptance tests and exact re-run commands are in [benchmarks/README.md](benchmarks/README.md);
+  status in [docs/RESULTS.md](docs/RESULTS.md). No benchmark numbers are claimed.
 
 ## Install
 
