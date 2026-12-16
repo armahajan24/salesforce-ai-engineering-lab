@@ -3,6 +3,11 @@
     <description>Headless AI Lab: for the human admin running the lab. Full access to HAL fields (including the sensitive one), read-only audit trail, and the ability to load back-dated synthetic data.</description>
     <fieldPermissions>
         <editable>true</editable>
+        <field>Case.Hal_Reported_On__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
         <field>Account.Hal_Synthetic_Key__c</field>
         <readable>true</readable>
     </fieldPermissions>

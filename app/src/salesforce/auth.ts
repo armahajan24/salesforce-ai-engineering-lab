@@ -19,22 +19,40 @@ export interface AuthProvider {
 }
 
 const ALIAS_PATTERN = /^[A-Za-z0-9_.@-]{1,80}$/;
+const isWin = process.platform === 'win32';
+/** On Windows `sf` is a .cmd shim that needs a shell, and Node joins args with spaces: quote them ourselves. */
+const winQuote = (a: string): string => (/^[A-Za-z0-9_./:=@-]+$/.test(a) ? a : `"${a.replace(/"/g, '\\"')}"`);
 
-async function runSf(args: string[]): Promise<unknown> {
-  // On Windows `sf` is a .cmd shim and needs a shell. Arguments are fixed strings plus a
-  // validated alias, so no user/model-controlled text ever reaches the shell.
-  const { stdout } = await execFileAsync('sf', args, {
-    shell: process.platform === 'win32',
-    maxBuffer: 10 * 1024 * 1024,
-    env: { ...process.env, SF_DISABLE_TELEMETRY: 'true', SF_SKIP_NEW_VERSION_CHECK: 'true' },
-  });
-  return JSON.parse(stdout);
+export async function runSf(args: string[]): Promise<unknown> {
+  // Only fixed strings and a validated alias are passed, so no model-controlled text reaches the shell.
+  const finalArgs = isWin ? args.map(winQuote) : args;
+  try {
+    const { stdout } = await execFileAsync('sf', finalArgs, {
+      shell: isWin,
+      maxBuffer: 10 * 1024 * 1024,
+      env: { ...process.env, SF_DISABLE_TELEMETRY: 'true', SF_SKIP_NEW_VERSION_CHECK: 'true' },
+    });
+    return JSON.parse(stdout);
+  } catch (err) {
+    const stdout = (err as { stdout?: string }).stdout;
+    if (stdout) {
+      try {
+        return JSON.parse(stdout);
+      } catch {
+        /* fall through */
+      }
+    }
+    throw err;
+  }
 }
 
 /**
  * Development auth: reuse an org the developer already authorized with the sf CLI
- * (`sf org login jwt` for the integration user). The CLI owns refresh tokens and
- * private keys; this process only ever holds a short-lived access token in memory.
+ * (`sf org login jwt` for the integration user). The CLI owns the private key and the
+ * refresh logic; this process only holds a short-lived access token in memory.
+ *
+ * Note: recent sf CLI versions REDACT the token in `sf org display`; the supported way to
+ * read it is `sf org auth show-access-token` (see docs/ai-experiment-log.md, F7).
  */
 export class SfCliAuthProvider implements AuthProvider {
   private cached: SfSession | undefined;
@@ -49,34 +67,36 @@ export class SfCliAuthProvider implements AuthProvider {
 
   async getSession(): Promise<SfSession> {
     if (this.cached) return this.cached;
-    this.cached = await this.display();
+    this.cached = await this.load();
     return this.cached;
   }
 
   async refresh(): Promise<SfSession> {
     this.cached = undefined;
-    try {
-      // Any authenticated CLI call makes the CLI refresh an expired token (JWT or refresh-token flow).
-      await runSf(['data', 'query', '--query', 'SELECT Id FROM Organization LIMIT 1', '--target-org', this.alias, '--json']);
-    } catch {
-      // fall through: display() reports the real auth failure
-    }
-    this.cached = await this.display();
+    // Any authenticated CLI call makes the CLI refresh an expired token (JWT bearer or refresh token).
+    await runSf(['data', 'query', '--query', 'SELECT Id FROM Organization LIMIT 1', '--target-org', this.alias, '--json']).catch(() => undefined);
+    this.cached = await this.load();
     return this.cached;
   }
 
-  private async display(): Promise<SfSession> {
-    let out: { result?: { accessToken?: string; instanceUrl?: string; username?: string } };
+  private async load(): Promise<SfSession> {
+    type Out = { status?: number; result?: { accessToken?: string; instanceUrl?: string; username?: string } };
+    let display: Out;
+    let token: Out;
     try {
-      out = (await runSf(['org', 'display', '--target-org', this.alias, '--json'])) as typeof out;
+      [display, token] = (await Promise.all([
+        runSf(['org', 'display', '--target-org', this.alias, '--json']),
+        runSf(['org', 'auth', 'show-access-token', '--target-org', this.alias, '--no-prompt', '--json']),
+      ])) as [Out, Out];
     } catch {
-      throw new SalesforceError('AUTH_FAILED', `sf CLI could not provide a session for alias "${this.alias}". Run the setup script to log in.`);
+      throw new SalesforceError('AUTH_FAILED', `sf CLI could not provide a session for alias "${this.alias}". Run setup/create-integration-user.mjs.`);
     }
-    const r = out.result;
-    if (!r?.accessToken || !r.instanceUrl) {
-      throw new SalesforceError('AUTH_FAILED', `sf CLI returned no session for alias "${this.alias}".`);
+    const instanceUrl = display.result?.instanceUrl;
+    const accessToken = token.result?.accessToken;
+    if (!instanceUrl || !accessToken || accessToken.startsWith('[REDACTED]')) {
+      throw new SalesforceError('AUTH_FAILED', `sf CLI returned no usable session for alias "${this.alias}".`);
     }
-    return { accessToken: r.accessToken, instanceUrl: r.instanceUrl.replace(/\/$/, ''), username: r.username ?? 'unknown' };
+    return { accessToken, instanceUrl: instanceUrl.replace(/\/$/, ''), username: display.result?.username ?? 'unknown' };
   }
 }
 

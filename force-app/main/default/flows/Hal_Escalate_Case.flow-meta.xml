@@ -1,5 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <description>Creates the review task through a narrow Apex action (the integration user license has no Task access, experiment log F10). No fault connector on purpose: an unhandled fault rolls back the case update, so a failed escalation leaves no partial change.</description>
+        <name>Create_Review_Task</name>
+        <label>Create Review Task</label>
+        <locationX>314</locationX>
+        <locationY>674</locationY>
+        <actionName>HalEscalationTaskAction</actionName>
+        <actionType>apex</actionType>
+        <connector>
+            <targetReference>Result_Escalated</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>caseId</name>
+            <value>
+                <elementReference>caseRecord.Id</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>reason</name>
+            <value>
+                <elementReference>reason</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>HalEscalationTaskAction</nameSegment>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </actionCalls>
     <apiVersion>67.0</apiVersion>
     <assignments>
         <description>Prepare the escalated case values.</description>
@@ -82,26 +109,6 @@
             <operator>Assign</operator>
             <value>
                 <stringValue>Case escalated to High priority and a review task was created.</stringValue>
-            </value>
-        </assignmentItems>
-    </assignments>
-    <assignments>
-        <name>Result_Fault</name>
-        <label>Result Fault</label>
-        <locationX>842</locationX>
-        <locationY>566</locationY>
-        <assignmentItems>
-            <assignToReference>resultCode</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <stringValue>FAILED</stringValue>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
-            <assignToReference>resultMessage</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>$Flow.FaultMessage</elementReference>
             </value>
         </assignmentItems>
     </assignments>
@@ -236,7 +243,7 @@
             <label>Is Already Escalated</label>
         </rules>
     </decisions>
-    <description>Headless AI Lab - Use Case 3. Approved autolaunched flow that escalates an open Case: sets Status=Escalated and Priority=High and creates one high-priority review Task for the case owner. Idempotent: an already-escalated case is not modified again. Invoked headlessly via POST /services/data/vXX.X/actions/custom/flow/Hal_Escalate_Case. Runs in user context so the caller's sharing and permissions apply.</description>
+    <description>Headless AI Lab - Use Case 3. Approved autolaunched flow that escalates an open Case: sets Status=Escalated and Priority=High and creates one high-priority review Task for the case owner. Idempotent: an already-escalated case is not modified again. Atomic: write steps have no fault handlers, so any failure rolls back the whole transaction. Invoked headlessly via POST /services/data/vXX.X/actions/custom/flow/Hal_Escalate_Case. Runs in user context so the caller's sharing and permissions apply.</description>
     <environments>Default</environments>
     <formulas>
         <name>reasonLength</name>
@@ -275,62 +282,6 @@
         </value>
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
-    <recordCreates>
-        <name>Create_Review_Task</name>
-        <label>Create Review Task</label>
-        <locationX>314</locationX>
-        <locationY>674</locationY>
-        <connector>
-            <targetReference>Result_Escalated</targetReference>
-        </connector>
-        <faultConnector>
-            <targetReference>Result_Fault</targetReference>
-        </faultConnector>
-        <inputAssignments>
-            <field>ActivityDate</field>
-            <value>
-                <elementReference>taskDueDate</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>Description</field>
-            <value>
-                <elementReference>reason</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>OwnerId</field>
-            <value>
-                <elementReference>caseRecord.OwnerId</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>Priority</field>
-            <value>
-                <stringValue>High</stringValue>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>Status</field>
-            <value>
-                <stringValue>Not Started</stringValue>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>Subject</field>
-            <value>
-                <elementReference>taskSubject</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>WhatId</field>
-            <value>
-                <elementReference>caseRecord.Id</elementReference>
-            </value>
-        </inputAssignments>
-        <object>Task</object>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </recordCreates>
     <recordLookups>
         <name>Get_Case</name>
         <label>Get Case</label>
@@ -368,9 +319,6 @@
         <connector>
             <targetReference>Create_Review_Task</targetReference>
         </connector>
-        <faultConnector>
-            <targetReference>Result_Fault</targetReference>
-        </faultConnector>
         <inputReference>caseRecord</inputReference>
     </recordUpdates>
     <runInMode>DefaultMode</runInMode>

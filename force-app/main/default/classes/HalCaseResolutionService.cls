@@ -50,17 +50,19 @@ public with sharing class HalCaseResolutionService {
             usedKeys.add(audit.Idempotency_Key__c);
         }
 
-        // Count open high-priority tasks per case with a plain (non-aggregate) query.
-        // An aggregate SOQL (COUNT ... GROUP BY) WITH USER_MODE threw
-        // "Variable does not exist: tmpVar1" at runtime in this org (API 67.0),
-        // so the counting happens in Apex instead (see docs/ai-experiment-log.md, F4).
+        // Business-rule check: count open high-priority tasks per visible case.
+        // SYSTEM_MODE on purpose: the Salesforce Integration user license has no access to
+        // activities, and a USER_MODE query on Task fails with the misleading
+        // "Variable does not exist: tmpVar1" (docs/ai-experiment-log.md, F4c and F10).
+        // This read is decision-only: it is limited to cases the caller can already see
+        // (visibleCaseIds came from a USER_MODE query) and no Task data is returned.
         Set<Id> visibleCaseIds = visibleCases.keySet();
         Map<Id, Integer> openTaskCounts = new Map<Id, Integer>();
         for (Task t : [
             SELECT WhatId
             FROM Task
             WHERE WhatId IN :visibleCaseIds AND IsClosed = FALSE AND Priority = 'High'
-            WITH USER_MODE
+            WITH SYSTEM_MODE
         ]) {
             Integer current = openTaskCounts.containsKey(t.WhatId) ? openTaskCounts.get(t.WhatId) : 0;
             openTaskCounts.put(t.WhatId, current + 1);

@@ -1,0 +1,12 @@
+import { createContext } from '../src/tools/context.js';
+import { runTool } from '../src/tools/registry.js';
+const ctx = createContext({ channel: 'debug' });
+const id = process.argv[2]!;
+const out = await runTool(ctx, 'get_case_context', { caseId: id });
+console.log(JSON.stringify(out).slice(0, 1500));
+const s = await ctx.client.session();
+const res = await fetch(`${s.instanceUrl}/services/data/v66.0/actions/custom/apex/HalCloseCaseAction`, { method: 'POST', headers: { Authorization: `Bearer ${s.accessToken}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ inputs: [{ caseId: process.argv[3], resolution: 'debug resolution text that is long enough', idempotencyKey: 'debug-' + Date.now(), channel: 'debug' }] }) });
+console.log(res.status, (await res.text()).slice(0, 800));
+const d = await fetch(`${s.instanceUrl}/services/data/v66.0/sobjects/Task/describe`, { headers: { Authorization: `Bearer ${s.accessToken}` } });
+const dj: any = await d.json();
+console.log('Task describe', d.status, Array.isArray(dj) ? JSON.stringify(dj) : dj.fields.map((f: any) => f.name + (f.createable ? '+c' : '')).join(' '));

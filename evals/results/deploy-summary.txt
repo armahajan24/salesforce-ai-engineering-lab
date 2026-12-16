@@ -1,4 +1,5 @@
 deploy status: Succeeded 
-apex tests run: 10, failures: 0
+apex tests run: 13, failures: 0
   coverage HalCaseResolutionService: 100.0% (122/122)
   coverage HalCloseCaseAction: 100.0% (2/2)
+  coverage HalEscalationTaskAction: 100.0% (26/26)

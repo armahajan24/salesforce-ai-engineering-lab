@@ -8,7 +8,16 @@
         <apexClass>HalCloseCaseAction</apexClass>
         <enabled>true</enabled>
     </classAccesses>
+    <classAccesses>
+        <apexClass>HalEscalationTaskAction</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
     <description>Headless AI Lab: least-privilege access for the AI integration user. No View All, no Modify All, no access to Hal_Internal_Notes__c, Case access limited by sharing.</description>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Case.Hal_Reported_On__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
     <fieldPermissions>
         <editable>false</editable>
         <field>Account.AnnualRevenue</field>

@@ -1,6 +1,8 @@
 import type { AuthProvider, SfSession } from './auth.js';
 import { SalesforceError, classifyHttpError } from './errors.js';
 
+/** My Domain hosts that only exist for non-production orgs (Developer Edition, sandbox, scratch). */
+export const NON_PRODUCTION_HOST = /\.(develop|sandbox|scratch)\.my\.salesforce\.com$/i;
 export interface ApiCallRecord {
   method: string;
   path: string;
@@ -55,19 +57,27 @@ export class SalesforceClient {
     if (this.opts.allowedInstanceSuffix && !host.endsWith(this.opts.allowedInstanceSuffix)) {
       throw new SalesforceError('POLICY', `Refusing to use org ${host}: it does not match HAL_ALLOWED_INSTANCE_SUFFIX.`);
     }
-    this.guardChecked = true; // set before the query below so it does not recurse
-    if (!this.opts.allowProduction) {
-      const res = await this.request<{ records: Array<{ IsSandbox: boolean; OrganizationType: string }> }>(
-        'GET',
-        this.dataPath(`/query?q=${encodeURIComponent('SELECT IsSandbox, OrganizationType FROM Organization')}`),
-      );
-      const org = res.records[0];
-      const nonProduction = org?.IsSandbox === true || org?.OrganizationType === 'Developer Edition';
-      if (!nonProduction) {
-        this.guardChecked = false;
-        throw new SalesforceError('POLICY', 'Refusing to run against a production org. Set HAL_ALLOW_PRODUCTION=true only if you really mean it.');
+    if (this.opts.allowProduction) {
+      this.guardChecked = true;
+      return;
+    }
+    // Fail closed: the guard is marked as passed only after a positive non-production signal.
+    let nonProduction = NON_PRODUCTION_HOST.test(host);
+    if (!nonProduction) {
+      try {
+        const res = await this.send(s, 'GET', this.dataPath(`/query?q=${encodeURIComponent('SELECT IsSandbox, OrganizationType FROM Organization')}`), undefined, {});
+        if (res.ok) {
+          const org = ((await res.json()) as { records: Array<{ IsSandbox: boolean; OrganizationType: string }> }).records[0];
+          nonProduction = org?.IsSandbox === true || org?.OrganizationType === 'Developer Edition';
+        }
+      } catch {
+        nonProduction = false;
       }
     }
+    if (!nonProduction) {
+      throw new SalesforceError('POLICY', `Refusing to use ${host}: could not prove it is a sandbox, scratch or Developer Edition org. Set HAL_ALLOW_PRODUCTION=true only if you really mean it.`);
+    }
+    this.guardChecked = true;
   }
 
   async request<T>(method: string, path: string, body?: unknown, extraHeaders: Record<string, string> = {}): Promise<T> {

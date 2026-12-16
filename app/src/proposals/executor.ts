@@ -100,6 +100,7 @@ export class ProposalExecutor {
   }
 
   private async executeFlow(p: Proposal, approver: string): Promise<{ ok: boolean } & Record<string, unknown>> {
+    await this.assertNotStale(p);
     const out = await this.client.request<ActionResult[]>('POST', this.client.dataPath('/actions/custom/flow/Hal_Escalate_Case'), {
       inputs: [{ caseId: p.recordId, reason: p.changes.reason ?? '' }],
     });
@@ -118,6 +119,7 @@ export class ProposalExecutor {
   }
 
   private async executeApex(p: Proposal): Promise<{ ok: boolean } & Record<string, unknown>> {
+    await this.assertNotStale(p);
     // Idempotency and the Salesforce-side audit row are enforced inside Apex (HalCaseResolutionService).
     const out = await this.client.request<ActionResult[]>('POST', this.client.dataPath('/actions/custom/apex/HalCloseCaseAction'), {
       inputs: [{ caseId: p.recordId, resolution: p.changes.resolution ?? '', idempotencyKey: p.id, channel: p.channel.slice(0, 40) }],
