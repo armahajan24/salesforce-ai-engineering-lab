@@ -1,0 +1,8 @@
+# Consolidation of earlier repositories
+
+| Source | What it had | What happened to it here |
+|---|---|---|
+| `armahajan24/salesforce-flow-skill` (MIT, author's own) | Flow skill (`SKILL.md`, patterns, rules, testing guides) + zero-dependency Flow analyzer with 27 tests | **Ported** into `skills/sf-flow/` and `lib/flow/`. Paths repointed to `${CLAUDE_PLUGIN_ROOT}/bin/flow-check.js`. A test that failed on Windows (26/27, CRLF) was fixed. The analyzer now also runs in the post-edit hook and `sfai-scan`. |
+| `armahajan24/claude-salesforce-development-demo` (MIT, author's own) | 8 sub-agents (code/security/LWC reviewers, test engineer, deployment analyst...), docs on workflow and security | **Merged** into the read-only `sf-code-reviewer` and `sf-security-reviewer` agents and the `sf-lwc` / `sf-testing` / `sf-security` skills. Demo app not copied (a sample app is out of scope for a plugin). |
+| `~/.claude/agents/*.md` (author's personal agents) | orchestrator + architecture / admin / development / agentforce / deployment / testing agents | Rewritten as 6 **scoped** plugin agents with explicit, least-privilege `tools`. Content was generalised. Personal agents that contained employer-specific org names and processes were **not** used. The orchestrator was dropped: plugin subagents are routed by Claude Code itself, so a hand-written router added tokens without adding control. |
+| `armahajan24/Salesforce-Claude-Commands` | 11 slash-command prompt templates | **Not copied.** GitHub reports it as an unmodified fork (0 commits ahead) of another author's repository that has **no license**, so its text cannot be relicensed under MIT. The general idea of fixed-section prompt templates is common practice; none of its text is reproduced here. |
