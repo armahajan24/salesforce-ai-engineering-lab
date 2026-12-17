@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-- Node 20+ (tested on 23.6), Java 17+ for Code Analyzer (tested on 23)
+- Node 22 LTS or newer (tested on 23.6; CI uses 22. The sf CLI crashed on Node 20.20), Java 17+ for Code Analyzer (tested on 23)
 - Salesforce CLI (tested on 2.159) with `code-analyzer` (5.16) and `agent` (2.4) plugins
 - Claude Code CLI, **logged in** (`claude auth status` must say `"loggedIn": true`), for the
   generation and groundedness runs only

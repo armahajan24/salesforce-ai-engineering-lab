@@ -25,3 +25,10 @@ test('flow lint: FL001 on Create_Audit only when the fault connector is missing'
   assert.ok(!fixed.includes('Create_Audit'));
   assert.ok(!fixed.includes('Log_Error'), 'fault handler itself is exempt');
 });
+
+test('fileBase gives the same answer for Windows and POSIX paths (CI re-score runs on Linux)', async () => {
+  const { fileBase } = await import('../lib/util.mjs');
+  assert.equal(fileBase('apps\\order-pricing\\force-app\\main\\default\\classes\\TfOrderService.cls'), 'TfOrderService.cls');
+  assert.equal(fileBase('apps/order-pricing/force-app/main/default/flows/TF_Order_Escalation.flow-meta.xml'), 'TF_Order_Escalation.flow-meta.xml');
+  assert.equal(fileBase(undefined), '');
+});

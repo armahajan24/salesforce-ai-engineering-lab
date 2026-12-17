@@ -2,7 +2,7 @@
 //   node framework/scorer/report.mjs
 import fs from 'node:fs';
 import path from 'node:path';
-import { ROOT, readJson } from '../lib/util.mjs';
+import { ROOT, readJson, fileBase } from '../lib/util.mjs';
 import { manifest, materialize } from '../lib/variants.mjs';
 import { lintFlow } from '../flow-lint/flow-lint.mjs';
 
@@ -41,17 +41,18 @@ const SEMANTIC_RULES = {
   'LWC-01': [],
   'LWC-02': []
 };
+// Analyzer paths may be Windows-style; fileBase() handles both separators (same score on any OS).
 const hits = (ca2) => {
   if (!ca2) return null;
   const out = {};
   for (const d of manifest.defects) {
-    const base = path.basename(d.file);
+    const base = fileBase(d.file);
     const [s, e] = defectRange(d);
     out[d.id] = [...new Set(ca2.violations
       .filter((v) => {
         const l = v.locations[v.primaryLocationIndex || 0];
         const rule = `${v.engine}:${v.rule}`;
-        if (path.basename(String(l.file || '')) !== base || !SEMANTIC_RULES[d.id].includes(rule)) return false;
+        if (fileBase(l.file) !== base || !SEMANTIC_RULES[d.id].includes(rule)) return false;
         // CRUD rule is about object access, so only count it on the defect's own lines
         return rule !== 'pmd:ApexCRUDViolation' || (l.startLine >= s - 1 && l.startLine <= e + 1);
       })

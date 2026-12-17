@@ -29,6 +29,6 @@
     "@salesforce/sfdx-lwc-jest": "^7.0.1"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   }
 }

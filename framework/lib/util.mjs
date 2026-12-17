@@ -57,3 +57,7 @@ export function sfJson(args, opts = {}) {
   }
   return { ...json, ms: r.ms };
 }
+
+// Base name of a path written on any OS. Node's `path` on Linux does not split on `\\`, so raw
+// evidence produced on Windows (`apps\\order-pricing\\...`) would otherwise never match there.
+export const fileBase = (f) => path.posix.basename(String(f || '').replace(/\\/g, '/'));
