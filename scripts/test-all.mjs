@@ -54,6 +54,11 @@ const slots = Math.max(2, Math.floor(os.availableParallelism() / 2));
 await Promise.all(Array.from({ length: slots }, async () => { while (queue.length) await runSuite(queue.shift()); }));
 
 const failed = results.filter((r) => r.code !== 0);
-for (const f of failed) console.error(`\n===== ${f.name} =====\n${f.out.slice(-4000)}`);
+for (const f of failed) {
+  // Name the failing tests first: in a long log they are far from the end.
+  const lines = f.out.split('\n');
+  const marks = lines.flatMap((l, i) => (/^\s*(not ok|✖|×|FAIL|●)/.test(l) ? [lines.slice(i, i + 12).join('\n')] : [])).slice(0, 5);
+  console.error(`\n===== ${f.name} =====\n${marks.length ? marks.join('\n...\n') : f.out.slice(-4000)}`);
+}
 console.log(`\n${results.length - failed.length}/${results.length} suites passed in ${((Date.now() - started) / 1000).toFixed(1)}s`);
 process.exitCode = failed.length ? 1 : 0;
