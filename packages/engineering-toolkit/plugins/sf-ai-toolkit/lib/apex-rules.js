@@ -42,6 +42,17 @@ function looksLikeSalesforceId(value) {
   return ID_RE.test(value) && /00/.test(value) && (value.match(/\d/g) || []).length >= 4;
 }
 
+/** The query is always the first argument; later ones are the bind map and the access level. */
+function firstArgument(args) {
+  let depth = 0;
+  for (let i = 0; i < args.length; i++) {
+    if ('([{'.includes(args[i])) depth++;
+    else if (')]}'.includes(args[i])) depth--;
+    else if (args[i] === ',' && depth === 0) return args.slice(0, i);
+  }
+  return args;
+}
+
 function analyzeApex(source, file = 'Anonymous.cls') {
   const findings = [];
   const lineOf = lineIndex(source);
@@ -219,16 +230,21 @@ function analyzeApex(source, file = 'Anonymous.cls') {
   // ---------- SOQL injection ----------
   const escapes = /String\.escapeSingleQuotes\s*\(/i.test(masked);
   for (const dq of dynamicQueries) {
-    if (/WithBinds|getQueryLocator/i.test(dq.name) && !/getQueryLocator/i.test(dq.name)) continue;
+    const withBinds = /WithBinds/i.test(dq.name);
     const open = masked.indexOf('(', dq.start);
     const close = matchBracket(masked, open);
-    const argMasked = masked.slice(open + 1, close === -1 ? open : close);
+    const argMasked = firstArgument(masked.slice(open + 1, close === -1 ? open : close));
     let concatenated = /\+/.test(argMasked);
     const ident = argMasked.trim().match(/^([A-Za-z_]\w*)$/);
     if (!concatenated && ident) {
       // was the variable built with concatenation anywhere in this file?
       const buildRe = new RegExp(`\\b${ident[1]}\\s*(\\+=|=[^=;]*\\+)`, 'i');
       concatenated = buildRe.test(masked);
+    }
+    if (withBinds && concatenated) {
+      // Building the query from literals is normal here. Binds do not help when a variable is concatenated too.
+      const built = ident ? [...masked.matchAll(new RegExp(`\\b${ident[1]}\\s*\\+?=[^;]*`, 'gi'))].map((m) => m[0]).join(' ') : argMasked;
+      concatenated = /\+=?\s*[a-z_]\w*\b(?!\s*[(.])/.test(built);
     }
     if (concatenated && !escapes) {
       add('soql-injection', 'HIGH', `${dq.name}() receives a string built by concatenation without String.escapeSingleQuotes or bind variables.`, dq.start, {
@@ -288,7 +304,9 @@ function analyzeApex(source, file = 'Anonymous.cls') {
 
   // ---------- tests ----------
   if (isTestClass) {
-    if (!/\b(System\.assert\w*|Assert\.\w+)\s*\(/i.test(masked)) {
+    // An @IsTest class without test methods is a data factory or mock: it has nothing to assert.
+    const hasTestMethod = /\btestMethod\b/i.test(masked) || /@IsTest\b(?:\s*\([^)]*\))?\s*(?:(?:private|public|global)\s+)?static\b/i.test(masked);
+    if (hasTestMethod && !/\b(System\.assert\w*|Assert\.\w+)\s*\(/i.test(masked)) {
       add('test-without-assertions', 'HIGH', 'Test class has no assertions.', 0, {
         impact: 'Produces coverage without verifying behaviour; regressions pass silently.',
         recommendation: 'Assert on outcomes (Assert.areEqual / Assert.isTrue) for positive, negative and bulk (200 records) cases.'

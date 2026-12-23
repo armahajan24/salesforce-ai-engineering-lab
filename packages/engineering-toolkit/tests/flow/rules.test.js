@@ -47,6 +47,17 @@ test('detects missing fault connectors', () => {
   assert.ok(has(findings, 'missing-fault-connector'));
 });
 
+test('a before-save update of $Record needs no fault connector, an after-save DML does', () => {
+  const flow = (trigger, target) => `<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <recordUpdates><name>Set_Due</name><label>Set Due</label>${target}</recordUpdates>
+    <start><connector><targetReference>Set_Due</targetReference></connector><object>Case</object><triggerType>${trigger}</triggerType></start>
+  </Flow>`;
+  const flagged = (xml) => has(analyze(buildFlowModel(xml), DEFAULTS), 'missing-fault-connector');
+  assert.equal(flagged(flow('RecordBeforeSave', '<inputReference>$Record</inputReference>')), false);
+  assert.equal(flagged(flow('RecordAfterSave', '<inputReference>$Record</inputReference>')), true);
+  assert.equal(flagged(flow('RecordAfterSave', '<object>Account</object>')), true);
+});
+
 test('missing fault connector is suppressed when require_fault_paths is off', () => {
   const findings = analyzeFixture('missing-fault.flow-meta.xml', { ...DEFAULTS, require_fault_paths: 'off' });
   assert.ok(!has(findings, 'missing-fault-connector'));

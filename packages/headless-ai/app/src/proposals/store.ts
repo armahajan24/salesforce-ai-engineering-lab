@@ -2,13 +2,13 @@ import { randomUUID } from 'node:crypto';
 import { closeSync, existsSync, mkdirSync, openSync, readFileSync, readdirSync, renameSync, unlinkSync, writeFileSync, appendFileSync } from 'node:fs';
 import path from 'node:path';
 
-export type ProposalKind = 'record_update' | 'flow_escalation' | 'apex_close_case';
+export type ProposalKind = 'record_update' | 'flow_escalation' | 'apex_close_case' | 'apex_resolve_request';
 export type ProposalStatus = 'pending' | 'executing' | 'succeeded' | 'failed' | 'rejected' | 'expired';
 
 export interface Proposal {
   id: string;
   kind: ProposalKind;
-  objectName: 'Case';
+  objectName: 'Case' | 'SRM_Service_Request__c';
   recordId: string;
   recordLabel: string;
   /** Field values the model wants to write (record_update) or action inputs (flow/apex). */

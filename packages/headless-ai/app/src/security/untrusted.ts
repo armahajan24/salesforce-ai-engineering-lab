@@ -39,7 +39,7 @@ export function wrapUntrusted(value: unknown): UntrustedText | null {
 }
 
 /** Free-text fields whose content is customer-authored. */
-export const UNTRUSTED_FIELDS = new Set(['Subject', 'Description', 'CommentBody', 'Comments', 'TextBody', 'NextStep']);
+export const UNTRUSTED_FIELDS = new Set(['Subject', 'Description', 'CommentBody', 'Comments', 'TextBody', 'NextStep', 'Subject__c', 'Description__c', 'Resolution__c']);
 
 /** Wraps untrusted fields of a flat record (in place copy). */
 export function sanitizeRecord(record: Record<string, unknown>): Record<string, unknown> {

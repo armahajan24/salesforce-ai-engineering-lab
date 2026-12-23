@@ -1,10 +1,11 @@
 import { z } from 'zod';
 import { SalesforceError, classifyHttpError } from '../salesforce/errors.js';
-import { READABLE_OBJECTS } from '../salesforce/schema.js';
+import { DOMAINS, READABLE_OBJECTS } from '../salesforce/schema.js';
 import { sanitizeRecord, wrapUntrusted } from '../security/untrusted.js';
 import type { ToolContext } from './context.js';
+import { SERVICE_REQUEST_TOOLS } from './serviceRequests.js';
+import { PROPOSAL_NOTE, SF_ID, validatePicklist, type ToolDefinition } from './shared.js';
 
-const SF_ID = /^[a-zA-Z0-9]{15}([a-zA-Z0-9]{3})?$/;
 const CASE_NUMBER = /^\d{1,10}$/;
 
 const scalar = z.union([z.string().max(255), z.number(), z.boolean(), z.null()]);
@@ -61,38 +62,13 @@ export const schemas = {
   get_proposal_status: z.object({ proposalId: z.string().uuid() }),
 };
 
-export type ToolName = keyof typeof schemas;
-
-export interface ToolDefinition {
-  name: ToolName;
-  description: string;
-  schema: z.ZodType;
-  /** true when calling the tool can change Salesforce data (none can - proposals only). */
-  writesSalesforce: false;
-  handler: (ctx: ToolContext, input: never) => Promise<unknown>;
-}
-
-const PROPOSAL_NOTE =
-  'This does NOT change Salesforce. It creates a pending proposal that a human must approve in the Headless Lab app (or with `npm run approve`). ' +
-  'Tell the user the proposal id and that it awaits their approval. Never claim the change was made.';
-
 const UPDATABLE_STATUS = new Set(['New', 'Working', 'Escalated']);
 
 async function loadCase(ctx: ToolContext, caseId: string, fields: string[]): Promise<Record<string, unknown>> {
   return ctx.client.request<Record<string, unknown>>('GET', ctx.client.dataPath(`/sobjects/Case/${caseId}?fields=${fields.join(',')}`));
 }
 
-async function validatePicklist(ctx: ToolContext, field: string, value: string): Promise<string> {
-  const schema = await ctx.schemas.get('Case');
-  const info = schema.fields.get(field.toLowerCase());
-  if (!info) throw new SalesforceError('FIELD_NOT_ACCESSIBLE', `Field ${field} is not accessible to the integration user.`);
-  if (!info.updateable) throw new SalesforceError('FIELD_NOT_ACCESSIBLE', `Field ${field} is read-only for the integration user.`);
-  const match = info.picklistValues.find((p) => p.toLowerCase() === value.toLowerCase());
-  if (!match) throw new SalesforceError('VALIDATION', `"${value}" is not a valid ${field}. Valid values: ${info.picklistValues.join(', ')}.`);
-  return match;
-}
-
-export const TOOLS: ToolDefinition[] = [
+const CASE_TOOLS: ToolDefinition[] = [
   {
     name: 'describe_object',
     description:
@@ -178,7 +154,7 @@ export const TOOLS: ToolDefinition[] = [
       const changes: Record<string, string> = {};
       for (const [field, value] of Object.entries(input.changes)) {
         if (value === undefined) continue;
-        const canonical = await validatePicklist(ctx, field, value);
+        const canonical = await validatePicklist(ctx, 'Case', field, value);
         if (field === 'Status' && !UPDATABLE_STATUS.has(canonical)) {
           throw new SalesforceError('VALIDATION', `Status "${canonical}" cannot be set by an update proposal. Use propose_case_closure to close a case.`);
         }
@@ -257,6 +233,8 @@ export const TOOLS: ToolDefinition[] = [
     },
   },
 ];
+
+export const TOOLS: ToolDefinition[] = [...CASE_TOOLS, ...(DOMAINS.has('service-requests') ? SERVICE_REQUEST_TOOLS : [])];
 
 /** Run a tool by name with input validation and error normalization. Never throws. */
 export async function runTool(ctx: ToolContext, name: string, rawInput: unknown): Promise<{ ok: boolean; result: unknown }> {

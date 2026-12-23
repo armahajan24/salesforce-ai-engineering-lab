@@ -77,7 +77,7 @@ app.post('/api/chat', async (req: Request, res: Response) => {
       isError: run.isError,
       toolCalls: run.toolCalls.map((t) => ({ name: t.name, input: t.input, isError: t.isError ?? false })),
       proposals: created,
-      metrics: { runtime: RUNTIME, model: run.model, wallMs: run.durationMs, modelCalls: run.turns, salesforceApiCalls: (run as { salesforceApiCalls?: number }).salesforceApiCalls ?? null },
+      metrics: { runtime: RUNTIME, model: run.model, wallMs: run.durationMs, modelMs: run.apiDurationMs, modelCalls: run.turns, salesforceApiCalls: (run as { salesforceApiCalls?: number }).salesforceApiCalls ?? null },
     });
   } catch (err) {
     res.status(502).json({ error: 'ASSISTANT_FAILED', message: err instanceof Error ? err.message.slice(0, 300) : 'Assistant failed.' });
@@ -125,5 +125,5 @@ if (existsSync(webDist)) {
 }
 
 app.listen(PORT, '127.0.0.1', () => {
-  console.log(`HAL headless web app on http://127.0.0.1:${PORT} (runtime ${RUNTIME}${existsSync(webDist) ? '' : '; web/dist not built - API only'})`);
+  console.log(`HAL headless web app on http://127.0.0.1:${PORT} (runtime ${RUNTIME}${existsSync(webDist) ? '' : '; demo portal not built - API only'})`);
 });

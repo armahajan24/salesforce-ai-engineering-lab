@@ -1,0 +1,27 @@
+<template>
+    <lightning-card title="Service requests" icon-name="standard:service_request">
+        <div class="slds-var-p-horizontal_medium">
+            <lightning-combobox label="Priority" value={priority} options={priorityOptions} onchange={handlePriorityChange}></lightning-combobox>
+            <template lwc:if={errorMessage}>
+                <p class="error slds-text-color_error" role="alert">{errorMessage}</p>
+            </template>
+            <template lwc:if={isEmpty}>
+                <p class="empty">No open requests.</p>
+            </template>
+            <template lwc:if={hasRows}>
+                <p class="summary">{overdueSummary}</p>
+                <ul class="slds-has-dividers_bottom-space">
+                    <template for:each={rows} for:item="row">
+                        <li key={row.Id} class="slds-item" data-id={row.Id}>
+                            <span class="subject">{row.Subject__c}</span>
+                            <span class="slds-var-m-left_small">{row.Priority__c}</span>
+                            <template lwc:if={row.overdue}>
+                                <lightning-badge class="overdue" label="Overdue"></lightning-badge>
+                            </template>
+                        </li>
+                    </template>
+                </ul>
+            </template>
+        </div>
+    </lightning-card>
+</template>

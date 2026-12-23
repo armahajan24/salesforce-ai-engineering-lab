@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingCriteriaRules>
+        <fullName>SRM_Share_Non_Personnel_With_AI</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>The AI integration user never sees Personnel requests. The platform enforces this, not a prompt.</description>
+        <label>SRM Share Non-Personnel With AI</label>
+        <sharedTo>
+            <group>Hal_AI_Integration</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>Category__c</field>
+            <operation>equals</operation>
+            <value>Access,Hardware,Software,Facilities</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+</SharingRules>

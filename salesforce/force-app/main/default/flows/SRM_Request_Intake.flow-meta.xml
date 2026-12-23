@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>67.0</apiVersion>
+    <description>Sets the due date from the priority when a service request is created or its priority changes. Before-save, so it adds no DML and needs no fault path.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>DueAt</name>
+        <dataType>DateTime</dataType>
+        <expression>{!$Flow.CurrentDateTime} + CASE({!$Record.Priority__c}, "Critical", 4, "High", 8, "Medium", 24, 72) / 24</expression>
+    </formulas>
+    <interviewLabel>SRM Request Intake {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>SRM Request Intake</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <description>Same-record update in the before-save context.</description>
+        <name>Set_Due_Date</name>
+        <label>Set Due Date</label>
+        <locationX>176</locationX>
+        <locationY>287</locationY>
+        <inputAssignments>
+            <field>Due_At__c</field>
+            <value>
+                <elementReference>DueAt</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Set_Due_Date</targetReference>
+        </connector>
+        <filterFormula>AND(NOT(ISPICKVAL({!$Record.Status__c}, "Resolved")), OR(ISNEW(), ISCHANGED({!$Record.Priority__c})))</filterFormula>
+        <object>SRM_Service_Request__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

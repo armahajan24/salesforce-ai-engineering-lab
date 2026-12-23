@@ -125,8 +125,12 @@ function ruleMissingFaultConnector(model, config) {
   if (config.require_fault_paths === 'off') return [];
   const severity = 'MEDIUM';
   const findings = [];
+  // A before-save flow updates $Record in memory: there is no DML, and Flow Builder offers no fault path.
+  const beforeSave = model.start && model.start.triggerType === 'RecordBeforeSave';
+  const updatesTriggeringRecord = (e) => e.tag === 'recordUpdates' && childText(e.node, 'inputReference') === '$Record';
   const faultProne = [...model.elements.values()].filter((e) =>
-    DML_CATEGORIES.has(e.category) || e.category === 'action' || e.category === 'subflow'
+    (DML_CATEGORIES.has(e.category) || e.category === 'action' || e.category === 'subflow') &&
+    !(beforeSave && updatesTriggeringRecord(e))
   );
   for (const el of faultProne) {
     const hasFault = el.edges.some((e) => e.via === 'faultConnector');

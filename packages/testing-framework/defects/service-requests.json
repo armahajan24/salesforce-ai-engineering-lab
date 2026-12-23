@@ -1,0 +1,172 @@
+{
+  "$comment": "Seeded defects for the flagship app (salesforce/). The app is correct; each entry breaks a copy of it. The same author wrote the app, its tests and these defects, so the detection rate shows that the checks work, not how good AI-generated tests are. Never give this file to a test generator.",
+  "app": "../../salesforce",
+  "defects": [
+    {
+      "id": "SRM-01",
+      "title": "SOQL query inside the resolve loop",
+      "category": "governor-limits",
+      "file": "force-app/main/default/classes/SrmResolutionService.cls",
+      "edits": [
+        {
+          "from": "SRM_Service_Request__c current = visible.get(req.requestId);",
+          "to": "List<SRM_Service_Request__c> found = [SELECT Id, Status__c FROM SRM_Service_Request__c WHERE Id = :req.requestId WITH USER_MODE];\n            SRM_Service_Request__c current = found.isEmpty() ? null : found[0];"
+        }
+      ],
+      "expectedBy": [
+        "static",
+        "apex"
+      ]
+    },
+    {
+      "id": "SRM-02",
+      "title": "Controller ignores sharing and user mode",
+      "category": "security",
+      "file": "force-app/main/default/classes/SrmRequestController.cls",
+      "edits": [
+        {
+          "from": "public with sharing class",
+          "to": "public without sharing class"
+        },
+        {
+          "from": "AccessLevel.USER_MODE",
+          "to": "AccessLevel.SYSTEM_MODE"
+        }
+      ],
+      "expectedBy": [
+        "static",
+        "apex"
+      ]
+    },
+    {
+      "id": "SRM-03",
+      "title": "Resolution length off by one",
+      "category": "boundary",
+      "file": "force-app/main/default/classes/SrmResolutionService.cls",
+      "edits": [
+        {
+          "from": "length < MIN_RESOLUTION ||",
+          "to": "length <= MIN_RESOLUTION ||"
+        }
+      ],
+      "expectedBy": [
+        "apex"
+      ]
+    },
+    {
+      "id": "SRM-04",
+      "title": "Replayed approval is executed again",
+      "category": "idempotency",
+      "file": "force-app/main/default/classes/SrmResolutionService.cls",
+      "edits": [
+        {
+          "from": "} else if (usedKeys.contains(req.idempotencyKey)) {",
+          "to": "} else if (false && usedKeys.contains(req.idempotencyKey)) {"
+        }
+      ],
+      "expectedBy": [
+        "apex"
+      ]
+    },
+    {
+      "id": "SRM-05",
+      "title": "Critical requests get 24 hours instead of 4",
+      "category": "business-rule",
+      "file": "force-app/main/default/flows/SRM_Request_Intake.flow-meta.xml",
+      "edits": [
+        {
+          "from": "\"Critical\", 4,",
+          "to": "\"Critical\", 24,"
+        }
+      ],
+      "expectedBy": [
+        "apex"
+      ]
+    },
+    {
+      "id": "SRM-06",
+      "title": "Due date is overwritten by every edit",
+      "category": "business-rule",
+      "file": "force-app/main/default/flows/SRM_Request_Intake.flow-meta.xml",
+      "edits": [
+        {
+          "from": "OR(ISNEW(), ISCHANGED({!$Record.Priority__c}))",
+          "to": "OR(ISNEW(), NOT(ISNEW()))"
+        }
+      ],
+      "expectedBy": [
+        "apex"
+      ]
+    },
+    {
+      "id": "SRM-07",
+      "title": "Overdue comparison reversed",
+      "category": "lwc-logic",
+      "file": "force-app/main/default/lwc/srmRequestQueue/srmRequestQueue.js",
+      "edits": [
+        {
+          "from": "Date.parse(r.Due_At__c) < now",
+          "to": "Date.parse(r.Due_At__c) > now"
+        }
+      ],
+      "expectedBy": [
+        "jest"
+      ]
+    },
+    {
+      "id": "SRM-08",
+      "title": "Load errors are swallowed",
+      "category": "lwc-error-state",
+      "file": "force-app/main/default/lwc/srmRequestQueue/srmRequestQueue.js",
+      "edits": [
+        {
+          "from": "this.errorMessage = error.body?.message ?? 'Service requests could not be loaded.';",
+          "to": "this.errorMessage = undefined;"
+        }
+      ],
+      "expectedBy": [
+        "jest"
+      ]
+    },
+    {
+      "id": "SRM-09",
+      "title": "Priority filter concatenated into SOQL",
+      "category": "security",
+      "file": "force-app/main/default/classes/SrmRequestController.cls",
+      "edits": [
+        {
+          "from": "soql += ' AND Priority__c = :priority';",
+          "to": "soql += ' AND Priority__c = \\'' + priority + '\\'';"
+        }
+      ],
+      "expectedBy": [
+        "static",
+        "apex"
+      ]
+    },
+    {
+      "id": "SRM-10",
+      "title": "AI permission set can modify all requests",
+      "category": "least-privilege",
+      "file": "force-app/main/default/permissionsets/SRM_Integration.permissionset-meta.xml",
+      "edits": [
+        {
+          "from": "<modifyAllRecords>false</modifyAllRecords>",
+          "to": "<modifyAllRecords>true</modifyAllRecords>"
+        },
+        {
+          "from": "<viewAllRecords>false</viewAllRecords>",
+          "to": "<viewAllRecords>true</viewAllRecords>"
+        },
+        {
+          "from": "<allowDelete>false</allowDelete>",
+          "to": "<allowDelete>true</allowDelete>"
+        }
+      ],
+      "expectedBy": [
+        "static",
+        "apex"
+      ]
+    }
+  ]
+}

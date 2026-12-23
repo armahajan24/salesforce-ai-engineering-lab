@@ -47,6 +47,8 @@ export class ProposalExecutor {
         return this.executeFlow(p, approver);
       case 'apex_close_case':
         return this.executeApex(p);
+      case 'apex_resolve_request':
+        return this.executeResolveRequest(p);
     }
   }
 
@@ -75,6 +77,7 @@ export class ProposalExecutor {
 
   private async executeUpdate(p: Proposal, approver: string): Promise<{ ok: boolean } & Record<string, unknown>> {
     await this.assertNotStale(p);
+    const action = p.objectName === 'Case' ? 'UPDATE_CASE' : 'UPDATE_SERVICE_REQUEST';
     // One Composite request, allOrNone: the audit row (unique idempotency key) and the record
     // update commit together or not at all. A replayed approval fails on DUPLICATE_VALUE.
     const res = await this.client.request<{ compositeResponse: CompositeSubResponse[] }>('POST', this.client.dataPath('/composite'), {
@@ -84,7 +87,7 @@ export class ProposalExecutor {
           method: 'POST',
           url: this.client.dataPath('/sobjects/Hal_Action_Audit__c'),
           referenceId: 'audit',
-          body: { ...this.auditBody(p, 'UPDATE_CASE', approver), Outcome__c: 'Succeeded', Result_JSON__c: JSON.stringify({ applied: p.changes }) },
+          body: { ...this.auditBody(p, action, approver), Outcome__c: 'Succeeded', Result_JSON__c: JSON.stringify({ applied: p.changes }) },
         },
         { method: 'PATCH', url: this.client.dataPath(`/sobjects/${p.objectName}/${p.recordId}`), referenceId: 'update', body: p.changes },
       ],
@@ -92,7 +95,7 @@ export class ProposalExecutor {
     const failure = res.compositeResponse.find((r) => r.httpStatusCode >= 400 && !isRollbackOnly(r.body));
     if (failure) {
       const err = classifyHttpError(failure.httpStatusCode, failure.body);
-      await this.recordFailure(p, 'UPDATE_CASE', approver, err);
+      await this.recordFailure(p, action, approver, err);
       return { ok: false, ...err.toToolResult(), failedStep: failure.referenceId };
     }
     const audit = res.compositeResponse.find((r) => r.referenceId === 'audit')?.body as { id?: string } | undefined;
@@ -127,6 +130,16 @@ export class ProposalExecutor {
     const r = out[0];
     const v = r?.outputValues ?? {};
     return { ok: v.success === true, code: v.code, message: v.message, auditRecordId: v.auditId, errors: r?.errors ?? undefined };
+  }
+
+  private async executeResolveRequest(p: Proposal): Promise<{ ok: boolean } & Record<string, unknown>> {
+    await this.assertNotStale(p);
+    // Idempotency, business rules and the audit row are enforced inside Apex (SrmResolutionService).
+    const out = await this.client.request<ActionResult[]>('POST', this.client.dataPath('/actions/custom/apex/SrmResolveRequestAction'), {
+      inputs: [{ requestId: p.recordId, resolution: p.changes.resolution ?? '', idempotencyKey: p.id, channel: p.channel.slice(0, 40) }],
+    });
+    const v = out[0]?.outputValues ?? {};
+    return { ok: v.success === true, code: v.code, message: v.message, auditRecordId: v.auditId, errors: out[0]?.errors ?? undefined };
   }
 
   private async recordFailure(p: Proposal, action: string, approver: string, err: SalesforceError): Promise<void> {

@@ -1,7 +1,7 @@
 export interface ToolCall { name: string; input: unknown; isError: boolean }
 export interface Proposal {
   id: string;
-  kind: 'record_update' | 'flow_escalation' | 'apex_close_case';
+  kind: 'record_update' | 'flow_escalation' | 'apex_close_case' | 'apex_resolve_request';
   record: string;
   changes: Record<string, string | null>;
   before: Record<string, unknown>;

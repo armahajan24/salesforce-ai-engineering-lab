@@ -1,9 +1,15 @@
 import type { SalesforceClient } from './client.js';
 import { SalesforceError } from './errors.js';
 
+/**
+ * Optional tool domains, off by default so the original lab keeps exactly the tools its evals measured.
+ * HAL_DOMAINS=service-requests adds the flagship demo's object and tools.
+ */
+export const DOMAINS = new Set((process.env.HAL_DOMAINS ?? '').split(',').map((d) => d.trim()).filter(Boolean));
+export const SERVICE_REQUEST = 'SRM_Service_Request__c' as const;
+
 /** Objects the AI may read. Anything else is refused before Salesforce is called. */
-export const READABLE_OBJECTS = ['Account', 'Contact', 'Opportunity', 'Case'] as const;
-export type ReadableObject = (typeof READABLE_OBJECTS)[number];
+export const READABLE_OBJECTS: readonly [string, ...string[]] = ['Account', 'Contact', 'Opportunity', 'Case', ...(DOMAINS.has('service-requests') ? [SERVICE_REQUEST] : [])];
 
 export interface FieldInfo {
   name: string;
@@ -48,8 +54,8 @@ export class SchemaService {
 
   constructor(private readonly client: SalesforceClient) {}
 
-  isReadable(objectName: string): objectName is ReadableObject {
-    return (READABLE_OBJECTS as readonly string[]).includes(objectName);
+  isReadable(objectName: string): boolean {
+    return READABLE_OBJECTS.includes(objectName);
   }
 
   async get(objectName: string): Promise<ObjectSchema> {

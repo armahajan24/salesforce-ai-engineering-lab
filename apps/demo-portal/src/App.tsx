@@ -4,9 +4,10 @@ import { api, type ChatResponse, type Proposal } from './api';
 interface Message { role: 'user' | 'assistant'; text: string; meta?: ChatResponse }
 
 const KIND_LABEL: Record<Proposal['kind'], string> = {
-  record_update: 'Update case fields',
+  record_update: 'Update record fields',
   flow_escalation: 'Run flow: HAL Escalate Case',
   apex_close_case: 'Run Apex action: close case',
+  apex_resolve_request: 'Run Apex action: resolve service request',
 };
 
 const EXAMPLES = [
