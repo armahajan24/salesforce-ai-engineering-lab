@@ -5,19 +5,25 @@
 //
 // Writes experiments/results/jest-matrix/<variant>__<stubs>.json
 import fs from 'node:fs';
+import { spawn } from 'node:child_process';
 import path from 'node:path';
+import { createRequire } from 'node:module';
 import os from 'node:os';
-import { ROOT, WORK, run, readJson, writeJson, listFiles } from '../lib/util.mjs';
+import { ROOT, readJson, writeJson, listFiles } from '../lib/util.mjs';
 
-// Stored messages must not leak local paths (they contain the OS user name).
-const scrub = (m) => String(m || '').split(ROOT).join('<repo>').split(os.homedir()).join('<home>').replace(/[A-Z]:\\Users\\[^\\\s]+/gi, '<home>');
 import { materialize } from '../lib/variants.mjs';
 
 const args = process.argv.slice(2);
 const OUT = process.env.TF_JEST_OUT || path.join(ROOT, 'experiments', 'results', 'jest-matrix');
 const RUNS_DIR = path.join(ROOT, 'experiments', 'runs');
 const CMP = 'force-app/main/default/lwc/tfOrderTable/';
-const JEST_BIN = path.join(ROOT, 'node_modules', 'jest', 'bin', 'jest.js');
+// Resolve through Node so it works both standalone and hoisted in the lab workspace.
+const requireFromRoot = createRequire(path.join(ROOT, 'package.json'));
+const JEST_BIN = path.join(path.dirname(requireFromRoot.resolve('jest/package.json')), 'bin', 'jest.js');
+const LWC_JEST_CONFIG = requireFromRoot.resolve('@salesforce/sfdx-lwc-jest/config');
+const MODULES_ROOT = JEST_BIN.slice(0, JEST_BIN.lastIndexOf(`${path.sep}node_modules${path.sep}`));
+// Stored messages must not leak local paths (they contain the OS user name).
+const scrub = (m) => [ROOT, MODULES_ROOT].reduce((t, dir) => t.split(dir).join('<repo>'), String(m || '')).split(os.homedir()).join('<home>').replace(/[A-Z]:\\Users\\[^\\\s]+/gi, '<home>');
 const STRICT = path.join(ROOT, 'framework', 'jest-strict-stubs', 'combobox', 'combobox.js').split(path.sep).join('/');
 
 // Collect test sources: the reference suite plus every run that produced Jest tests.
@@ -37,7 +43,28 @@ function rewriteImports(src) {
   return src.replace(/(['"])c\/tfOrderTable\1/g, "'../tfOrderTable'");
 }
 
-function runOne(label, variantName, mutation, stubs, sources) {
+// Each variant has its own directory, config and output file, so the Jest processes are independent.
+const PARALLEL = Number(process.env.TF_JEST_PARALLEL) || Math.max(1, Math.min(4, Math.floor(os.availableParallelism() / 3)));
+
+function runNode(argv, cwd) {
+  const started = Date.now();
+  return new Promise((resolve) => {
+    const child = spawn(process.execPath, argv, { cwd, stdio: ['ignore', 'ignore', 'pipe'] });
+    let stderr = '';
+    child.stderr.on('data', (d) => (stderr += d));
+    child.on('close', () => resolve({ stderr, ms: Date.now() - started }));
+  });
+}
+
+// Runs jobs with bounded concurrency and returns results in input order, so output stays stable.
+async function pool(jobs) {
+  const out = new Array(jobs.length);
+  let next = 0;
+  await Promise.all(Array.from({ length: PARALLEL }, async () => { while (next < jobs.length) { const i = next++; out[i] = await jobs[i](); } }));
+  return out;
+}
+
+async function runOne(label, variantName, mutation, stubs, sources) {
   const outFile = path.join(OUT, `${label}__${stubs}.json`);
   if (fs.existsSync(outFile) && !args.includes('--force')) return readJson(outFile);
   const files = materialize(variantName, mutation);
@@ -65,12 +92,12 @@ function runOne(label, variantName, mutation, stubs, sources) {
   const cfgFile = path.join(JWORK, safe + '.config.cjs');
   fs.writeFileSync(
     cfgFile,
-    `const { jestConfig } = require(${JSON.stringify(path.join(ROOT, 'node_modules', '@salesforce', 'sfdx-lwc-jest', 'config.js'))});\n` +
+    `const { jestConfig } = require(${JSON.stringify(LWC_JEST_CONFIG)});\n` +
       `module.exports = { ...jestConfig, ...${JSON.stringify(config)} };\n`
   );
   const jsonOut = path.join(JWORK, safe + '.result.json');
   fs.rmSync(jsonOut, { force: true });
-  const r = run('node', [JEST_BIN, '--config', cfgFile, '--json', '--outputFile', jsonOut, '--ci', '--silent', '--no-watchman', '--maxWorkers=4'], { cwd: ROOT });
+  const r = await runNode([JEST_BIN, '--config', cfgFile, '--json', '--outputFile', jsonOut, '--ci', '--silent', '--no-watchman', '--maxWorkers=2'], ROOT);
   if (!fs.existsSync(jsonOut)) throw new Error(`jest produced no result for ${label}: ${r.stderr.slice(0, 1500)}`);
   const res = readJson(jsonOut);
   const perRun = {};
@@ -93,18 +120,17 @@ function runOne(label, variantName, mutation, stubs, sources) {
 
 const sources = testSources();
 const variants = ['shipped', 'fixed', 'fixed+LWC-01', 'fixed+LWC-02'];
-for (const stubs of ['default', 'strict']) {
-  for (const v of variants) {
-    const o = runOne(v, v, null, stubs, sources);
-    const s = Object.entries(o.perRun).map(([k, x]) => `${k}:${x.passed}/${x.passed + x.failed}${x.suiteErrors.length ? '!' : ''}`).join(' ');
-    console.log(`${v} [${stubs}] ${s}`);
-  }
-}
+const matrix = ['default', 'strict'].flatMap((stubs) => variants.map((v) => ({ v, stubs })));
+const outcomes = await pool(matrix.map(({ v, stubs }) => () => runOne(v, v, null, stubs, sources)));
+matrix.forEach(({ v, stubs }, i) => {
+  const s = Object.entries(outcomes[i].perRun).map(([k, x]) => `${k}:${x.passed}/${x.passed + x.failed}${x.suiteErrors.length ? '!' : ''}`).join(' ');
+  console.log(`${v} [${stubs}] ${s}`);
+});
 if (args.includes('--mutants')) {
   const mutants = readJson(path.join(ROOT, 'experiments', 'results', 'js-mutants.json'));
-  for (const m of mutants) {
-    const o = runOne(`mutant-${m.id}`, 'fixed', m, 'default', sources);
-    const killedBy = Object.entries(o.perRun).filter(([, x]) => x.failed || x.suiteErrors.length).map(([k]) => k);
+  const killed = await pool(mutants.map((m) => () => runOne(`mutant-${m.id}`, 'fixed', m, 'default', sources)));
+  mutants.forEach((m, i) => {
+    const killedBy = Object.entries(killed[i].perRun).filter(([, x]) => x.failed || x.suiteErrors.length).map(([k]) => k);
     console.log(`mutant ${m.id} (${m.op} line ${m.line}) killed by: ${killedBy.join(',') || '-'}`);
-  }
+  });
 }

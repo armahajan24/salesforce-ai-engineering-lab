@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+.sf/
+.sfdx/
+.work/
+.tmp/
+.privacy-denylist*
+*.log
+coverage/
+*.tsbuildinfo
+.DS_Store
+.data/

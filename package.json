@@ -1,0 +1,37 @@
+{
+  "name": "salesforce-ai-engineering-lab",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Modular lab for AI-assisted Salesforce engineering: analyzers and guard rails, test evaluation, architecture advice, and headless AI with human-approved writes.",
+  "license": "MIT",
+  "type": "module",
+  "workspaces": [
+    "packages/shared",
+    "packages/engineering-toolkit",
+    "packages/engineering-toolkit/plugins/sf-ai-toolkit",
+    "packages/testing-framework",
+    "packages/architecture-advisor",
+    "packages/headless-ai/app",
+    "apps/demo-portal"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "doctor": "node scripts/doctor.mjs",
+    "test": "node scripts/test-all.mjs",
+    "scan": "node packages/engineering-toolkit/plugins/sf-ai-toolkit/bin/sfai-scan.js",
+    "flow-check": "node packages/engineering-toolkit/plugins/sf-ai-toolkit/bin/flow-check.js",
+    "preflight": "node packages/engineering-toolkit/plugins/sf-ai-toolkit/bin/sfai-preflight.js",
+    "impact": "node packages/architecture-advisor/scripts/impact.mjs",
+    "discover": "node packages/architecture-advisor/scripts/discover.mjs",
+    "design:check": "node scripts/demo/check-design.mjs",
+    "mutation": "npm run jest:matrix --workspace salesforce-ai-testing-framework -- --mutants",
+    "test:org": "node scripts/demo/lifecycle.mjs --only org",
+    "mcp": "npm run mcp --workspace @hal/app",
+    "web:api": "npm run server --workspace @hal/app",
+    "web": "npm run dev --workspace apps/demo-portal",
+    "demo": "node scripts/demo/lifecycle.mjs",
+    "privacy": "node packages/shared/bin/privacy-scan.mjs"
+  }
+}

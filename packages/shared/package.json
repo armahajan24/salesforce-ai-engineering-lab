@@ -1,0 +1,11 @@
+{
+  "name": "@sfai-lab/shared",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared Salesforce CLI runner, lab configuration and privacy scanner. No npm dependencies.",
+  "license": "MIT",
+  "bin": { "sfai-privacy": "bin/privacy-scan.mjs" },
+  "scripts": { "test": "node --test \"test/*.test.mjs\"" },
+  "engines": { "node": ">=22" }
+}

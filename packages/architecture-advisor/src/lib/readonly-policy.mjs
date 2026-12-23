@@ -9,6 +9,13 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import sfCommand from '../../../engineering-toolkit/plugins/sf-ai-toolkit/lib/sf-command.js';
+import toolkitConfig from '../../../engineering-toolkit/plugins/sf-ai-toolkit/lib/config.js';
+
+// The parser is shared with the toolkit's org guard; the policy below (a strict read-only
+// allowlist) stays the advisor's own.
+export const { tokenize } = sfCommand;
+const { sfInvocations } = sfCommand;
 
 /** sf subcommands that only read from an org (or only read local config). */
 export const READ_ONLY_COMMANDS = [
@@ -31,7 +38,8 @@ const ORG_FLAGS = ['--target-org', '-o'];
 
 /**
  * Reads the approved org aliases. Order: ADVISOR_APPROVED_ORGS (comma list),
- * then config/approved-orgs.json (gitignored). No list means no org access.
+ * then config/approved-orgs.json (gitignored), then `allowedOrgs` in the lab-wide `.sfai.json`.
+ * No list means no org access.
  */
 export function loadApprovedOrgs(repoRoot = process.cwd()) {
   const fromEnv = (process.env.ADVISOR_APPROVED_ORGS || '')
@@ -40,39 +48,9 @@ export function loadApprovedOrgs(repoRoot = process.cwd()) {
     .filter(Boolean);
   if (fromEnv.length) return fromEnv;
   const file = path.join(repoRoot, 'config', 'approved-orgs.json');
-  if (!fs.existsSync(file)) return [];
+  if (!fs.existsSync(file)) return toolkitConfig.loadToolkitConfig(repoRoot).config.allowedOrgs || [];
   const parsed = JSON.parse(fs.readFileSync(file, 'utf8'));
   return Array.isArray(parsed.approvedOrgs) ? parsed.approvedOrgs : [];
-}
-
-/** Minimal shell-like tokenizer: handles single and double quotes. */
-export function tokenize(command) {
-  const tokens = [];
-  let cur = '';
-  let quote = null;
-  let has = false;
-  for (const ch of command) {
-    if (quote) {
-      if (ch === quote) quote = null;
-      else cur += ch;
-      continue;
-    }
-    if (ch === '"' || ch === "'") {
-      quote = ch;
-      has = true;
-      continue;
-    }
-    if (/\s/.test(ch)) {
-      if (has || cur) tokens.push(cur);
-      cur = '';
-      has = false;
-      continue;
-    }
-    cur += ch;
-    has = true;
-  }
-  if (has || cur) tokens.push(cur);
-  return tokens;
 }
 
 function flagValue(args, names) {
@@ -140,26 +118,11 @@ export function checkSfArgs(args, approvedOrgs) {
  * Every segment that invokes sf/sfdx must pass; other segments are ignored here.
  */
 export function checkShellCommand(command, approvedOrgs) {
-  const segments = command
-    .split(/&&|\|\||;|\||\n|`|\$\(/)
-    .map((s) => s.trim())
-    .filter(Boolean);
-  const results = [];
-  for (const seg of segments) {
-    let tokens = tokenize(seg);
-    // Drop leading env assignments (FOO=bar sf ...) and runners (npx, call, &).
-    while (tokens.length && (/^[A-Za-z_][A-Za-z0-9_]*=/.test(tokens[0]) || ['npx', 'call', '&', 'exec', 'command'].includes(tokens[0]))) {
-      tokens = tokens.slice(1);
-    }
-    if (!tokens.length) continue;
-    const bin = tokens[0].replace(/\\/g, '/').split('/').pop().replace(/\.(cmd|exe|bat)$/i, '');
-    if (bin === 'sfdx') {
-      results.push({ segment: seg, allowed: false, reason: 'legacy sfdx commands are not allowed; use sf' });
-      continue;
-    }
-    if (bin !== 'sf' && bin !== '@salesforce/cli') continue;
-    results.push({ segment: seg, ...checkSfArgs(tokens.slice(1), approvedOrgs) });
-  }
+  const results = sfInvocations(command).map(({ segment, args, legacy }) =>
+    legacy
+      ? { segment, allowed: false, reason: 'legacy sfdx commands are not allowed; use sf' }
+      : { segment, ...checkSfArgs(args, approvedOrgs) },
+  );
   const denied = results.filter((r) => !r.allowed);
   return {
     allowed: denied.length === 0,

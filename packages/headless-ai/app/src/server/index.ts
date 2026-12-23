@@ -118,7 +118,7 @@ app.post('/api/proposals/:id/reject', (req: Request, res: Response) => {
 app.get('/api/audit', (_req: Request, res: Response) => res.json(ctx.store.readAudit(50)));
 app.get('/api/health', (_req: Request, res: Response) => res.json({ ok: true, runtime: RUNTIME }));
 
-const webDist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..', 'web', 'dist');
+const webDist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..', '..', '..', 'apps', 'demo-portal', 'dist');
 if (existsSync(webDist)) {
   app.use(express.static(webDist));
   app.get(/^\/(?!api\/).*/, (_req: Request, res: Response) => res.sendFile(path.join(webDist, 'index.html')));

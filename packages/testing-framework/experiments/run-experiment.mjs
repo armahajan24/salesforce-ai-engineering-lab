@@ -1,7 +1,10 @@
-// Runs headless Claude Code test-generation runs under three conditions:
+// Runs headless Claude Code test-generation runs under four conditions:
 //   A  generic   : base prompt only
 //   B  skills    : base prompt + a project skill built from the shared checklist
 //   C  subagents : base prompt + four specialised testing subagents built from the same checklist
+//
+//   D  toolkit   : base prompt + the complete sf-ai-toolkit plugin (added with the consolidated lab;
+//                  A, B and C are unchanged, so their results stay comparable)
 //
 // Every run gets a fresh workspace OUTSIDE the repo (so the defect manifest is unreachable),
 // the same model, the same tool set (no shell, no MCP, no user-level settings/agents/skills),
@@ -102,6 +105,14 @@ const CONDITIONS = {
       '(apex-unit-test-engineer, apex-security-test-engineer, integration-flow-test-engineer, lwc-jest-test-engineer), ' +
       'then review and integrate their output and write FINDINGS.json yourself.\n',
     tools: [...BASE_TOOLS, 'Agent']
+  },
+  D: {
+    name: 'toolkit',
+    extra:
+      '\nThe `sf-ai-toolkit` plugin is installed. Use its skills and subagents where they help. ' +
+      'Its analyzers run after each edit; treat their findings as review comments.\n',
+    tools: [...BASE_TOOLS, 'Skill', 'Agent'],
+    pluginDir: path.join(ROOT, '..', 'engineering-toolkit', 'plugins', 'sf-ai-toolkit')
   }
 };
 
@@ -149,6 +160,7 @@ function claudeArgs(cond) {
     '--no-session-persistence'
   ];
   if (cond === 'C') a.push('--agents', JSON.stringify(agentsJson()));
+  if (c.pluginDir) a.push('--plugin-dir', c.pluginDir);
   return a;
 }
 
@@ -326,7 +338,7 @@ async function doQa(runId) {
   console.log(`${runId}: QA exit ${r.code}, ${Math.round(r.wallMs / 1000)}s`);
 }
 
-const needsCli = !args.includes('--print-agents');
+const needsCli = !args.includes('--print-agents') && !args.includes('--dry-run');
 if (needsCli && !args.includes('--skip-auth-check')) {
   const st = await authStatus();
   if (!st.loggedIn) {
@@ -341,6 +353,11 @@ if (args.includes('--qa')) {
   for (const id of opt('--qa', '').split(',').filter(Boolean)) await doQa(id);
 } else if (args.includes('--probe')) {
   await probe();
+} else if (args.includes('--dry-run')) {
+  // Shows what each run would do and the most it could cost. Starts nothing.
+  const runs = opt('--runs', '').split(',').filter(Boolean);
+  for (const id of runs) console.log(`${id} ${CONDITIONS[id[0]].name}: tools ${CONDITIONS[id[0]].tools.join(',')}${CONDITIONS[id[0]].pluginDir ? ', plugin sf-ai-toolkit' : ''}`);
+  console.log(`maximum cost: ${runs.length} runs x $${BUDGET} = $${runs.length * Number(BUDGET)}`);
 } else if (args.includes('--print-agents')) {
   console.log(JSON.stringify(agentsJson(), null, 2));
 } else {

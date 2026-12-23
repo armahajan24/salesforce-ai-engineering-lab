@@ -1,0 +1,64 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  regression:
+    name: Local regression (no org, no model)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the privacy scan reads the whole history
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+      - run: npm test
+      # Generic patterns only in CI; the private-term list stays on the maintainer's machine.
+      - run: npm run privacy -- --history
+
+  reproducibility:
+    name: Re-score historical results
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+      - run: npm run score --workspace salesforce-ai-testing-framework
+      - run: git diff --exit-code packages/testing-framework/experiments/results
+
+  portable:
+    name: Analyzers work with no npm install
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm run scan -- salesforce/force-app --fail-on HIGH
+      - run: npm run flow-check -- salesforce/force-app/main/default/flows/SRM_Request_Intake.flow-meta.xml
+      - run: npm run impact -- SRM_Service_Request__c.Status__c --project salesforce
+      - run: npm run design:check

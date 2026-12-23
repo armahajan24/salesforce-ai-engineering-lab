@@ -47,12 +47,15 @@ function frontmatter(file) {
   return { fm, body: text.slice(m[0].length) };
 }
 
+// The lab has one marketplace, at the repository root.
+const LAB = path.resolve(ROOT, '..', '..');
+
 test('plugin manifest, marketplace and hooks.json are consistent', () => {
   const plugin = JSON.parse(fs.readFileSync(path.join(PLUGIN, '.claude-plugin', 'plugin.json'), 'utf8'));
-  const market = JSON.parse(fs.readFileSync(path.join(ROOT, '.claude-plugin', 'marketplace.json'), 'utf8'));
+  const market = JSON.parse(fs.readFileSync(path.join(LAB, '.claude-plugin', 'marketplace.json'), 'utf8'));
   assert.equal(market.plugins[0].name, plugin.name);
   assert.equal(market.plugins[0].version, plugin.version);
-  assert.ok(fs.existsSync(path.join(ROOT, market.plugins[0].source, '.claude-plugin', 'plugin.json')));
+  assert.ok(fs.existsSync(path.join(LAB, market.plugins[0].source, '.claude-plugin', 'plugin.json')));
   const hooks = JSON.parse(fs.readFileSync(path.join(PLUGIN, 'hooks', 'hooks.json'), 'utf8'));
   for (const groups of Object.values(hooks.hooks)) {
     for (const g of groups) {

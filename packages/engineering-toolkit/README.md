@@ -42,8 +42,8 @@ All numbers below come from files committed in this repo. See [docs/RESULTS.md](
 
 ```bash
 # from a clone
-claude plugin marketplace add ./salesforce-ai-engineering-toolkit
-claude plugin install sf-ai-toolkit@salesforce-ai-engineering-toolkit
+claude plugin marketplace add ./salesforce-ai-engineering-lab
+claude plugin install sf-ai-toolkit@salesforce-ai-engineering-lab
 
 # or just for one session
 claude --plugin-dir ./salesforce-ai-engineering-toolkit/plugins/sf-ai-toolkit
@@ -68,7 +68,7 @@ node plugins/sf-ai-toolkit/bin/sfai-preflight.js --project .
 ## Repository map
 
 ```
-.claude-plugin/marketplace.json      local/GitHub marketplace (one plugin)
+../../.claude-plugin/marketplace.json  the lab's single marketplace (one plugin)
 plugins/sf-ai-toolkit/               the plugin: skills/ agents/ hooks/ bin/ lib/
 tests/                               99 regression tests + seeded-defect fixtures
 validation/                          real-org validation projects + sanitized evidence

@@ -11,6 +11,8 @@
  * authenticated to employer/client orgs that an agent must never touch.
  */
 
+const { tokenize, splitSegments, sfInvocation, sfInvocations, flagValue } = require('./sf-command');
+
 // Topics whose commands talk to an org and therefore need an explicit target.
 const ORG_TOPICS = [
   ['project', 'deploy'], ['project', 'retrieve'], ['project', 'delete'], ['project', 'reset'],
@@ -25,62 +27,23 @@ const ORG_TOPICS = [
 const TARGET_FLAGS = ['--target-org', '-o', '-u', '--targetusername'];
 const HUB_FLAGS = ['--target-dev-hub', '-v'];
 
-function tokenize(segment) {
-  const out = [];
-  const re = /"([^"]*)"|'([^']*)'|(\S+)/g;
-  let m;
-  while ((m = re.exec(segment))) out.push(m[1] ?? m[2] ?? m[3]);
-  return out;
-}
-
-function splitSegments(command) {
-  return command.split(/&&|\|\||;|\||\r?\n/).map((s) => s.trim()).filter(Boolean);
-}
-
-function flagValue(tokens, names) {
-  for (let i = 0; i < tokens.length; i++) {
-    for (const n of names) {
-      if (tokens[i] === n && tokens[i + 1] && !tokens[i + 1].startsWith('-')) return tokens[i + 1];
-      if (tokens[i].startsWith(n + '=')) return tokens[i].slice(n.length + 1);
-    }
-  }
-  return null;
-}
-
-/** Locate the sf/sfdx executable inside a segment, skipping env assignments and npx. */
-function sfInvocation(tokens) {
-  const env = {};
-  let i = 0;
-  while (i < tokens.length && /^[A-Za-z_][A-Za-z0-9_]*=/.test(tokens[i])) {
-    const [k, ...v] = tokens[i].split('=');
-    env[k] = v.join('=');
-    i++;
-  }
-  if (tokens[i] === 'npx' || tokens[i] === 'call' || tokens[i] === '&') i++;
-  const exe = (tokens[i] || '').replace(/\\/g, '/').split('/').pop().toLowerCase();
-  if (!/^(sf|sfdx)(\.cmd|\.exe|\.js)?$/.test(exe)) return null;
-  const args = tokens.slice(i + 1);
-  const words = [];
-  for (const a of args) {
-    if (a.startsWith('-')) break;
-    words.push(a.toLowerCase());
-  }
-  // sfdx legacy colon syntax: force:source:deploy
-  if (words.length === 1 && words[0].includes(':')) words.splice(0, 1, ...words[0].split(':'));
-  return { env, args, words };
-}
-
 function matchesTopic(words) {
   return ORG_TOPICS.some((t) => t.every((w, i) => words[i] === w));
 }
 
 function evaluate(command, config) {
+  return evaluateInvocations(sfInvocations(command), config);
+}
+
+/** Same policy for callers that already hold an argv array (no shell involved). */
+function evaluateArgs(args, config, env = {}) {
+  return evaluateInvocations([{ ...sfInvocation(['sf', ...args]), env }], config);
+}
+
+function evaluateInvocations(invocations, config) {
   const reasons = [];
   const allowed = (config.allowedOrgs || []).map((o) => o.toLowerCase());
-  for (const seg of splitSegments(command)) {
-    const inv = sfInvocation(tokenize(seg));
-    if (!inv) continue;
-    const { args, words, env } = inv;
+  for (const { args, words, env } of invocations) {
     const cmd = `sf ${words.join(' ')}`;
 
     if (config.blockDefaultOrgChange && words[0] === 'config' && (words[1] === 'set' || words[1] === 'unset') &&
@@ -115,4 +78,4 @@ function evaluate(command, config) {
   return { allow: reasons.length === 0, reasons };
 }
 
-module.exports = { evaluate, tokenize, splitSegments, sfInvocation };
+module.exports = { evaluate, evaluateArgs, tokenize, splitSegments, sfInvocation };

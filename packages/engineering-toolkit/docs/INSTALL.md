@@ -27,31 +27,31 @@ claude plugin validate plugins/sf-ai-toolkit
 **Persistent (recommended):**
 
 ```bash
-claude plugin marketplace add /path/to/salesforce-ai-engineering-toolkit
-claude plugin install sf-ai-toolkit@salesforce-ai-engineering-toolkit            # user scope
+claude plugin marketplace add /path/to/salesforce-ai-engineering-lab
+claude plugin install sf-ai-toolkit@salesforce-ai-engineering-lab            # user scope
 # or only for one project:
-claude plugin install sf-ai-toolkit@salesforce-ai-engineering-toolkit --scope project
+claude plugin install sf-ai-toolkit@salesforce-ai-engineering-lab --scope project
 ```
 
 Inside an interactive session the same is `/plugin marketplace add ...` and `/plugin install ...`.
-Once published on GitHub: `claude plugin marketplace add armahajan24/salesforce-ai-engineering-toolkit`.
+Once published on GitHub: `claude plugin marketplace add armahajan24/salesforce-ai-engineering-lab`.
 
 **One session only (no config change):**
 
 ```bash
-claude --plugin-dir /path/to/salesforce-ai-engineering-toolkit/plugins/sf-ai-toolkit
+claude --plugin-dir /path/to/salesforce-ai-engineering-lab/plugins/sf-ai-toolkit
 ```
 
 Verified on 2026-12-16 with Claude Code 2.1.90: `marketplace add` → `install --scope local` →
-`plugin list` shows `sf-ai-toolkit@salesforce-ai-engineering-toolkit 0.1.0 enabled`; the installed
+`plugin list` shows `sf-ai-toolkit@salesforce-ai-engineering-lab 0.1.0 enabled`; the installed
 copy contains `agents/ bin/ hooks/ lib/ skills/` (9 skills). A headless session with
 `--plugin-dir` lists the 9 skills and 6 agents as `sf-ai-toolkit:*`.
 
 **Remove:**
 
 ```bash
-claude plugin uninstall sf-ai-toolkit@salesforce-ai-engineering-toolkit
-claude plugin marketplace remove salesforce-ai-engineering-toolkit
+claude plugin uninstall sf-ai-toolkit@salesforce-ai-engineering-lab
+claude plugin marketplace remove salesforce-ai-engineering-lab
 ```
 
 ## 3. Configure a project: `.sfai.json`
