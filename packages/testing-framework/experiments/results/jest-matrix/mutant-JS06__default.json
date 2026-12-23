@@ -1,0 +1,55 @@
+{
+  "variant": "mutant-JS06",
+  "base": "fixed",
+  "mutation": {
+    "id": "JS06",
+    "op": "LIT",
+    "file": "force-app/main/default/lwc/tfOrderTable/tfOrderTable.js",
+    "from": ", 0)",
+    "to": ", 1)",
+    "index": 0,
+    "line": 51,
+    "equivalent": false
+  },
+  "stubs": "default",
+  "ms": 9411,
+  "perRun": {
+    "REF": {
+      "passed": 3,
+      "failed": 2,
+      "suiteErrors": [],
+      "tests": [
+        {
+          "file": "tfOrderTable.ref.test.js",
+          "title": "tfOrderTable (reference) offers tier options as { label, value } objects, defaulting to All",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "file": "tfOrderTable.ref.test.js",
+          "title": "tfOrderTable (reference) renders loaded rows and sums the amounts (missing amount counts as 0)",
+          "status": "failed",
+          "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"Total: 100\"\nReceived: \"Total: 101\"\n    at Object.toBe (<repo>\\.work\\jest\\mutant-JS06__default\\REF\\tfOrderTable\\__tests__\\tfOrderTable.ref.test.js:52:67)"
+        },
+        {
+          "file": "tfOrderTable.ref.test.js",
+          "title": "tfOrderTable (reference) shows Total: 0 and no table when no orders are returned",
+          "status": "failed",
+          "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"Total: 0\"\nReceived: \"Total: 1\"\n    at Object.toBe (<repo>\\.work\\jest\\mutant-JS06__default\\REF\\tfOrderTable\\__tests__\\tfOrderTable.ref.test.js:60:67)"
+        },
+        {
+          "file": "tfOrderTable.ref.test.js",
+          "title": "tfOrderTable (reference) shows the wire error message",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "file": "tfOrderTable.ref.test.js",
+          "title": "tfOrderTable (reference) re-queries with the selected tier",
+          "status": "passed",
+          "message": ""
+        }
+      ]
+    }
+  }
+}

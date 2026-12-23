@@ -1,0 +1,18 @@
+{
+  "packageDirectories": [
+    {
+      "path": "apps/order-pricing/force-app",
+      "default": true
+    },
+    {
+      "path": "reference-tests/force-app"
+    },
+    {
+      "path": "e2e/force-app"
+    }
+  ],
+  "name": "salesforce-ai-testing-framework",
+  "namespace": "",
+  "sfdcLoginUrl": "https://login.salesforce.com",
+  "sourceApiVersion": "64.0"
+}

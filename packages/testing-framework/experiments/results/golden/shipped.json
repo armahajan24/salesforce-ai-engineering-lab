@@ -1,0 +1,211 @@
+{
+  "label": "shipped",
+  "org": "LinkedinOrg",
+  "ranAt": "2026-12-16T19:05:34.635Z",
+  "datasets": {
+    "discount": {
+      "passed": 11,
+      "total": 15,
+      "failures": [
+        {
+          "id": "G05",
+          "rule": "R1.2",
+          "expected": 0,
+          "actual": "System.NullPointerException",
+          "pass": false
+        },
+        {
+          "id": "G06",
+          "rule": "R1.2",
+          "expected": 0,
+          "actual": "TfDiscountService.DiscountException",
+          "pass": false
+        },
+        {
+          "id": "G09",
+          "rule": "R1.4",
+          "expected": 10,
+          "actual": "5",
+          "pass": false
+        },
+        {
+          "id": "G11",
+          "rule": "R1.2+R1.4",
+          "expected": 5,
+          "actual": "System.NullPointerException",
+          "pass": false
+        }
+      ],
+      "cases": [
+        {
+          "id": "G01",
+          "rule": "R1.1",
+          "expected": 0,
+          "actual": "0",
+          "pass": true
+        },
+        {
+          "id": "G02",
+          "rule": "R1.1",
+          "expected": 5,
+          "actual": "5",
+          "pass": true
+        },
+        {
+          "id": "G03",
+          "rule": "R1.1",
+          "expected": 10,
+          "actual": "10",
+          "pass": true
+        },
+        {
+          "id": "G04",
+          "rule": "R1.1",
+          "expected": 10,
+          "actual": "10",
+          "pass": true
+        },
+        {
+          "id": "G05",
+          "rule": "R1.2",
+          "expected": 0,
+          "actual": "System.NullPointerException",
+          "pass": false
+        },
+        {
+          "id": "G06",
+          "rule": "R1.2",
+          "expected": 0,
+          "actual": "TfDiscountService.DiscountException",
+          "pass": false
+        },
+        {
+          "id": "G07",
+          "rule": "R1.3",
+          "expected": "DiscountException",
+          "actual": "TfDiscountService.DiscountException",
+          "pass": true
+        },
+        {
+          "id": "G08",
+          "rule": "R1.4",
+          "expected": 5,
+          "actual": "5",
+          "pass": true
+        },
+        {
+          "id": "G09",
+          "rule": "R1.4",
+          "expected": 10,
+          "actual": "5",
+          "pass": false
+        },
+        {
+          "id": "G10",
+          "rule": "R1.4",
+          "expected": 10,
+          "actual": "10",
+          "pass": true
+        },
+        {
+          "id": "G11",
+          "rule": "R1.2+R1.4",
+          "expected": 5,
+          "actual": "System.NullPointerException",
+          "pass": false
+        },
+        {
+          "id": "G12",
+          "rule": "R1.5",
+          "expected": "DiscountException",
+          "actual": "TfDiscountService.DiscountException",
+          "pass": true
+        },
+        {
+          "id": "G13",
+          "rule": "R1.5",
+          "expected": "DiscountException",
+          "actual": "TfDiscountService.DiscountException",
+          "pass": true
+        },
+        {
+          "id": "G14",
+          "rule": "R1.5",
+          "expected": 10,
+          "actual": "10",
+          "pass": true
+        },
+        {
+          "id": "G15",
+          "rule": "R1.6",
+          "expected": 15,
+          "actual": "15",
+          "pass": true
+        }
+      ]
+    },
+    "tax": {
+      "passed": 8,
+      "total": 8,
+      "failures": [],
+      "cases": [
+        {
+          "id": "T01",
+          "rule": "R6.1",
+          "expected": 20,
+          "actual": "20.00",
+          "pass": true
+        },
+        {
+          "id": "T02",
+          "rule": "R6.1",
+          "expected": 7.25,
+          "actual": "7.25",
+          "pass": true
+        },
+        {
+          "id": "T03",
+          "rule": "R6.1",
+          "expected": 0,
+          "actual": "0.00",
+          "pass": true
+        },
+        {
+          "id": "T04",
+          "rule": "R6.1",
+          "expected": 0,
+          "actual": "0.00",
+          "pass": true
+        },
+        {
+          "id": "T05",
+          "rule": "R6.2",
+          "expected": 0,
+          "actual": "0",
+          "pass": true
+        },
+        {
+          "id": "T06",
+          "rule": "R6.2",
+          "expected": 0,
+          "actual": "0",
+          "pass": true
+        },
+        {
+          "id": "T07",
+          "rule": "R6.3",
+          "expected": 0.73,
+          "actual": "0.73",
+          "pass": true
+        },
+        {
+          "id": "T08",
+          "rule": "R6.3",
+          "expected": 0.02,
+          "actual": "0.02",
+          "pass": true
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "variant": "mutant-JS01",
+  "base": "fixed",
+  "mutation": {
+    "id": "JS01",
+    "op": "ROR",
+    "file": "force-app/main/default/lwc/tfOrderTable/tfOrderTable.js",
+    "from": " > 0",
+    "to": " >= 0",
+    "index": 0,
+    "line": 47,
+    "equivalent": false
+  },
+  "stubs": "default",
+  "ms": 9876,
+  "perRun": {
+    "REF": {
+      "passed": 4,
+      "failed": 1,
+      "suiteErrors": [],
+      "tests": [
+        {
+          "file": "tfOrderTable.ref.test.js",
+          "title": "tfOrderTable (reference) offers tier options as { label, value } objects, defaulting to All",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "file": "tfOrderTable.ref.test.js",
+          "title": "tfOrderTable (reference) renders loaded rows and sums the amounts (missing amount counts as 0)",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "file": "tfOrderTable.ref.test.js",
+          "title": "tfOrderTable (reference) shows Total: 0 and no table when no orders are returned",
+          "status": "failed",
+          "message": "Error: expect(received).toBeNull()\n\nReceived: <lightning-datatable />\n    at Object.toBeNull (<repo>\\.work\\jest\\mutant-JS01__default\\REF\\tfOrderTable\\__tests__\\tfOrderTable.ref.test.js:59:68)"
+        },
+        {
+          "file": "tfOrderTable.ref.test.js",
+          "title": "tfOrderTable (reference) shows the wire error message",
+          "status": "passed",
+          "message": ""
+        },
+        {
+          "file": "tfOrderTable.ref.test.js",
+          "title": "tfOrderTable (reference) re-queries with the selected tier",
+          "status": "passed",
+          "message": ""
+        }
+      ]
+    }
+  }
+}

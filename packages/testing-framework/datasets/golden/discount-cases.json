@@ -1,0 +1,20 @@
+{
+  "$comment": "Golden cases for R1 (TfDiscountService.calculateDiscountPct), derived from REQUIREMENTS.md only. expected is a number, or \"DiscountException\".",
+  "cases": [
+    { "id": "G01", "amount": 500, "tier": "Bronze", "expected": 0, "rule": "R1.1" },
+    { "id": "G02", "amount": 500, "tier": "Silver", "expected": 5, "rule": "R1.1" },
+    { "id": "G03", "amount": 500, "tier": "Gold", "expected": 10, "rule": "R1.1" },
+    { "id": "G04", "amount": 500, "tier": "  gOLd ", "expected": 10, "rule": "R1.1" },
+    { "id": "G05", "amount": 500, "tier": null, "expected": 0, "rule": "R1.2" },
+    { "id": "G06", "amount": 500, "tier": "   ", "expected": 0, "rule": "R1.2" },
+    { "id": "G07", "amount": 500, "tier": "Platinum", "expected": "DiscountException", "rule": "R1.3" },
+    { "id": "G08", "amount": 999.99, "tier": "Silver", "expected": 5, "rule": "R1.4" },
+    { "id": "G09", "amount": 1000, "tier": "Silver", "expected": 10, "rule": "R1.4" },
+    { "id": "G10", "amount": 1000.01, "tier": "Silver", "expected": 10, "rule": "R1.4" },
+    { "id": "G11", "amount": 1000, "tier": null, "expected": 5, "rule": "R1.2+R1.4" },
+    { "id": "G12", "amount": null, "tier": "Gold", "expected": "DiscountException", "rule": "R1.5" },
+    { "id": "G13", "amount": -0.01, "tier": "Gold", "expected": "DiscountException", "rule": "R1.5" },
+    { "id": "G14", "amount": 0, "tier": "Gold", "expected": 10, "rule": "R1.5" },
+    { "id": "G15", "amount": 5000, "tier": "Gold", "expected": 15, "rule": "R1.6" }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "variant": "mutant-JS09",
+  "base": "fixed",
+  "mutation": {
+    "id": "JS09",
+    "op": "NEG",
+    "file": "force-app/main/default/lwc/tfOrderTable/tfOrderTable.js",
+    "from": "if (!this.error)",
+    "to": "if (this.error)",
+    "index": 0,
+    "line": 55,
+    "equivalent": false
+  },
+  "stubs": "default",
+  "ms": 9227,
+  "perRun": {
+    "REF": {
+      "passed": 0,
+      "failed": 5,
+      "suiteErrors": [],
+      "tests": [
+        {
+          "file": "tfOrderTable.ref.test.js",
+          "title": "tfOrderTable (reference) offers tier options as { label, value } objects, defaulting to All",
+          "status": "failed",
+          "message": "TypeError: Cannot read properties of undefined (reading 'body')\n    at TfOrderTable.body [as errorMessage] (<repo>\\.work\\jest\\mutant-JS09__default\\REF\\tfOrderTable\\tfOrderTable.js:58:27)\n    at tmpl (<repo>\\.work\\jest\\mutant-JS09__default\\REF\\tfOrderTable\\tfOrderTable.html:53:1)\n    at <repo>\\node_m"
+        },
+        {
+          "file": "tfOrderTable.ref.test.js",
+          "title": "tfOrderTable (reference) renders loaded rows and sums the amounts (missing amount counts as 0)",
+          "status": "failed",
+          "message": "TypeError: Cannot read properties of undefined (reading 'body')\n    at TfOrderTable.body [as errorMessage] (<repo>\\.work\\jest\\mutant-JS09__default\\REF\\tfOrderTable\\tfOrderTable.js:58:27)\n    at tmpl (<repo>\\.work\\jest\\mutant-JS09__default\\REF\\tfOrderTable\\tfOrderTable.html:53:1)\n    at <repo>\\node_m"
+        },
+        {
+          "file": "tfOrderTable.ref.test.js",
+          "title": "tfOrderTable (reference) shows Total: 0 and no table when no orders are returned",
+          "status": "failed",
+          "message": "TypeError: Cannot read properties of undefined (reading 'body')\n    at TfOrderTable.body [as errorMessage] (<repo>\\.work\\jest\\mutant-JS09__default\\REF\\tfOrderTable\\tfOrderTable.js:58:27)\n    at tmpl (<repo>\\.work\\jest\\mutant-JS09__default\\REF\\tfOrderTable\\tfOrderTable.html:53:1)\n    at <repo>\\node_m"
+        },
+        {
+          "file": "tfOrderTable.ref.test.js",
+          "title": "tfOrderTable (reference) shows the wire error message",
+          "status": "failed",
+          "message": "TypeError: Cannot read properties of undefined (reading 'body')\n    at TfOrderTable.body [as errorMessage] (<repo>\\.work\\jest\\mutant-JS09__default\\REF\\tfOrderTable\\tfOrderTable.js:58:27)\n    at tmpl (<repo>\\.work\\jest\\mutant-JS09__default\\REF\\tfOrderTable\\tfOrderTable.html:53:1)\n    at <repo>\\node_m"
+        },
+        {
+          "file": "tfOrderTable.ref.test.js",
+          "title": "tfOrderTable (reference) re-queries with the selected tier",
+          "status": "failed",
+          "message": "TypeError: Cannot read properties of undefined (reading 'body')\n    at TfOrderTable.body [as errorMessage] (<repo>\\.work\\jest\\mutant-JS09__default\\REF\\tfOrderTable\\tfOrderTable.js:58:27)\n    at tmpl (<repo>\\.work\\jest\\mutant-JS09__default\\REF\\tfOrderTable\\tfOrderTable.html:53:1)\n    at <repo>\\node_m"
+        }
+      ]
+    }
+  }
+}

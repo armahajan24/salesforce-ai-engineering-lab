@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>TF_Synthetic__c</fullName>
+    <defaultValue>true</defaultValue>
+    <description>Marks synthetic experiment data.</description>
+    <label>Synthetic</label>
+    <type>Checkbox</type>
+</CustomField>

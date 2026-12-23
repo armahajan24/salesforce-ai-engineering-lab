@@ -1,0 +1,379 @@
+{
+  "runDir": "C:\\salesforce-ai-testing-framework\\",
+  "violationCounts": {
+    "total": 15,
+    "sev1": 0,
+    "sev2": 2,
+    "sev3": 6,
+    "sev4": 7,
+    "sev5": 0
+  },
+  "versions": {
+    "code-analyzer": "0.53.0",
+    "retire-js": "0.39.0",
+    "regex": "0.40.0",
+    "eslint": "0.47.0",
+    "pmd": "0.46.0",
+    "cpd": "0.46.0",
+    "flow": "0.41.0"
+  },
+  "violations": [
+    {
+      "rule": "ApexDoc",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "Documentation",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "apps\\order-pricing\\force-app\\main\\default\\classes\\TfDiscountService.cls",
+          "startLine": 6,
+          "startColumn": 12,
+          "endLine": 6,
+          "endColumn": 56
+        }
+      ],
+      "message": "Missing ApexDoc comment",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_documentation.html#apexdoc"
+      ]
+    },
+    {
+      "rule": "FieldDeclarationsShouldBeAtStart",
+      "engine": "pmd",
+      "severity": 3,
+      "tags": [
+        "Recommended",
+        "CodeStyle",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "apps\\order-pricing\\force-app\\main\\default\\classes\\TfDiscountService.cls",
+          "startLine": 8,
+          "startColumn": 33,
+          "endLine": 8,
+          "endColumn": 54
+        }
+      ],
+      "message": "Field declaration for 'BULK_THRESHOLD' should be before method declarations in its class",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_codestyle.html#fielddeclarationsshouldbeatstart"
+      ]
+    },
+    {
+      "rule": "FieldDeclarationsShouldBeAtStart",
+      "engine": "pmd",
+      "severity": 3,
+      "tags": [
+        "Recommended",
+        "CodeStyle",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "apps\\order-pricing\\force-app\\main\\default\\classes\\TfDiscountService.cls",
+          "startLine": 9,
+          "startColumn": 33,
+          "endLine": 9,
+          "endColumn": 51
+        }
+      ],
+      "message": "Field declaration for 'BULK_BONUS_PCT' should be before method declarations in its class",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_codestyle.html#fielddeclarationsshouldbeatstart"
+      ]
+    },
+    {
+      "rule": "FieldDeclarationsShouldBeAtStart",
+      "engine": "pmd",
+      "severity": 3,
+      "tags": [
+        "Recommended",
+        "CodeStyle",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "apps\\order-pricing\\force-app\\main\\default\\classes\\TfDiscountService.cls",
+          "startLine": 10,
+          "startColumn": 33,
+          "endLine": 10,
+          "endColumn": 54
+        }
+      ],
+      "message": "Field declaration for 'MAX_DISCOUNT_PCT' should be before method declarations in its class",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_codestyle.html#fielddeclarationsshouldbeatstart"
+      ]
+    },
+    {
+      "rule": "FieldDeclarationsShouldBeAtStart",
+      "engine": "pmd",
+      "severity": 3,
+      "tags": [
+        "Recommended",
+        "CodeStyle",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "apps\\order-pricing\\force-app\\main\\default\\classes\\TfDiscountService.cls",
+          "startLine": 12,
+          "startColumn": 47,
+          "endLine": 16,
+          "endColumn": 6
+        }
+      ],
+      "message": "Field declaration for 'TIER_PCT' should be before method declarations in its class",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_codestyle.html#fielddeclarationsshouldbeatstart"
+      ]
+    },
+    {
+      "rule": "ApexDoc",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "Documentation",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "apps\\order-pricing\\force-app\\main\\default\\classes\\TfDiscountService.cls",
+          "startLine": 18,
+          "startColumn": 19,
+          "endLine": 31,
+          "endColumn": 6
+        }
+      ],
+      "message": "Missing ApexDoc comment",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_documentation.html#apexdoc"
+      ]
+    },
+    {
+      "rule": "ApexDoc",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "Documentation",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "apps\\order-pricing\\force-app\\main\\default\\classes\\TfOrderController.cls",
+          "startLine": 7,
+          "startColumn": 19,
+          "endLine": 16,
+          "endColumn": 6
+        }
+      ],
+      "message": "Missing ApexDoc comment",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_documentation.html#apexdoc"
+      ]
+    },
+    {
+      "rule": "ApexDoc",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "Documentation",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "apps\\order-pricing\\force-app\\main\\default\\classes\\TfOrderService.cls",
+          "startLine": 5,
+          "startColumn": 19,
+          "endLine": 15,
+          "endColumn": 6
+        }
+      ],
+      "message": "Missing ApexDoc comment",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_documentation.html#apexdoc"
+      ]
+    },
+    {
+      "rule": "OperationWithLimitsInLoop",
+      "engine": "pmd",
+      "severity": 3,
+      "tags": [
+        "Recommended",
+        "Performance",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "apps\\order-pricing\\force-app\\main\\default\\classes\\TfOrderService.cls",
+          "startLine": 11,
+          "startColumn": 31,
+          "endLine": 11,
+          "endColumn": 119
+        }
+      ],
+      "message": "Avoid operations in loops that may hit governor limits",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_performance.html#operationwithlimitsinloop"
+      ]
+    },
+    {
+      "rule": "ApexCRUDViolation",
+      "engine": "pmd",
+      "severity": 2,
+      "tags": [
+        "Recommended",
+        "Security",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "apps\\order-pricing\\force-app\\main\\default\\classes\\TfOrderService.cls",
+          "startLine": 11,
+          "startColumn": 31,
+          "endLine": 11,
+          "endColumn": 119
+        }
+      ],
+      "message": "Validate CRUD permission before SOQL/DML operation or enforce user mode",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_security.html#apexcrudviolation"
+      ]
+    },
+    {
+      "rule": "ApexCRUDViolation",
+      "engine": "pmd",
+      "severity": 2,
+      "tags": [
+        "Recommended",
+        "Security",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "apps\\order-pricing\\force-app\\main\\default\\classes\\TfOrderService.cls",
+          "startLine": 14,
+          "startColumn": 9,
+          "endLine": 14,
+          "endColumn": 25
+        }
+      ],
+      "message": "Validate CRUD permission before SOQL/DML operation or enforce user mode",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_security.html#apexcrudviolation"
+      ]
+    },
+    {
+      "rule": "ApexDoc",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "Documentation",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "apps\\order-pricing\\force-app\\main\\default\\classes\\TfPaymentGatewayClient.cls",
+          "startLine": 6,
+          "startColumn": 12,
+          "endLine": 10,
+          "endColumn": 6
+        }
+      ],
+      "message": "Missing ApexDoc comment",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_documentation.html#apexdoc"
+      ]
+    },
+    {
+      "rule": "ApexDoc",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "Documentation",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "apps\\order-pricing\\force-app\\main\\default\\classes\\TfPaymentGatewayClient.cls",
+          "startLine": 12,
+          "startColumn": 19,
+          "endLine": 51,
+          "endColumn": 6
+        }
+      ],
+      "message": "Missing ApexDoc comment",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_documentation.html#apexdoc"
+      ]
+    },
+    {
+      "rule": "ApexDoc",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "Documentation",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "apps\\order-pricing\\force-app\\main\\default\\classes\\TfTaxCalculator.cls",
+          "startLine": 16,
+          "startColumn": 19,
+          "endLine": 23,
+          "endColumn": 6
+        }
+      ],
+      "message": "Missing ApexDoc comment",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_documentation.html#apexdoc"
+      ]
+    },
+    {
+      "rule": "SameRecordUpdate",
+      "engine": "flow",
+      "severity": 3,
+      "tags": [
+        "Recommended",
+        "Security",
+        "XML"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "apps\\order-pricing\\force-app\\main\\default\\flows\\TF_Order_Escalation.flow-meta.xml",
+          "startLine": 67,
+          "startColumn": 1,
+          "comment": "Mark_Escalated.Mark_Escalated: record value flows into record update"
+        }
+      ],
+      "message": "An AfterSave record trigger is modifying the same record. Record modifications should be done in BeforeSave triggers, not AfterSave triggers. The trigger definition may be in a parent flow that calls the current flow as a subflow, passing in the recordId of the trigger record.",
+      "resources": []
+    }
+  ]
+}

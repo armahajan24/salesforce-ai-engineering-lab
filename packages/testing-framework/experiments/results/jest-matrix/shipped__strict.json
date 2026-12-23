@@ -1,0 +1,46 @@
+{
+  "variant": "shipped",
+  "base": "shipped",
+  "mutation": null,
+  "stubs": "strict",
+  "ms": 9049,
+  "perRun": {
+    "REF": {
+      "passed": 0,
+      "failed": 5,
+      "suiteErrors": [],
+      "tests": [
+        {
+          "file": "tfOrderTable.ref.test.js",
+          "title": "tfOrderTable (reference) offers tier options as { label, value } objects, defaulting to All",
+          "status": "failed",
+          "message": "TypeError: lightning-combobox: options[0] must be { label: string, value: string }, got \"All\"\n    at <repo>\\framework\\jest-strict-stubs\\combobox\\combobox.js:20:19\n    at Proxy.forEach (<anonymous>)\n    at forEach (<repo>\\framework\\jest-strict-stubs\\combobox\\combobox.js:18:13)\n    at Combobox.validat"
+        },
+        {
+          "file": "tfOrderTable.ref.test.js",
+          "title": "tfOrderTable (reference) renders loaded rows and sums the amounts (missing amount counts as 0)",
+          "status": "failed",
+          "message": "TypeError: lightning-combobox: options[0] must be { label: string, value: string }, got \"All\"\n    at <repo>\\framework\\jest-strict-stubs\\combobox\\combobox.js:20:19\n    at Proxy.forEach (<anonymous>)\n    at forEach (<repo>\\framework\\jest-strict-stubs\\combobox\\combobox.js:18:13)\n    at Combobox.validat"
+        },
+        {
+          "file": "tfOrderTable.ref.test.js",
+          "title": "tfOrderTable (reference) shows Total: 0 and no table when no orders are returned",
+          "status": "failed",
+          "message": "TypeError: lightning-combobox: options[0] must be { label: string, value: string }, got \"All\"\n    at <repo>\\framework\\jest-strict-stubs\\combobox\\combobox.js:20:19\n    at Proxy.forEach (<anonymous>)\n    at forEach (<repo>\\framework\\jest-strict-stubs\\combobox\\combobox.js:18:13)\n    at Combobox.validat"
+        },
+        {
+          "file": "tfOrderTable.ref.test.js",
+          "title": "tfOrderTable (reference) shows the wire error message",
+          "status": "failed",
+          "message": "TypeError: lightning-combobox: options[0] must be { label: string, value: string }, got \"All\"\n    at <repo>\\framework\\jest-strict-stubs\\combobox\\combobox.js:20:19\n    at Proxy.forEach (<anonymous>)\n    at forEach (<repo>\\framework\\jest-strict-stubs\\combobox\\combobox.js:18:13)\n    at Combobox.validat"
+        },
+        {
+          "file": "tfOrderTable.ref.test.js",
+          "title": "tfOrderTable (reference) re-queries with the selected tier",
+          "status": "failed",
+          "message": "TypeError: lightning-combobox: options[0] must be { label: string, value: string }, got \"All\"\n    at <repo>\\framework\\jest-strict-stubs\\combobox\\combobox.js:20:19\n    at Proxy.forEach (<anonymous>)\n    at forEach (<repo>\\framework\\jest-strict-stubs\\combobox\\combobox.js:18:13)\n    at Combobox.validat"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "question": "Does Code Analyzer miss APX-03/APX-06 because the controller uses Database.queryWithBinds?",
+  "method": "Copied the shipped TfOrderController; made a second copy that calls Database.query(soql) instead of Database.queryWithBinds(soql, binds, AccessLevel.SYSTEM_MODE). Ran sf code-analyzer 5.16 with --rule-selector pmd:ApexSOQLInjection --rule-selector sfge on both.",
+  "ranOn": "2026-12-16",
+  "results": [
+    { "variant": "Database.queryWithBinds(..., SYSTEM_MODE) (shipped)", "violations": ["sfge:DatabaseOperationsMustUseWithSharing line 14"] },
+    { "variant": "Database.query(soql)", "violations": ["sfge:ApexFlsViolation line 14", "sfge:DatabaseOperationsMustUseWithSharing line 14"] }
+  ],
+  "conclusion": "pmd:ApexSOQLInjection flagged neither variant (hypothesis about queryWithBinds refuted for injection). sfge:ApexFlsViolation fires for Database.query but not for Database.queryWithBinds with AccessLevel.SYSTEM_MODE, so the switch to the newer API hid the FLS defect (APX-03) from the graph engine."
+}

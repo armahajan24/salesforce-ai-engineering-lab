@@ -1,0 +1,6 @@
+flowchart TD
+  T[A generated test] --> F{Passes on the fixed app?}
+  F -- no --> FA[False alarm]
+  F -- yes --> V{Fails when bug D is put back?}
+  V -- yes --> DET[Catches D]
+  V -- no --> MISS[Misses D]

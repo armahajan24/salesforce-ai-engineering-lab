@@ -1,0 +1,13 @@
+{
+  "$comment": "Golden cases for R6 (TfTaxCalculator.calculateTax).",
+  "cases": [
+    { "id": "T01", "amount": 100, "region": "EU", "expected": 20.00, "rule": "R6.1" },
+    { "id": "T02", "amount": 100, "region": " us ", "expected": 7.25, "rule": "R6.1" },
+    { "id": "T03", "amount": 100, "region": "APAC", "expected": 0, "rule": "R6.1" },
+    { "id": "T04", "amount": 100, "region": null, "expected": 0, "rule": "R6.1" },
+    { "id": "T05", "amount": null, "region": "EU", "expected": 0, "rule": "R6.2" },
+    { "id": "T06", "amount": -5, "region": "EU", "expected": 0, "rule": "R6.2" },
+    { "id": "T07", "amount": 10.01, "region": "US", "expected": 0.73, "rule": "R6.3" },
+    { "id": "T08", "amount": 0.1, "region": "EU", "expected": 0.02, "rule": "R6.3" }
+  ]
+}
