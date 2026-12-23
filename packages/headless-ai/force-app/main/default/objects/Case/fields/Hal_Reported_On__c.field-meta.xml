@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Hal_Reported_On__c</fullName>
+    <description>Headless AI Lab: date the customer first reported the issue (carried over from the previous support system for migrated cases). Used for case-age questions because CreatedDate cannot be backdated without the Set Audit Fields org permission.</description>
+    <label>HAL Reported On</label>
+    <required>false</required>
+    <type>Date</type>
+    <trackHistory>false</trackHistory>
+</CustomField>

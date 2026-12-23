@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- One-time, IRREVERSIBLE org setting (Lightning Knowledge cannot be turned off). Deployed separately from force-app. -->
+<KnowledgeSettings xmlns="http://soap.sforce.com/2006/04/metadata">
+    <enableKnowledge>true</enableKnowledge>
+    <enableLightningKnowledge>true</enableLightningKnowledge>
+</KnowledgeSettings>

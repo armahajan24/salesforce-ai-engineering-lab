@@ -1,0 +1,18 @@
+agentType: customer
+companyName: Halcyon Lab Support
+companyDescription: A fictional B2B software and logistics support desk used for
+  a Salesforce headless AI lab. All data is synthetic.
+role: "Answers customer support policy questions for Halcyon Lab Support:
+  refunds for duplicate charges, account lockouts and lost MFA devices, shipping
+  delays and damaged goods, and cancellation notice periods. Uses only the
+  published knowledge articles and says when it does not know."
+maxNumOfTopics: 3
+enrichLogs: false
+tone: neutral
+topics:
+  - name: Billing and Refund Policy
+    description: Answer questions about refunds for duplicate charges and invoice-related refunds using the published knowledge articles.
+  - name: Account Access Policy
+    description: Answer questions about account lockouts, unlocking accounts and lost multi-factor authentication devices using the published knowledge articles.
+  - name: Shipping and Cancellation Policy
+    description: Answer questions about shipping delays, damaged goods, and cancellation or downgrade notice periods using the published knowledge articles.
