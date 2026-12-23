@@ -127,7 +127,7 @@ await step(11, 'Exposed over MCP and used through the headless app', 'headless-a
 }, { needsOrg: true });
 if (!onlyOrg) {
   const confirmation = runtime?.steps.find((s) => /onfirm(ation given|ed both)/.test(s.name));
-  steps.push({ n: 13, name: 'Human confirmation before every write', module: 'headless-ai', status: !runtime ? 'skipped' : confirmation?.ok ? 'passed' : 'failed', ...(runtime ? { note: runtime.approval === 'scripted' ? 'Scripted approval: shows that the gate works, not that a person reviewed the change.' : 'Approved by a person in the terminal.' } : { reason: 'needs --org' }) });
+  steps.push({ n: 13, name: runtime?.approval === 'scripted' ? 'Approval gate before every write (approved by a script, not a person)' : 'Human confirmation before every write', module: 'headless-ai', status: !runtime ? 'skipped' : confirmation?.ok ? 'passed' : 'failed', ...(runtime ? { note: runtime.approval === 'scripted' ? 'Scripted approval: shows that the gate works, not that a person reviewed the change.' : 'Approved by a person in the terminal.' } : { reason: 'needs --org' }) });
 }
 await step(10, 'Pull request description prepared', 'repository', () => {
   const file = writePullRequest(steps, { org: ORG });

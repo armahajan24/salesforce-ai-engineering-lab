@@ -18,7 +18,7 @@ Adds internal service requests with an AI assistant that can propose changes but
 | Security and impact reviewed | passed |
 | Check-only validation and Apex tests in the dev org | passed |
 | Exposed over MCP and used through the headless app | passed |
-| Human confirmation before every write | passed |
+| Approval gate before every write (approved by a script, not a person) | passed |
 
 Org validation: 25/25 components, 14/14 Apex tests, check-only.
 
