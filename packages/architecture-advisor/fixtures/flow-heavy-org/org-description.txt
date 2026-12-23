@@ -1,0 +1,1 @@
+The org is declarative-first: record-triggered, scheduled and platform-event Flows, with a small amount of invocable Apex. Case escalation is partly automated already.

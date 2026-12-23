@@ -1,0 +1,10 @@
+node_modules/
+# Local-only: which org aliases this machine may read from
+config/approved-orgs.json
+# Raw org retrieves and org-derived run artifacts stay local (see docs/SECURITY-AND-PRIVACY.md)
+.org-snapshots/
+experiments/runs-org/
+.sf/
+.sfdx/
+*.log
+.tmp/

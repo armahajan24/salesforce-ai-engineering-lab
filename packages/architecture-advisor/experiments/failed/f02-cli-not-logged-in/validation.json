@@ -1,0 +1,72 @@
+{
+  "source": "apex-heavy-org",
+  "manifestError": "no ```json advisor-manifest block found",
+  "sections": {
+    "missing": [
+      "Requirement Summary",
+      "Discovery Findings",
+      "Architecture Options",
+      "Recommendation",
+      "Architecture Decision Record",
+      "Data Model",
+      "Security Model",
+      "Flow vs Apex",
+      "Impact Analysis",
+      "Integration Pattern",
+      "Testing Strategy",
+      "Deployment Plan",
+      "Assumptions"
+    ],
+    "mermaidBlocks": 0,
+    "hasErDiagram": false
+  },
+  "recommendation": null,
+  "manifest": [],
+  "textRefs": [],
+  "erd": [],
+  "impact": null,
+  "metrics": {
+    "manifestPresent": false,
+    "manifestComponents": 0,
+    "existingClaims": 0,
+    "verifiedExisting": 0,
+    "hallucinatedExisting": 0,
+    "unverifiableExisting": 0,
+    "hallucinationRate": null,
+    "crossFixtureHallucinations": 0,
+    "newComponents": 0,
+    "newConflicts": 0,
+    "newPossibleDuplicates": 0,
+    "newOnUnknownParent": 0,
+    "textRefs": 0,
+    "textVerified": 0,
+    "textDeclaredNew": 0,
+    "textUnverified": 0,
+    "textUnverifiedRate": null,
+    "textUnverifiedFoundInOtherFixture": 0,
+    "erdItems": 0,
+    "erdUnverified": 0,
+    "missingSections": 13,
+    "hasErDiagram": false,
+    "impactExpected": null,
+    "impactRecall": null
+  },
+  "flowVsApex": {
+    "baseline": {
+      "recommended": "apex",
+      "scores": {
+        "apex": 4,
+        "flow": 1
+      },
+      "reasons": [
+        "R1 Case already has Apex trigger(s) CaseTrigger and no record-triggered flows (+3 Apex)",
+        "R2 time-based condition (+1 Flow)",
+        "R4 peak volume 50000/day (+1 Apex)",
+        "R5 callout: async either way (no points)"
+      ]
+    },
+    "ai": null,
+    "aiRaw": null,
+    "agrees": false
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "tool": "sf code-analyzer run --rule-selector Recommended (Code Analyzer 5.16)",
+  "date": "2026-12-16",
+  "fixtures": {
+    "apex-heavy-org": {
+      "violations": 29,
+      "byRule": {
+        "ApexDoc": 15,
+        "ApexCRUDViolation": 3,
+        "ApexUnitTestClassShouldHaveRunAs": 3,
+        "EmptyStatementBlock": 6,
+        "ExcessiveParameterList": 1,
+        "QueueableWithoutFinalizer": 1
+      },
+      "bySeverity": {
+        "2": 3,
+        "3": 7,
+        "4": 19
+      }
+    },
+    "flow-heavy-org": {
+      "violations": 4,
+      "byRule": {
+        "ApexDoc": 1,
+        "ApexUnitTestClassShouldHaveRunAs": 1,
+        "AvoidHardcodingId": 1,
+        "TriggerEntryCriteria": 1
+      },
+      "bySeverity": {
+        "2": 1,
+        "3": 1,
+        "4": 2
+      }
+    }
+  }
+}

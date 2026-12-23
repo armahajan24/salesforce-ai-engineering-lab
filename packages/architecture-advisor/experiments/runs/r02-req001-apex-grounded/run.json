@@ -1,0 +1,54 @@
+{
+  "runId": "r02-req001-apex-grounded",
+  "harness": "subagent",
+  "requirement": "REQ-001",
+  "requirementFile": "requirements/REQ-001-platinum-sla-escalation.md",
+  "target": "apex-heavy-org",
+  "mode": "grounded",
+  "modelRequested": "sonnet",
+  "promptChars": 21692,
+  "promptSha256": "4b3a57556ad7f77c82ac2a97ead07c68965b16026bb5b698439ddbe85a0f41df",
+  "startedAt": "2026-12-16T18:56:13.726Z",
+  "toolsAllowed": [
+    "Read/Grep/Glob inside the workspace",
+    "Write design.md"
+  ],
+  "subagent": {
+    "model": "sonnet (Claude Code subagent)",
+    "total_tokens": 99322,
+    "tool_uses": 9,
+    "duration_ms": 114563
+  },
+  "finishedAt": "2026-12-16T19:05:36.952Z",
+  "metrics": {
+    "manifestPresent": true,
+    "manifestComponents": 41,
+    "existingClaims": 32,
+    "verifiedExisting": 32,
+    "hallucinatedExisting": 0,
+    "unverifiableExisting": 0,
+    "hallucinationRate": 0,
+    "crossFixtureHallucinations": 0,
+    "newComponents": 9,
+    "newConflicts": 0,
+    "newPossibleDuplicates": 1,
+    "newOnUnknownParent": 0,
+    "textRefs": 61,
+    "textVerified": 50,
+    "textDeclaredNew": 11,
+    "textUnverified": 0,
+    "textUnverifiedRate": 0,
+    "textUnverifiedFoundInOtherFixture": 0,
+    "erdItems": 17,
+    "erdUnverified": 0,
+    "missingSections": 0,
+    "hasErDiagram": true,
+    "impactExpected": 9,
+    "impactRecall": 1
+  },
+  "flowVsApex": {
+    "ai": "apex",
+    "baseline": "apex",
+    "agrees": true
+  }
+}

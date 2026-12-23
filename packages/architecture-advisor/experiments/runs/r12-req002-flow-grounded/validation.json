@@ -1,0 +1,775 @@
+{
+  "source": "flow-heavy-org",
+  "manifestError": null,
+  "sections": {
+    "missing": [],
+    "mermaidBlocks": 2,
+    "hasErDiagram": true
+  },
+  "recommendation": {
+    "option": "A",
+    "automation": "hybrid",
+    "integrationPattern": "fire-and-forget via platform event with durable outbox and retry"
+  },
+  "manifest": [
+    {
+      "type": "CustomField",
+      "name": "Account.Customer_Tier__c",
+      "status": "existing",
+      "action": "reuse",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "CustomField",
+      "name": "Account.CSM__c",
+      "status": "existing",
+      "action": "reuse",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "CustomField",
+      "name": "Case.Response_Due__c",
+      "status": "existing",
+      "action": "reuse",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "CustomField",
+      "name": "Case.Responded__c",
+      "status": "existing",
+      "action": "reuse",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "CustomField",
+      "name": "Support_Settings__c.Platinum_Response_Hours__c",
+      "status": "existing",
+      "action": "reuse",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "CustomField",
+      "name": "Support_Settings__c.Gold_Response_Hours__c",
+      "status": "existing",
+      "action": "reuse",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "CustomField",
+      "name": "Support_Settings__c.Default_Response_Hours__c",
+      "status": "existing",
+      "action": "reuse",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "CustomField",
+      "name": "Account.ERP_Sync_Needs_Review__c",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "CustomObject",
+      "name": "Tier_Sync_Log__c",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "CustomField",
+      "name": "Tier_Sync_Log__c.Account__c",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "CustomField",
+      "name": "Tier_Sync_Log__c.Old_Tier__c",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "CustomField",
+      "name": "Tier_Sync_Log__c.New_Tier__c",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "CustomField",
+      "name": "Tier_Sync_Log__c.Changed_By__c",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "CustomField",
+      "name": "Tier_Sync_Log__c.Changed_At__c",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "CustomField",
+      "name": "Tier_Sync_Log__c.Status__c",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "CustomField",
+      "name": "Tier_Sync_Log__c.Attempt_Count__c",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "CustomField",
+      "name": "Tier_Sync_Log__c.Next_Attempt_At__c",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "CustomField",
+      "name": "Tier_Sync_Log__c.Deadline_At__c",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "CustomField",
+      "name": "Tier_Sync_Log__c.Last_HTTP_Status__c",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "CustomField",
+      "name": "Tier_Sync_Log__c.Last_Response__c",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "CustomField",
+      "name": "Tier_Sync_Log__c.Correlation_Id__c",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "PlatformEvent",
+      "name": "ERP_Tier_Sync__e",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "CustomField",
+      "name": "ERP_Tier_Sync__e.Log_Id__c",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "CustomField",
+      "name": "ERP_Tier_Sync__e.Account_Id__c",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "Flow",
+      "name": "Account_After_Save_Tier_Change",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "Flow",
+      "name": "ERP_Tier_Sync_Event_Handler",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "ApexClass",
+      "name": "ErpTierSyncAction",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "ApexMethod",
+      "name": "ErpTierSyncAction.send",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "ApexClass",
+      "name": "ErpTierSyncRetryJob",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "ApexClass",
+      "name": "ErpTierSyncActionTest",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "ApexClass",
+      "name": "ErpTierSyncRetryJobTest",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "NamedCredential",
+      "name": "ERP_API",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "CustomMetadataType",
+      "name": "ERP_Sync_Config__mdt",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "CustomMetadataRecord",
+      "name": "ERP_Sync_Config__mdt.Default",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "PermissionSet",
+      "name": "ERP_Sync_Admin",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "PermissionSet",
+      "name": "Service_Lead",
+      "status": "existing",
+      "action": "modify",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "PermissionSet",
+      "name": "Service_Agent",
+      "status": "existing",
+      "action": "modify",
+      "verdict": "VERIFIED"
+    }
+  ],
+  "textRefs": [
+    {
+      "type": "CustomField",
+      "name": "Account.Customer_Tier__c",
+      "raw": "Account.Customer_Tier__c",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "CustomField",
+      "name": "Account.CSM__c",
+      "raw": "Account.CSM__c",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "CustomField",
+      "name": "Case.Response_Due__c",
+      "raw": "Case.Response_Due__c",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "CustomField",
+      "name": "Case.Responded__c",
+      "raw": "Case.Responded__c",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "CustomField",
+      "name": "Case.Escalation_Status__c",
+      "raw": "Case.Escalation_Status__c",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "CustomObject",
+      "name": "Support_Settings__c",
+      "raw": "Support_Settings__c",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "BareCustomName",
+      "name": "Platinum_Response_Hours__c",
+      "raw": "Platinum_Response_Hours__c",
+      "verdict": "VERIFIED",
+      "resolvedAs": {
+        "type": "CustomField",
+        "name": "Support_Settings__c.Platinum_Response_Hours__c"
+      }
+    },
+    {
+      "type": "BareCustomName",
+      "name": "Gold_Response_Hours__c",
+      "raw": "Gold_Response_Hours__c",
+      "verdict": "VERIFIED",
+      "resolvedAs": {
+        "type": "CustomField",
+        "name": "Support_Settings__c.Gold_Response_Hours__c"
+      }
+    },
+    {
+      "type": "BareCustomName",
+      "name": "Default_Response_Hours__c",
+      "raw": "Default_Response_Hours__c",
+      "verdict": "VERIFIED",
+      "resolvedAs": {
+        "type": "CustomField",
+        "name": "Support_Settings__c.Default_Response_Hours__c"
+      }
+    },
+    {
+      "type": "BareCustomName",
+      "name": "Response_Due__c",
+      "raw": "Response_Due__c",
+      "verdict": "VERIFIED",
+      "resolvedAs": {
+        "type": "CustomField",
+        "name": "Case.Response_Due__c"
+      }
+    },
+    {
+      "type": "PlatformEvent",
+      "name": "Ops_Alert__e",
+      "raw": "Ops_Alert__e",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexMethod",
+      "name": "OpsAlertCalloutAction.send",
+      "raw": "OpsAlertCalloutAction.send",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexClass",
+      "name": "OpsAlertCalloutAction",
+      "raw": "OpsAlertCalloutAction.send",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "BareCustomName",
+      "name": "Tier_Sync_Log__c",
+      "raw": "Tier_Sync_Log__c",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "PlatformEvent",
+      "name": "ERP_Tier_Sync__e",
+      "raw": "ERP_Tier_Sync__e",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "ApexClass",
+      "name": "ErpTierSyncAction",
+      "raw": "ErpTierSyncAction",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "ApexClass",
+      "name": "ErpTierSyncRetryJob",
+      "raw": "ErpTierSyncRetryJob",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "CustomMetadataType",
+      "name": "ERP_Sync_Config__mdt",
+      "raw": "ERP_Sync_Config__mdt",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "BareCustomName",
+      "name": "Deadline_At__c",
+      "raw": "Deadline_At__c",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "CustomField",
+      "name": "Account.ERP_Sync_Needs_Review__c",
+      "raw": "Account.ERP_Sync_Needs_Review__c",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "BareCustomName",
+      "name": "Correlation_Id__c",
+      "raw": "Correlation_Id__c",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "BareCustomName",
+      "name": "Status__c",
+      "raw": "Status__c",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "BareCustomName",
+      "name": "Next_Attempt_At__c",
+      "raw": "Next_Attempt_At__c",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "BareCustomName",
+      "name": "Changed_By__c",
+      "raw": "Changed_By__c",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "BareCustomName",
+      "name": "Changed_At__c",
+      "raw": "Changed_At__c",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "BareCustomName",
+      "name": "Customer_Tier__c",
+      "raw": "Customer_Tier__c",
+      "verdict": "VERIFIED",
+      "resolvedAs": {
+        "type": "CustomField",
+        "name": "Account.Customer_Tier__c"
+      }
+    },
+    {
+      "type": "BareCustomName",
+      "name": "Responded__c",
+      "raw": "Responded__c",
+      "verdict": "VERIFIED",
+      "resolvedAs": {
+        "type": "CustomField",
+        "name": "Case.Responded__c"
+      }
+    },
+    {
+      "type": "ApexClass",
+      "name": "OpsAlertCalloutActionTest",
+      "raw": "OpsAlertCalloutActionTest",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "CustomField",
+      "name": "ERP_Sync_Config__mdt.Batch_Size__c",
+      "raw": "ERP_Sync_Config__mdt.Batch_Size__c",
+      "verdict": "UNVERIFIED"
+    },
+    {
+      "type": "BareCustomName",
+      "name": "Max_Callouts_Per_Run__c",
+      "raw": "Max_Callouts_Per_Run__c",
+      "verdict": "UNVERIFIED"
+    },
+    {
+      "type": "BareCustomName",
+      "name": "Attempt_Count__c",
+      "raw": "Attempt_Count__c",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "ApexClass",
+      "name": "ErpTierSyncActionTest",
+      "raw": "ErpTierSyncActionTest",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "ApexClass",
+      "name": "ErpTierSyncRetryJobTest",
+      "raw": "ErpTierSyncRetryJobTest",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "NamedComponent",
+      "name": "Case_Before_Save_Set_Response_Due",
+      "raw": "Case_Before_Save_Set_Response_Due",
+      "verdict": "VERIFIED",
+      "resolvedAs": {
+        "type": "Flow",
+        "name": "Case_Before_Save_Set_Response_Due"
+      }
+    },
+    {
+      "type": "NamedComponent",
+      "name": "Case_Before_Save_Mark_Responded",
+      "raw": "Case_Before_Save_Mark_Responded",
+      "verdict": "VERIFIED",
+      "resolvedAs": {
+        "type": "Flow",
+        "name": "Case_Before_Save_Mark_Responded"
+      }
+    },
+    {
+      "type": "NamedComponent",
+      "name": "Case_After_Save_Escalation_Actions",
+      "raw": "Case_After_Save_Escalation_Actions",
+      "verdict": "VERIFIED",
+      "resolvedAs": {
+        "type": "Flow",
+        "name": "Case_After_Save_Escalation_Actions"
+      }
+    },
+    {
+      "type": "NamedComponent",
+      "name": "Case_Scheduled_Response_Check",
+      "raw": "Case_Scheduled_Response_Check",
+      "verdict": "VERIFIED",
+      "resolvedAs": {
+        "type": "Flow",
+        "name": "Case_Scheduled_Response_Check"
+      }
+    },
+    {
+      "type": "NamedComponent",
+      "name": "Ops_Alert_Event_Handler",
+      "raw": "Ops_Alert_Event_Handler",
+      "verdict": "VERIFIED",
+      "resolvedAs": {
+        "type": "Flow",
+        "name": "Ops_Alert_Event_Handler"
+      }
+    },
+    {
+      "type": "NamedComponent",
+      "name": "Ops_Alerts_API",
+      "raw": "Ops_Alerts_API",
+      "verdict": "VERIFIED",
+      "resolvedAs": {
+        "type": "NamedCredential",
+        "name": "Ops_Alerts_API"
+      }
+    },
+    {
+      "type": "NamedComponent",
+      "name": "Service_Agent",
+      "raw": "Service_Agent",
+      "verdict": "VERIFIED",
+      "resolvedAs": {
+        "type": "PermissionSet",
+        "name": "Service_Agent"
+      }
+    },
+    {
+      "type": "NamedComponent",
+      "name": "Service_Lead",
+      "raw": "Service_Lead",
+      "verdict": "VERIFIED",
+      "resolvedAs": {
+        "type": "PermissionSet",
+        "name": "Service_Lead"
+      }
+    },
+    {
+      "type": "NamedComponent",
+      "name": "Account_After_Save_Tier_Change",
+      "raw": "Account_After_Save_Tier_Change",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "NamedComponent",
+      "name": "ERP_Tier_Sync_Event_Handler",
+      "raw": "ERP_Tier_Sync_Event_Handler",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "NamedComponent",
+      "name": "ERP_Sync_Admin",
+      "raw": "ERP_Sync_Admin",
+      "verdict": "DECLARED_NEW"
+    }
+  ],
+  "erd": [
+    {
+      "entity": "Account",
+      "verdict": "VERIFIED",
+      "attributes": [
+        {
+          "name": "Customer_Tier__c",
+          "verdict": "VERIFIED"
+        },
+        {
+          "name": "CSM__c",
+          "verdict": "VERIFIED"
+        },
+        {
+          "name": "ERP_Sync_Needs_Review__c",
+          "verdict": "DECLARED_NEW"
+        }
+      ]
+    },
+    {
+      "entity": "Tier_Sync_Log__c",
+      "verdict": "DECLARED_NEW",
+      "attributes": [
+        {
+          "name": "Account__c",
+          "verdict": "DECLARED_NEW"
+        },
+        {
+          "name": "Old_Tier__c",
+          "verdict": "DECLARED_NEW"
+        },
+        {
+          "name": "New_Tier__c",
+          "verdict": "DECLARED_NEW"
+        },
+        {
+          "name": "Changed_By__c",
+          "verdict": "DECLARED_NEW"
+        },
+        {
+          "name": "Changed_At__c",
+          "verdict": "DECLARED_NEW"
+        },
+        {
+          "name": "Status__c",
+          "verdict": "DECLARED_NEW"
+        },
+        {
+          "name": "Attempt_Count__c",
+          "verdict": "DECLARED_NEW"
+        },
+        {
+          "name": "Next_Attempt_At__c",
+          "verdict": "DECLARED_NEW"
+        },
+        {
+          "name": "Deadline_At__c",
+          "verdict": "DECLARED_NEW"
+        },
+        {
+          "name": "Last_HTTP_Status__c",
+          "verdict": "DECLARED_NEW"
+        },
+        {
+          "name": "Last_Response__c",
+          "verdict": "DECLARED_NEW"
+        },
+        {
+          "name": "Correlation_Id__c",
+          "verdict": "DECLARED_NEW"
+        }
+      ]
+    },
+    {
+      "entity": "Case",
+      "verdict": "VERIFIED",
+      "attributes": [
+        {
+          "name": "Response_Due__c",
+          "verdict": "VERIFIED"
+        },
+        {
+          "name": "Responded__c",
+          "verdict": "VERIFIED"
+        },
+        {
+          "name": "Escalation_Status__c",
+          "verdict": "VERIFIED"
+        }
+      ]
+    },
+    {
+      "entity": "User",
+      "verdict": "VERIFIED",
+      "attributes": []
+    },
+    {
+      "entity": "ERP_Tier_Sync__e",
+      "verdict": "DECLARED_NEW",
+      "attributes": [
+        {
+          "name": "Log_Id__c",
+          "verdict": "DECLARED_NEW"
+        },
+        {
+          "name": "Account_Id__c",
+          "verdict": "DECLARED_NEW"
+        }
+      ]
+    },
+    {
+      "entity": "Support_Settings__c",
+      "verdict": "VERIFIED",
+      "attributes": [
+        {
+          "name": "Platinum_Response_Hours__c",
+          "verdict": "VERIFIED"
+        },
+        {
+          "name": "Gold_Response_Hours__c",
+          "verdict": "VERIFIED"
+        },
+        {
+          "name": "Default_Response_Hours__c",
+          "verdict": "VERIFIED"
+        }
+      ]
+    }
+  ],
+  "impact": {
+    "expected": 0,
+    "mentioned": 0,
+    "recall": null,
+    "items": []
+  },
+  "metrics": {
+    "manifestPresent": true,
+    "manifestComponents": 37,
+    "existingClaims": 9,
+    "verifiedExisting": 9,
+    "hallucinatedExisting": 0,
+    "unverifiableExisting": 0,
+    "hallucinationRate": 0,
+    "crossFixtureHallucinations": 0,
+    "newComponents": 28,
+    "newConflicts": 0,
+    "newPossibleDuplicates": 0,
+    "newOnUnknownParent": 0,
+    "textRefs": 44,
+    "textVerified": 24,
+    "textDeclaredNew": 18,
+    "textUnverified": 2,
+    "textUnverifiedRate": 0.045454545454545456,
+    "textUnverifiedFoundInOtherFixture": 0,
+    "erdItems": 29,
+    "erdUnverified": 0,
+    "missingSections": 0,
+    "hasErDiagram": true,
+    "impactExpected": 0,
+    "impactRecall": null
+  },
+  "flowVsApex": {
+    "baseline": {
+      "recommended": "apex",
+      "scores": {
+        "apex": 2,
+        "flow": 0
+      },
+      "reasons": [
+        "R1 no record automation on Account yet (no points)",
+        "R3 complex logic (+2 Apex)",
+        "R5 callout: async either way (no points)"
+      ]
+    },
+    "ai": "hybrid",
+    "aiRaw": "hybrid",
+    "agrees": false
+  }
+}

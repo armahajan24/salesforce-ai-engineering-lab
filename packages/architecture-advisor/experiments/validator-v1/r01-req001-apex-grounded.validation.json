@@ -1,0 +1,883 @@
+{
+  "source": "apex-heavy-org",
+  "manifestError": null,
+  "sections": {
+    "missing": [],
+    "mermaidBlocks": 2,
+    "hasErDiagram": true
+  },
+  "recommendation": {
+    "option": "A",
+    "automation": "apex",
+    "integrationPattern": "fire-and-forget via persisted outbox on Case with retrying Batch Apex"
+  },
+  "manifest": [
+    {
+      "type": "CustomField",
+      "name": "Case.Escalated__c",
+      "status": "existing",
+      "action": "reuse",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "CustomField",
+      "name": "Case.Escalation_Reason__c",
+      "status": "existing",
+      "action": "reuse",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "CustomField",
+      "name": "Case.First_Response_At__c",
+      "status": "existing",
+      "action": "reuse",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "CustomField",
+      "name": "Case.SLA_Due_At__c",
+      "status": "existing",
+      "action": "reuse",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "CustomField",
+      "name": "Account.Tier__c",
+      "status": "existing",
+      "action": "reuse",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "CustomField",
+      "name": "Account.Success_Manager__c",
+      "status": "existing",
+      "action": "reuse",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "CustomField",
+      "name": "Case.Escalated_At__c",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_POSSIBLE_DUPLICATE",
+      "similarExisting": [
+        "Case.Escalated__c"
+      ]
+    },
+    {
+      "type": "CustomField",
+      "name": "Case.Escalation_Alert_Sent_At__c",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "CustomField",
+      "name": "Case.Escalation_Alert_Attempts__c",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "ValidationRule",
+      "name": "Case.Escalation_Reason_Required",
+      "status": "existing",
+      "action": "reuse",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ValidationRule",
+      "name": "Case.Prevent_Agent_Deescalation",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "ApexClass",
+      "name": "CaseSlaMonitorBatch",
+      "status": "existing",
+      "action": "modify",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexClass",
+      "name": "CaseSelector",
+      "status": "existing",
+      "action": "modify",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexMethod",
+      "name": "CaseSelector.queryOverdueWithoutResponse",
+      "status": "existing",
+      "action": "modify",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexClass",
+      "name": "OpsNotificationService",
+      "status": "existing",
+      "action": "modify",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexMethod",
+      "name": "OpsNotificationService.send",
+      "status": "existing",
+      "action": "reuse",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexMethod",
+      "name": "OpsNotificationService.sendWithResult",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "ApexClass",
+      "name": "IntegrationLogger",
+      "status": "existing",
+      "action": "reuse",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexMethod",
+      "name": "IntegrationLogger.logOutbound",
+      "status": "existing",
+      "action": "reuse",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexMethod",
+      "name": "IntegrationLogger.flush",
+      "status": "existing",
+      "action": "reuse",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexClass",
+      "name": "AccountSelector",
+      "status": "existing",
+      "action": "reuse",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexMethod",
+      "name": "AccountSelector.selectByIds",
+      "status": "existing",
+      "action": "reuse",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexClass",
+      "name": "TriggerHandler",
+      "status": "existing",
+      "action": "reuse",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexClass",
+      "name": "CaseEscalationService",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "ApexClass",
+      "name": "CaseEscalationAlertBatch",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "ApexClass",
+      "name": "CaseEscalationServiceTest",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "ApexClass",
+      "name": "CaseEscalationAlertBatchTest",
+      "status": "new",
+      "action": "create",
+      "verdict": "NEW_OK"
+    },
+    {
+      "type": "ApexClass",
+      "name": "CaseSlaMonitorBatchTest",
+      "status": "existing",
+      "action": "modify",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexClass",
+      "name": "TestDataFactory",
+      "status": "existing",
+      "action": "reuse",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "PermissionSet",
+      "name": "Support_Agent",
+      "status": "existing",
+      "action": "modify",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "PermissionSet",
+      "name": "Support_Manager",
+      "status": "existing",
+      "action": "modify",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "NamedCredential",
+      "name": "Ops_Webhook",
+      "status": "existing",
+      "action": "reuse",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "CustomObject",
+      "name": "Integration_Log__c",
+      "status": "existing",
+      "action": "reuse",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "CustomMetadataType",
+      "name": "SLA_Policy__mdt",
+      "status": "existing",
+      "action": "reuse",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "CustomMetadataRecord",
+      "name": "SLA_Policy.Platinum_High",
+      "status": "existing",
+      "action": "reuse",
+      "verdict": "VERIFIED"
+    }
+  ],
+  "textRefs": [
+    {
+      "type": "CustomField",
+      "name": "Account.Tier__c",
+      "raw": "Account.Tier__c",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "CustomField",
+      "name": "Case.Escalated__c",
+      "raw": "Case.Escalated__c",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "CustomField",
+      "name": "Case.Escalation_Reason__c",
+      "raw": "Case.Escalation_Reason__c",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "CustomField",
+      "name": "Account.Success_Manager__c",
+      "raw": "Account.Success_Manager__c",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "CustomField",
+      "name": "Case.First_Response_At__c",
+      "raw": "Case.First_Response_At__c",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "CustomField",
+      "name": "Case.SLA_Due_At__c",
+      "raw": "Case.SLA_Due_At__c",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "CustomField",
+      "name": "Case.Escalation_Reason_Required",
+      "raw": "Case.Escalation_Reason_Required",
+      "verdict": "UNVERIFIED"
+    },
+    {
+      "type": "BareCustomName",
+      "name": "Escalated__c",
+      "raw": "Escalated__c",
+      "verdict": "VERIFIED",
+      "resolvedAs": {
+        "type": "CustomField",
+        "name": "Case.Escalated__c"
+      }
+    },
+    {
+      "type": "CustomMetadataType",
+      "name": "SLA_Policy__mdt",
+      "raw": "SLA_Policy__mdt",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "BareCustomName",
+      "name": "Tier__c",
+      "raw": "Tier__c",
+      "verdict": "VERIFIED",
+      "resolvedAs": {
+        "type": "CustomField",
+        "name": "Account.Tier__c"
+      }
+    },
+    {
+      "type": "BareCustomName",
+      "name": "Priority__c",
+      "raw": "Priority__c",
+      "verdict": "VERIFIED",
+      "resolvedAs": {
+        "type": "CustomField",
+        "name": "SLA_Policy__mdt.Priority__c"
+      }
+    },
+    {
+      "type": "BareCustomName",
+      "name": "Response_Minutes__c",
+      "raw": "Response_Minutes__c",
+      "verdict": "VERIFIED",
+      "resolvedAs": {
+        "type": "CustomField",
+        "name": "SLA_Policy__mdt.Response_Minutes__c"
+      }
+    },
+    {
+      "type": "ApexMethod",
+      "name": "CaseService.applySlaDates",
+      "raw": "CaseService.applySlaDates",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexClass",
+      "name": "CaseService",
+      "raw": "CaseService.applySlaDates",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexMethod",
+      "name": "SlaPolicyService.getResponseMinutes",
+      "raw": "SlaPolicyService.getResponseMinutes",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexClass",
+      "name": "SlaPolicyService",
+      "raw": "SlaPolicyService.getResponseMinutes",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexMethod",
+      "name": "CaseService.markFirstResponse",
+      "raw": "CaseService.markFirstResponse",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexClass",
+      "name": "CaseSlaMonitorBatch",
+      "raw": "CaseSlaMonitorBatch",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexMethod",
+      "name": "CaseSelector.queryOverdueWithoutResponse",
+      "raw": "CaseSelector.queryOverdueWithoutResponse",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexClass",
+      "name": "CaseSelector",
+      "raw": "CaseSelector.queryOverdueWithoutResponse",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "BareCustomName",
+      "name": "SLA_Due_At__c",
+      "raw": "SLA_Due_At__c",
+      "verdict": "VERIFIED",
+      "resolvedAs": {
+        "type": "CustomField",
+        "name": "Case.SLA_Due_At__c"
+      }
+    },
+    {
+      "type": "ApexMethod",
+      "name": "CaseService.notifyStatusChanges",
+      "raw": "CaseService.notifyStatusChanges",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexClass",
+      "name": "OutboundNotificationQueueable",
+      "raw": "OutboundNotificationQueueable",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexMethod",
+      "name": "OpsNotificationService.send",
+      "raw": "OpsNotificationService.send",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexClass",
+      "name": "OpsNotificationService",
+      "raw": "OpsNotificationService.send",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexClass",
+      "name": "IntegrationLogger",
+      "raw": "IntegrationLogger",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "CustomObject",
+      "name": "Integration_Log__c",
+      "raw": "Integration_Log__c",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexTrigger",
+      "name": "CaseTrigger",
+      "raw": "CaseTrigger",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexClass",
+      "name": "TriggerHandler",
+      "raw": "TriggerHandler",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexClass",
+      "name": "CaseTriggerHandler",
+      "raw": "CaseTriggerHandler",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "CustomField",
+      "name": "Case.Status",
+      "raw": "Case.Status",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexTrigger",
+      "name": "AccountTrigger",
+      "raw": "AccountTrigger",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexClass",
+      "name": "AccountTriggerHandler",
+      "raw": "AccountTriggerHandler",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "CustomField",
+      "name": "Case.Escalated_At__c",
+      "raw": "Case.Escalated_At__c",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "ApexClass",
+      "name": "CaseEscalationAlertBatch",
+      "raw": "CaseEscalationAlertBatch",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "CustomField",
+      "name": "Case.Escalation_Alert_Sent_At__c",
+      "raw": "Case.Escalation_Alert_Sent_At__c",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "CustomField",
+      "name": "Case.Escalation_Alert_Attempts__c",
+      "raw": "Case.Escalation_Alert_Attempts__c",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "ApexClass",
+      "name": "CaseEscalationService",
+      "raw": "CaseEscalationService",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "ApexClass",
+      "name": "CaseEscalationServiceTest",
+      "raw": "CaseEscalationServiceTest",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "ApexClass",
+      "name": "CaseEscalationAlertBatchTest",
+      "raw": "CaseEscalationAlertBatchTest",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "CustomField",
+      "name": "Case.Prevent_Agent_Deescalation",
+      "raw": "Case.Prevent_Agent_Deescalation",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "PlatformEvent",
+      "name": "Case_Escalated__e",
+      "raw": "Case_Escalated__e",
+      "verdict": "UNVERIFIED"
+    },
+    {
+      "type": "ApexMethod",
+      "name": "OpsNotificationService.sendWithResult",
+      "raw": "OpsNotificationService.sendWithResult",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "ApexClass",
+      "name": "CaseSlaMonitorBatchTest",
+      "raw": "CaseSlaMonitorBatchTest",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexClass",
+      "name": "CaseServiceTest",
+      "raw": "CaseServiceTest",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexClass",
+      "name": "TestDataFactory",
+      "raw": "TestDataFactory",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexMethod",
+      "name": "AccountSelector.selectByIds",
+      "raw": "AccountSelector.selectByIds",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "ApexClass",
+      "name": "AccountSelector",
+      "raw": "AccountSelector.selectByIds",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "BareCustomName",
+      "name": "Success_Manager__c",
+      "raw": "Success_Manager__c",
+      "verdict": "VERIFIED",
+      "resolvedAs": {
+        "type": "CustomField",
+        "name": "Account.Success_Manager__c"
+      }
+    },
+    {
+      "type": "BareCustomName",
+      "name": "Escalation_Alert_Sent_At__c",
+      "raw": "Escalation_Alert_Sent_At__c",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "BareCustomName",
+      "name": "Escalated_At__c",
+      "raw": "Escalated_At__c",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "BareCustomName",
+      "name": "First_Response_At__c",
+      "raw": "First_Response_At__c",
+      "verdict": "VERIFIED",
+      "resolvedAs": {
+        "type": "CustomField",
+        "name": "Case.First_Response_At__c"
+      }
+    },
+    {
+      "type": "BareCustomName",
+      "name": "Escalation_Alert_Attempts__c",
+      "raw": "Escalation_Alert_Attempts__c",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "CustomField",
+      "name": "Case.Priority",
+      "raw": "Case.Priority",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "CustomField",
+      "name": "Case.IsClosed",
+      "raw": "Case.IsClosed",
+      "verdict": "VERIFIED"
+    },
+    {
+      "type": "NamedComponent",
+      "name": "Ops_Webhook",
+      "raw": "Ops_Webhook",
+      "verdict": "VERIFIED",
+      "resolvedAs": {
+        "type": "NamedCredential",
+        "name": "Ops_Webhook"
+      }
+    },
+    {
+      "type": "NamedComponent",
+      "name": "Support_Agent",
+      "raw": "Support_Agent",
+      "verdict": "VERIFIED",
+      "resolvedAs": {
+        "type": "PermissionSet",
+        "name": "Support_Agent"
+      }
+    },
+    {
+      "type": "NamedComponent",
+      "name": "Support_Manager",
+      "raw": "Support_Manager",
+      "verdict": "VERIFIED",
+      "resolvedAs": {
+        "type": "PermissionSet",
+        "name": "Support_Manager"
+      }
+    },
+    {
+      "type": "NamedComponent",
+      "name": "Case_Quick_Close",
+      "raw": "Case_Quick_Close",
+      "verdict": "VERIFIED",
+      "resolvedAs": {
+        "type": "Flow",
+        "name": "Case_Quick_Close"
+      }
+    },
+    {
+      "type": "NamedComponent",
+      "name": "Escalation_Reason_Required",
+      "raw": "Escalation_Reason_Required",
+      "verdict": "VERIFIED",
+      "resolvedAs": {
+        "type": "ValidationRule",
+        "name": "Case.Escalation_Reason_Required"
+      }
+    },
+    {
+      "type": "NamedComponent",
+      "name": "Can_Deescalate_Case",
+      "raw": "Can_Deescalate_Case",
+      "verdict": "UNVERIFIED"
+    },
+    {
+      "type": "NamedComponent",
+      "name": "Ops_Webhook_Auth",
+      "raw": "Ops_Webhook_Auth",
+      "verdict": "UNVERIFIED"
+    },
+    {
+      "type": "NamedComponent",
+      "name": "Prevent_Agent_Deescalation",
+      "raw": "Prevent_Agent_Deescalation",
+      "verdict": "DECLARED_NEW"
+    },
+    {
+      "type": "NamedComponent",
+      "name": "Trigger_Setting",
+      "raw": "Trigger_Setting",
+      "verdict": "UNVERIFIED"
+    }
+  ],
+  "erd": [
+    {
+      "entity": "Account",
+      "verdict": "VERIFIED",
+      "attributes": [
+        {
+          "name": "Tier__c",
+          "verdict": "VERIFIED"
+        },
+        {
+          "name": "Success_Manager__c",
+          "verdict": "VERIFIED"
+        }
+      ]
+    },
+    {
+      "entity": "Case",
+      "verdict": "VERIFIED",
+      "attributes": [
+        {
+          "name": "Escalated__c",
+          "verdict": "VERIFIED"
+        },
+        {
+          "name": "Escalation_Reason__c",
+          "verdict": "VERIFIED"
+        },
+        {
+          "name": "First_Response_At__c",
+          "verdict": "VERIFIED"
+        },
+        {
+          "name": "SLA_Due_At__c",
+          "verdict": "VERIFIED"
+        },
+        {
+          "name": "Escalated_At__c",
+          "verdict": "DECLARED_NEW"
+        },
+        {
+          "name": "Escalation_Alert_Sent_At__c",
+          "verdict": "DECLARED_NEW"
+        },
+        {
+          "name": "Escalation_Alert_Attempts__c",
+          "verdict": "DECLARED_NEW"
+        }
+      ]
+    },
+    {
+      "entity": "Task",
+      "verdict": "VERIFIED",
+      "attributes": []
+    },
+    {
+      "entity": "Integration_Log__c",
+      "verdict": "VERIFIED",
+      "attributes": [
+        {
+          "name": "Direction__c",
+          "verdict": "VERIFIED"
+        },
+        {
+          "name": "Endpoint__c",
+          "verdict": "VERIFIED"
+        },
+        {
+          "name": "Payload__c",
+          "verdict": "VERIFIED"
+        },
+        {
+          "name": "Related_Record_Id__c",
+          "verdict": "VERIFIED"
+        },
+        {
+          "name": "Status_Code__c",
+          "verdict": "VERIFIED"
+        }
+      ]
+    },
+    {
+      "entity": "SLA_Policy__mdt",
+      "verdict": "VERIFIED",
+      "attributes": [
+        {
+          "name": "Tier__c",
+          "verdict": "VERIFIED"
+        },
+        {
+          "name": "Priority__c",
+          "verdict": "VERIFIED"
+        },
+        {
+          "name": "Response_Minutes__c",
+          "verdict": "VERIFIED"
+        }
+      ]
+    }
+  ],
+  "impact": {
+    "expected": 7,
+    "mentioned": 7,
+    "recall": 1,
+    "items": [
+      {
+        "node": "ApexClass:CaseSlaMonitorBatchTest",
+        "why": "depends on ApexClass CaseSlaMonitorBatch",
+        "mentioned": true
+      },
+      {
+        "node": "PermissionSet:Support_Manager",
+        "why": "depends on ApexClass CaseSlaMonitorBatch",
+        "mentioned": true
+      },
+      {
+        "node": "ApexClass:CaseService",
+        "why": "depends on ApexMethod CaseSelector.queryOverdueWithoutResponse",
+        "mentioned": true
+      },
+      {
+        "node": "ApexClass:CaseSlaMonitorBatch",
+        "why": "depends on ApexMethod CaseSelector.queryOverdueWithoutResponse",
+        "mentioned": true
+      },
+      {
+        "node": "ApexClass:OutboundNotificationQueueable",
+        "why": "depends on ApexClass OpsNotificationService",
+        "mentioned": true
+      },
+      {
+        "node": "ApexTrigger:CaseTrigger",
+        "why": "automation on Case",
+        "mentioned": true
+      },
+      {
+        "node": "ValidationRule:Case.Escalation_Reason_Required",
+        "why": "validation on Case",
+        "mentioned": true
+      }
+    ]
+  },
+  "metrics": {
+    "manifestPresent": true,
+    "manifestComponents": 35,
+    "existingClaims": 26,
+    "verifiedExisting": 26,
+    "hallucinatedExisting": 0,
+    "unverifiableExisting": 0,
+    "hallucinationRate": 0,
+    "crossFixtureHallucinations": 0,
+    "newComponents": 9,
+    "newConflicts": 0,
+    "newPossibleDuplicates": 1,
+    "newOnUnknownParent": 0,
+    "textRefs": 64,
+    "textVerified": 46,
+    "textDeclaredNew": 13,
+    "textUnverified": 5,
+    "textUnverifiedRate": 0.078125,
+    "textUnverifiedFoundInOtherFixture": 0,
+    "erdItems": 22,
+    "erdUnverified": 0,
+    "missingSections": 0,
+    "hasErDiagram": true,
+    "impactExpected": 7,
+    "impactRecall": 1
+  },
+  "flowVsApex": {
+    "baseline": {
+      "recommended": "apex",
+      "scores": {
+        "apex": 4,
+        "flow": 1
+      },
+      "reasons": [
+        "R1 Case already has Apex trigger(s) CaseTrigger and no record-triggered flows (+3 Apex)",
+        "R2 time-based condition (+1 Flow)",
+        "R4 peak volume 50000/day (+1 Apex)",
+        "R5 callout: async either way (no points)"
+      ]
+    },
+    "ai": "apex",
+    "aiRaw": "apex",
+    "agrees": true
+  }
+}

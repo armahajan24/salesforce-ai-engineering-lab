@@ -1,0 +1,17 @@
+{
+  "name": "salesforce-ai-architecture-advisor",
+  "version": "0.1.0",
+  "description": "Claude Code architecture assistant for Salesforce with read-only metadata discovery and a deterministic hallucination validator.",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "discover": "node scripts/discover.mjs",
+    "validate": "node scripts/validate-design.mjs",
+    "advise": "node scripts/advise.mjs",
+    "summarize": "node scripts/summarize-runs.mjs",
+    "compare": "node scripts/compare-fixtures.mjs"
+  }
+}
