@@ -1,0 +1,13 @@
+Hal_Synthetic_Key__c,Account.Hal_Synthetic_Key__c,CloseDate,Name,StageName,Amount
+HAL-OPP-01,HAL-ACC-01,2027-01-22,Halcyon - Fleet Telematics Renewal,Negotiation/Review,180000
+HAL-OPP-02,HAL-ACC-01,2027-03-08,Halcyon - Driver App Expansion,Qualification,64000
+HAL-OPP-03,HAL-ACC-02,2027-01-13,Brightwater - Patient Portal,Proposal/Price Quote,95000
+HAL-OPP-04,HAL-ACC-03,2026-12-11,Copperleaf - POS Support Upgrade,Closed Won,240000
+HAL-OPP-05,HAL-ACC-03,2027-02-21,Copperleaf - Loyalty Analytics,Needs Analysis,120000
+HAL-OPP-06,HAL-ACC-04,2027-02-06,Northbeam - Premier Support,Value Proposition,38000
+HAL-OPP-07,HAL-ACC-05,2027-03-23,Stonegate - Field Service Rollout,Id. Decision Makers,410000
+HAL-OPP-08,HAL-ACC-06,2027-04-22,Larkspur - Student Services Pilot,Prospecting,27000
+HAL-OPP-09,HAL-ACC-07,2026-11-23,Meridian - Distributor Portal,Closed Lost,150000
+HAL-OPP-10,HAL-ACC-07,2027-02-11,Meridian - Order Management,Perception Analysis,88000
+HAL-OPP-11,HAL-ACC-08,2027-01-06,Ashford - Warranty Claims,Proposal/Price Quote,132000
+HAL-OPP-12,HAL-ACC-08,2027-03-13,Ashford - Spare Parts eCommerce,Qualification,76000

@@ -1,6 +1,6 @@
 # Post 7: A headless React app for Salesforce + Claude
 
-Evidence: `evals/results/uc8-web-app.json` (flows, timings, security checks), `app/src/server/index.ts`, `web/`, `docs/ai-experiment-log.md` (F19)
+Evidence: `evals/results/uc8-web-app.json` (flows, timings, security checks), `app/src/server/index.ts`, `apps/demo-portal/`, `docs/ai-experiment-log.md` (F19)
 
 ---
 

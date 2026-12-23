@@ -15,17 +15,24 @@ import { fileURLToPath } from 'node:url';
 import { ProposalStateError } from '../proposals/store.js';
 import { runClaudeCode } from '../runtime/claudeCode.js';
 import { runModelsApi, runPromptBuilderAgent } from '../runtime/modelsApi.js';
+import { DOMAINS } from '../salesforce/schema.js';
 import { createContext, createExecutor } from '../tools/context.js';
 
 const PORT = Number(process.env.HAL_WEB_PORT ?? 5174);
 const RUNTIME = process.env.HAL_RUNTIME ?? 'prompt-builder';
 const ctx = createContext({ channel: 'headless-web-app' });
 const executor = createExecutor(ctx);
+const LOCAL_HOSTS = new Set(['127.0.0.1', 'localhost']);
 const app = express();
 app.disable('x-powered-by');
 app.use(express.json({ limit: '32kb' }));
 
 app.use((req: Request, res: Response, next: NextFunction) => {
+  // DNS rebinding: a foreign page that resolves its own name to 127.0.0.1 still sends that name as Host.
+  if (!LOCAL_HOSTS.has((req.get('host') ?? '').replace(/:\d+$/, ''))) {
+    res.status(403).json({ error: 'FORBIDDEN', message: 'Unexpected host.' });
+    return;
+  }
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'no-referrer');
   res.setHeader('Content-Security-Policy', "default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; frame-ancestors 'none'");
@@ -116,7 +123,7 @@ app.post('/api/proposals/:id/reject', (req: Request, res: Response) => {
 });
 
 app.get('/api/audit', (_req: Request, res: Response) => res.json(ctx.store.readAudit(50)));
-app.get('/api/health', (_req: Request, res: Response) => res.json({ ok: true, runtime: RUNTIME }));
+app.get('/api/health', (_req: Request, res: Response) => res.json({ ok: true, runtime: RUNTIME, domains: [...DOMAINS] }));
 
 const webDist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..', '..', '..', 'apps', 'demo-portal', 'dist');
 if (existsSync(webDist)) {

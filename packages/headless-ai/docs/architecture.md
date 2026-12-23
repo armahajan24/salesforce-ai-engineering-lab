@@ -22,7 +22,7 @@ This page describes what is in the repo and how a request moves through it. Stat
 | Claude Code runtime | `app/src/runtime/claudeCode.ts` | `claude -p` with only the lab MCP server, no built-in tools, no user settings. | **Not verified** (F16) |
 | Agent API client | `app/src/agentforce/agentApi.ts` | One session per question: start, message, end. | API verified; grounding 0/6 (F17) |
 | Web backend (UC8) | `app/src/server/index.ts` | Local Express server on 127.0.0.1 for the React app. Holds the Salesforce session, runs the agent over the same registry, exposes approve/reject to the human. | Verified once per flow (`evals/results/uc8-web-app.json`) |
-| React app (UC8) | `web/` | React + TypeScript chat and approval UI. Talks only to the local backend. | Verified once per flow (same file) |
+| React app (UC8) | `apps/demo-portal/` | React + TypeScript chat and approval UI. Talks only to the local backend. | Verified once per flow (same file) |
 | Apex | `force-app/main/default/classes/` | `HalCloseCaseAction` (global invocable) -> `HalCaseResolutionService` (business rules, USER_MODE reads, idempotency, audit). `HalEscalationTaskAction` (authorize in user mode, narrow system-mode insert). | Verified (13 tests, live checks) |
 | Flow | `force-app/main/default/flows/Hal_Escalate_Case.flow-meta.xml` | Autolaunched flow: validate, set Status=Escalated and Priority=High, create review task via Apex. No fault connectors on write steps. | Verified (UC3) |
 | Audit object | `Hal_Action_Audit__c` | One row per action. `Idempotency_Key__c` is unique and required. | Verified |
@@ -37,7 +37,7 @@ flowchart TB
     subgraph Client["Clients"]
         CLI["ask.ts / run-evals.ts"]
         MCPC["Any MCP client<br/>(Claude Code: not verified)"]
-        WEB["React app web/ (UC8)"]
+        WEB["React app apps/demo-portal (UC8)"]
         SRV["Local backend<br/>app/src/server/index.ts<br/>127.0.0.1, holds SF session"]
     end
 
@@ -173,7 +173,7 @@ Verified by live checks UC7a, UC7b, SEC-DUP, SEC-STALE, UC3, UC4, UC4b (`evals/r
 
 ## UC8 web app
 
-The React + TypeScript app in `web/` talks only to the local Express backend in `app/src/server/index.ts`. The backend binds to 127.0.0.1 (port 5174 by default) and serves the built UI from `web/dist`.
+The React + TypeScript app in `apps/demo-portal/` talks only to the local Express backend in `app/src/server/index.ts`. The backend binds to 127.0.0.1 (port 5174 by default) and serves the built UI from `web/dist`.
 
 - **The backend holds the Salesforce session.** It uses the integration user's sf CLI session, like every other client here. The browser gets answers, tool traces and proposals, never a token.
 - **Same tools, same rules.** Chat runs the agent loop (Prompt Builder by default) over the same tool registry as the MCP server and the evals.

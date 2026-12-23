@@ -1,0 +1,186 @@
+{
+  "flagship": "service-request-management",
+  "startedAt": "2026-12-23T18:51:12.404Z",
+  "totalMs": 20517,
+  "org": false,
+  "passed": 9,
+  "failed": 0,
+  "skipped": 3,
+  "steps": [
+    {
+      "n": 1,
+      "name": "Requirement is structured and testable",
+      "module": "architecture-advisor",
+      "status": "passed",
+      "ms": 0,
+      "evidence": {
+        "id": "REQ-101",
+        "acceptanceCriteria": 10
+      }
+    },
+    {
+      "n": 2,
+      "name": "Existing metadata discovered",
+      "module": "architecture-advisor",
+      "status": "passed",
+      "ms": 14,
+      "evidence": {
+        "customObjects": 1,
+        "standardObjects": 30,
+        "customFields": 17,
+        "apexClasses": 6,
+        "apexTriggers": 0,
+        "flows": 1,
+        "permissionSets": 3,
+        "namedCredentials": 0,
+        "customMetadataRecords": 0
+      }
+    },
+    {
+      "n": 3,
+      "name": "Design invents nothing and is complete",
+      "module": "architecture-advisor",
+      "status": "passed",
+      "ms": 39,
+      "evidence": {
+        "ok": true,
+        "problems": [],
+        "existingClaims": 6,
+        "inventedComponents": 0,
+        "designedAndBuilt": 23,
+        "acceptanceCriteria": 10
+      }
+    },
+    {
+      "n": 4,
+      "name": "Implementation passes preflight",
+      "module": "engineering-toolkit",
+      "status": "passed",
+      "ms": 17,
+      "note": "The code was written by Claude Code in an interactive session, not by this script.",
+      "evidence": {
+        "built": {
+          "customObjects": 1,
+          "standardObjects": 30,
+          "customFields": 9,
+          "apexClasses": 7,
+          "apexTriggers": 0,
+          "flows": 1,
+          "permissionSets": 3,
+          "namedCredentials": 0,
+          "customMetadataRecords": 0
+        },
+        "blocking": []
+      }
+    },
+    {
+      "n": 5,
+      "name": "Static analysis has no high or critical finding",
+      "module": "engineering-toolkit",
+      "status": "passed",
+      "ms": 13,
+      "evidence": {
+        "files": 12,
+        "findings": [
+          {
+            "rule": "perm-object-modify-all",
+            "severity": "MEDIUM",
+            "file": "SRM_Demo_Data.permissionset-meta.xml"
+          },
+          {
+            "rule": "perm-object-modify-all",
+            "severity": "MEDIUM",
+            "file": "SRM_Demo_Data.permissionset-meta.xml"
+          },
+          {
+            "rule": "perm-object-delete",
+            "severity": "LOW",
+            "file": "SRM_Demo_Data.permissionset-meta.xml"
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "name": "Component and tool tests pass",
+      "module": "testing-framework",
+      "status": "passed",
+      "ms": 13538,
+      "evidence": {
+        "jestPassed": 4,
+        "vitestPassed": 11
+      }
+    },
+    {
+      "n": 7,
+      "name": "Seeded defects are caught by the layer that should catch them",
+      "module": "testing-framework",
+      "status": "passed",
+      "ms": 6792,
+      "evidence": {
+        "thisRun": "6/10 by static, jest",
+        "unexpectedMisses": [],
+        "recordedWithApexLayer": "10/10"
+      }
+    },
+    {
+      "n": 8,
+      "name": "Security and impact reviewed",
+      "module": "engineering-toolkit + architecture-advisor",
+      "status": "passed",
+      "ms": 86,
+      "evidence": {
+        "aiObjectPermissions": [
+          "edit",
+          "read"
+        ],
+        "impact": [
+          {
+            "target": "SRM_Service_Request__c.Priority__c",
+            "risk": "HIGH",
+            "dependents": 7,
+            "confirmedByBothMethods": 5
+          },
+          {
+            "target": "SRM_Service_Request__c.Status__c",
+            "risk": "HIGH",
+            "dependents": 11,
+            "confirmedByBothMethods": 8
+          }
+        ]
+      }
+    },
+    {
+      "n": 9,
+      "name": "Check-only validation and Apex tests in the dev org",
+      "module": "engineering-toolkit",
+      "status": "skipped",
+      "reason": "needs --org"
+    },
+    {
+      "n": 10,
+      "name": "Pull request description prepared",
+      "module": "repository",
+      "status": "passed",
+      "ms": 5,
+      "evidence": {
+        "file": "results/flagship/PULL_REQUEST-offline.md",
+        "opened": false
+      }
+    },
+    {
+      "n": 11,
+      "name": "Exposed over MCP and used through the headless app",
+      "module": "headless-ai",
+      "status": "skipped",
+      "reason": "needs --org"
+    },
+    {
+      "n": 13,
+      "name": "Human confirmation before every write",
+      "module": "headless-ai",
+      "status": "skipped",
+      "reason": "needs --org"
+    }
+  ]
+}

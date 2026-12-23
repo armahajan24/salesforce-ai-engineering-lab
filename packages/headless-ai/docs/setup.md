@@ -150,8 +150,8 @@ npx tsx scripts/ask.ts "Which high-priority cases are still open?"
 ## 8. UC8 web app
 
 ```bash
-cd web && npm install && npm run build    # builds web/dist
-cd ../app && npm run server               # local backend on 127.0.0.1:5174
+npm run build --workspace apps/demo-portal    # from the lab root; builds apps/demo-portal/dist
+cd packages/headless-ai/app && npm run server               # local backend on 127.0.0.1:5174
 ```
 
 Then open http://127.0.0.1:5174. The backend serves the built UI and holds the Salesforce session of `HalIntegration`; the browser never gets a token. To approve a proposal, tick "I reviewed this change" first. Only state-changing requests from the UI carry the required `X-HAL-Client` header.
@@ -189,4 +189,4 @@ Run the client from `app/`. The Claude Code headless path was **not verified** i
 | `claude -p` refuses to start | Running inside another Claude Code session | F16 |
 | HTTP 401 "Invalid token" part-way through a long run | Cached session expired; fixed by 401 -> refresh -> retry in the direct-fetch clients | F18 |
 | "Could not reach Salesforce (UNABLE_TO_VERIFY_LEAF_SIGNATURE)" | TLS interception on the local machine; set `NODE_EXTRA_CA_CERTS` | F19 |
-| Blank web app page after the first answer | Old build with the `useEffect` bug; rebuild `web/` | F19 |
+| Blank web app page after the first answer | Old build with the `useEffect` bug; rebuild `apps/demo-portal/` | F19 |

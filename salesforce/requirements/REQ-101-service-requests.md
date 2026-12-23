@@ -27,7 +27,7 @@ person decides every one of them.
 | AC-2 | Changing the priority recalculates the due date; other edits keep it | `SrmRequestIntakeFlowTest.recalculatesOnlyWhenPriorityChanges` |
 | AC-3 | Resolving needs an explanation of 20 to 2,000 characters, whatever the entry point | `SrmResolutionServiceTest.enforcesResolutionLengthAtTheBoundary`, `SrmResolutionServiceTest.validationRuleBlocksResolvingWithoutAnExplanation` |
 | AC-4 | 200 requests can be resolved in one transaction | `SrmResolutionServiceTest.resolvesTwoHundredRequestsInOneCall` |
-| AC-5 | Replaying an approval changes nothing; every first attempt is audited | `SrmResolutionServiceTest.replayingAnApprovalChangesNothing`, `SrmResolutionServiceTest.rejectsAnAlreadyResolvedRequestAndAuditsTheAttempt` |
+| AC-5 | Replaying an approval changes nothing; every first attempt is audited | `SrmResolutionServiceTest.replayingAnApprovalChangesNothing`, `SrmResolutionServiceTest.rejectsAnAlreadyResolvedRequestAndAuditsTheAttempt`, `SrmResolutionServiceTest.rollsBackWhenTheAuditRecordCannotBeWritten` |
 | AC-6 | Users see only requests shared with them, and only fields they may read | `SrmRequestControllerTest.respectsRecordSharing`, `SrmRequestControllerTest.respectsObjectAccess` |
 | AC-7 | The AI never sees Personnel requests | `SrmResolutionServiceTest.hidesRequestsTheCallerCannotSee` |
 | AC-8 | The queue shows open requests, most urgent first, flags overdue ones, and has empty and error states | `SrmRequestControllerTest.returnsOpenRequestsMostUrgentFirst`, `srmRequestQueue.test.js` |

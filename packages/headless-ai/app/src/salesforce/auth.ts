@@ -1,4 +1,7 @@
 import { execFile } from 'node:child_process';
+import { existsSync, readFileSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import { SalesforceError } from './errors.js';
 
@@ -46,6 +49,19 @@ export async function runSf(args: string[]): Promise<unknown> {
   }
 }
 
+/** The nearest `.sfai.json` lists the orgs this repository may use. Without one (package used alone) nothing is restricted here. */
+export function assertAliasAllowed(alias: string, startDir = path.dirname(fileURLToPath(import.meta.url))): void {
+  for (let dir = startDir; ; dir = path.dirname(dir)) {
+    const file = path.join(dir, '.sfai.json');
+    if (existsSync(file)) {
+      const allowed = (JSON.parse(readFileSync(file, 'utf8')) as { allowedOrgs?: string[] }).allowedOrgs ?? [];
+      if (!allowed.some((o) => o.toLowerCase() === alias.toLowerCase())) throw new SalesforceError('POLICY', `Org alias ${alias} is not in allowedOrgs of .sfai.json.`);
+      return;
+    }
+    if (path.dirname(dir) === dir) return;
+  }
+}
+
 /**
  * Development auth: reuse an org the developer already authorized with the sf CLI
  * (`sf org login jwt` for the integration user). The CLI owns the private key and the
@@ -59,6 +75,7 @@ export class SfCliAuthProvider implements AuthProvider {
 
   constructor(private readonly alias: string) {
     if (!ALIAS_PATTERN.test(alias)) throw new SalesforceError('POLICY', `Invalid org alias: ${alias}`);
+    assertAliasAllowed(alias);
   }
 
   describe(): string {

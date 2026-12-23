@@ -2,6 +2,8 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const { PLUGIN, FIXTURES } = require('../helpers');
 const { analyzeImpact } = require(path.join(PLUGIN, 'lib', 'impact'));
@@ -56,4 +58,22 @@ test('preflight finds missing meta.xml, untested classes, old API, and computes 
 test('preflight on a non-SFDX folder is CRITICAL', () => {
   const r = preflight(path.join(FIXTURES, 'apex'));
   assert.equal(r.findings[0].rule, 'no-sfdx-project');
+});
+
+test('preflight accepts a class that is tested through its caller, and says so', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'preflight-'));
+  const dir = path.join(root, 'force-app');
+  fs.mkdirSync(dir);
+  fs.writeFileSync(path.join(root, 'sfdx-project.json'), '{"packageDirectories":[{"path":"force-app"}],"sourceApiVersion":"67.0"}');
+  const cls = (name, body) => {
+    fs.writeFileSync(path.join(dir, `${name}.cls`), body);
+    fs.writeFileSync(path.join(dir, `${name}.cls-meta.xml`), '<ApexClass><apiVersion>67.0</apiVersion></ApexClass>');
+  };
+  cls('TkAction', 'public with sharing class TkAction { void run() { TkService.go(); } }');
+  cls('TkService', 'public with sharing class TkService { static void go() {} }');
+  cls('TkOrphan', 'public with sharing class TkOrphan {} // mentions nothing');
+  cls('TkActionTest', '@IsTest private class TkActionTest { @IsTest static void t() { new TkAction(); } }');
+  const rules = preflight(root).findings.map((f) => `${f.rule}:${f.element}`);
+  fs.rmSync(root, { recursive: true });
+  assert.deepEqual(rules.sort(), ['indirect-test-only:TkService', 'no-test-class:TkOrphan']);
 });

@@ -29,6 +29,7 @@ export function sfJson(args, opts = {}) {
   }
   const { config } = loadLabConfig(opts.cwd);
   const allowedOrgs = process.env.TF_ALLOW_OTHER_ORG ? [] : config.allowedOrgs;
+  if (!allowedOrgs.length && !process.env.TF_ALLOW_OTHER_ORG) throw new Error('No allowedOrgs in .sfai.json: refusing to contact an org.');
   const verdict = orgGuard.evaluateArgs(args, { ...config, allowedOrgs });
   if (!verdict.allow) throw new Error(`Refused by the lab org policy: ${verdict.reasons.join(' ')}`);
   const r = run('sf', [...args, '--json'], opts);

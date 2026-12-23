@@ -1,0 +1,17 @@
+Hal_Synthetic_Key__c,Account.Hal_Synthetic_Key__c,FirstName,LastName,Title,Email,Phone
+HAL-CON-01,HAL-ACC-01,Maya,Okafor,Operations Director,maya.okafor@example.com,+1-555-0100
+HAL-CON-02,HAL-ACC-01,Leo,Brandt,IT Manager,leo.brandt@example.com,+1-555-0101
+HAL-CON-03,HAL-ACC-02,Priya,Raman,Practice Manager,priya.raman@example.com,+1-555-0102
+HAL-CON-04,HAL-ACC-02,Tom,Achebe,Finance Lead,tom.achebe@example.com,+1-555-0103
+HAL-CON-05,HAL-ACC-03,Sofia,Lindqvist,Head of Stores,sofia.lindqvist@example.com,+1-555-0104
+HAL-CON-06,HAL-ACC-03,Daniel,Mercer,Procurement Manager,daniel.mercer@example.com,+1-555-0105
+HAL-CON-07,HAL-ACC-04,Aisha,Haddad,CTO,aisha.haddad@example.com,+1-555-0106
+HAL-CON-08,HAL-ACC-04,Ben,Kowalski,Support Engineer,ben.kowalski@example.com,+1-555-0107
+HAL-CON-09,HAL-ACC-05,Grace,Nakamura,Billing Manager,grace.nakamura@example.com,+1-555-0108
+HAL-CON-10,HAL-ACC-05,Omar,Farouk,Field Services Lead,omar.farouk@example.com,+1-555-0109
+HAL-CON-11,HAL-ACC-06,Hannah,Price,Head of Digital,hannah.price@example.com,+1-555-0110
+HAL-CON-12,HAL-ACC-06,Ravi,Menon,Systems Administrator,ravi.menon@example.com,+1-555-0111
+HAL-CON-13,HAL-ACC-07,Elena,Petrova,Supply Chain Director,elena.petrova@example.com,+1-555-0112
+HAL-CON-14,HAL-ACC-07,Jack,Whitfield,Store Operations,jack.whitfield@example.com,+1-555-0113
+HAL-CON-15,HAL-ACC-08,Nora,Quinn,Plant Manager,nora.quinn@example.com,+1-555-0114
+HAL-CON-16,HAL-ACC-08,Victor,Silva,Accounts Payable,victor.silva@example.com,+1-555-0115

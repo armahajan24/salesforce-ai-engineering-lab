@@ -10,7 +10,11 @@
  * hide in a substitution.
  */
 
-const RUNNERS = new Set(['npx', 'call', '&', 'exec', 'command', 'time', 'nohup', 'sudo', 'env']);
+// Commands that only mention or print what follows. Anything else in front of `sf` (timeout, xargs, npx -y, `do`, ...)
+// is taken to run it: an unknown wrapper must not hide a call.
+const PASSIVE = new Set(['echo', 'printf', 'grep', 'rg', 'cat', 'ls', 'which', 'where', 'where.exe', 'type', 'man', 'head', 'tail', 'sed', 'awk',
+  'git', 'gh', 'npm', 'cd', 'mkdir', 'rm', 'cp', 'mv', 'touch', 'for', 'select', 'case', '#', 'write-output', 'write-host', 'get-command', 'select-string']);
+const EVALS = new Set(['eval', 'iex', 'invoke-expression']);
 const SHELLS = /^(bash|sh|zsh|cmd|powershell|pwsh)(\.exe)?$/i;
 
 function tokenize(segment) {
@@ -105,23 +109,28 @@ function splitSegments(command) {
  */
 function sfInvocation(tokens) {
   const env = {};
+  const exeOf = (t) => (t || '').replace(/^[({&]+/, '').replace(/\\/g, '/').split('/').pop();
+  const isSf = (t) => /^(sf|sfdx)(\.cmd|\.exe|\.js|\.bat|\.ps1)?$/i.test(exeOf(t)) || t === '@salesforce/cli';
+  const comment = tokens.findIndex((t) => t.startsWith('#'));
+  if (comment >= 0) tokens = tokens.slice(0, comment);
   let i = 0;
   for (; i < tokens.length; i++) {
     const t = tokens[i];
+    if (isSf(t)) break;
     if (/^[A-Za-z_][A-Za-z0-9_]*=/.test(t)) {
       const at = t.indexOf('=');
       env[t.slice(0, at)] = t.slice(at + 1);
-    } else if (!RUNNERS.has(t) && t !== '(' && t !== '{') break;
+      continue;
+    }
+    const exe = exeOf(t).toLowerCase();
+    if (PASSIVE.has(exe) && !(exe === 'npm' && /^(exec|x)$/.test(tokens[i + 1] || ''))) return null;
+    if (SHELLS.test(exe)) {
+      const at = tokens.findIndex((x, k) => k > i && /^(-[a-z]*c|\/c|-command)$/i.test(x));
+      return at > 0 && tokens[at + 1] ? { nested: tokens.slice(at + 1).join(' '), env, args: [], words: [] } : null;
+    }
+    if (EVALS.has(exe)) return { nested: tokens.slice(i + 1).join(' '), env, args: [], words: [] };
   }
-  const bin = (tokens[i] || '').replace(/^[({]+/, '').replace(/\\/g, '/');
-  const exe = bin.split('/').pop();
-  if (SHELLS.test(exe)) {
-    const at = tokens.findIndex((t, k) => k > i && /^(-[a-z]*c|\/c|-command)$/i.test(t));
-    if (at > 0 && tokens[at + 1]) return { nested: tokens.slice(at + 1).join(' '), env, args: [], words: [] };
-    return null;
-  }
-  const isSf = /^(sf|sfdx)(\.cmd|\.exe|\.js|\.bat)?$/i.test(exe);
-  if (!isSf && bin !== '@salesforce/cli') return null;
+  if (i >= tokens.length) return null;
   const args = tokens.slice(i + 1);
   const words = [];
   for (const a of args) {
@@ -129,7 +138,7 @@ function sfInvocation(tokens) {
     words.push(a.toLowerCase());
   }
   if (words.length === 1 && words[0].includes(':')) words.splice(0, 1, ...words[0].split(':'));
-  return { env, args, words, legacy: /^sfdx/i.test(exe) };
+  return { env, args, words, legacy: /^sfdx/i.test(exeOf(tokens[i])) };
 }
 
 /** Every sf/sfdx invocation in a shell command line, including nested ones. */
@@ -139,20 +148,30 @@ function sfInvocations(command, depth = 0) {
     const inv = sfInvocation(tokenize(segment));
     if (!inv) continue;
     if (inv.nested) {
-      if (depth < 3) out.push(...sfInvocations(inv.nested, depth + 1));
+      if (depth < 5) out.push(...sfInvocations(inv.nested, depth + 1));
+      else out.push({ segment, args: [], words: ['(nested too deeply to check)'], env: {} });
     } else out.push({ segment, ...inv });
   }
   return out;
 }
 
-function flagValue(args, names) {
+/**
+ * Every value given for a flag, in order. The CLI uses the last one, so a policy has to look at all of them.
+ * Covers `--flag value`, `--flag=value`, `-o value` and the attached form `-ovalue`.
+ */
+function flagValues(args, names) {
+  const out = [];
   for (let i = 0; i < args.length; i++) {
     for (const n of names) {
-      if (args[i] === n && args[i + 1] !== undefined && !args[i + 1].startsWith('-')) return args[i + 1];
-      if (args[i].startsWith(n + '=')) return args[i].slice(n.length + 1);
+      if (args[i] === n) {
+        if (args[i + 1] !== undefined && !args[i + 1].startsWith('-')) out.push(args[i + 1]);
+      } else if (args[i].startsWith(n + '=')) out.push(args[i].slice(n.length + 1));
+      else if (/^-[a-z]$/i.test(n) && args[i].startsWith(n)) out.push(args[i].slice(2));
     }
   }
-  return null;
+  return out;
 }
 
-module.exports = { tokenize, splitSegments, sfInvocation, sfInvocations, flagValue };
+const flagValue = (args, names) => flagValues(args, names).at(-1) ?? null;
+
+module.exports = { tokenize, splitSegments, sfInvocation, sfInvocations, flagValue, flagValues };

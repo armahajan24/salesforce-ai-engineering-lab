@@ -16,6 +16,11 @@ const EXAMPLES = [
   'Lower the priority of case 00001026 to Low, the customer found a workaround.',
 ];
 
+const SERVICE_REQUEST_EXAMPLES = [
+  'Which service requests are open, and which of them are overdue?',
+  'The meeting room screen is needed for a customer visit tomorrow. Raise that request to Critical.',
+];
+
 /** Very small, safe Markdown subset: tables, bold, line breaks. Everything is rendered as text nodes. */
 function Answer({ text }: { text: string }) {
   const lines = text.split('\n');
@@ -99,6 +104,7 @@ function ProposalCard({ p, onDecided }: { p: Proposal; onDecided: () => void }) 
 
 export function App() {
   const [messages, setMessages] = useState<Message[]>([]);
+  const [serviceRequests, setServiceRequests] = useState(false);
   const [input, setInput] = useState('');
   const [busy, setBusy] = useState(false);
   const [proposals, setProposals] = useState<Proposal[]>([]);
@@ -114,6 +120,7 @@ export function App() {
   }, []);
   useEffect(() => {
     refresh();
+    api.health().then((h) => setServiceRequests(h.domains?.includes('service-requests') ?? false)).catch(() => undefined);
   }, [refresh]);
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -148,7 +155,7 @@ export function App() {
         <div className="messages">
           {messages.length === 0 && (
             <div className="examples">
-              {EXAMPLES.map((e) => <button key={e} className="secondary" onClick={() => send(e)}>{e}</button>)}
+              {(serviceRequests ? SERVICE_REQUEST_EXAMPLES : EXAMPLES).map((e) => <button key={e} className="secondary" onClick={() => send(e)}>{e}</button>)}
             </div>
           )}
           {messages.map((m, i) => (
@@ -166,7 +173,7 @@ export function App() {
           <div ref={endRef} />
         </div>
         <form onSubmit={(e) => { e.preventDefault(); void send(input); }}>
-          <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="Ask about accounts, contacts, opportunities or cases…" maxLength={2000} disabled={busy} />
+          <input value={input} onChange={(e) => setInput(e.target.value)} placeholder={serviceRequests ? 'Ask about service requests, cases or accounts…' : 'Ask about accounts, contacts, opportunities or cases…'} maxLength={2000} disabled={busy} />
           <button disabled={busy || !input.trim()}>Send</button>
         </form>
       </main>

@@ -16,6 +16,7 @@ const SUITES = [
   { name: 'testing-stubs', cwd: 'packages/testing-framework', cmd: 'npm run test:stubs' },
   { name: 'testing-selfcheck', cwd: 'packages/testing-framework', cmd: 'npm run selfcheck' },
   { name: 'flagship-lwc', cwd: 'salesforce', cmd: 'npx sfdx-lwc-jest -- --config jest.config.cjs' },
+  { name: 'flagship-defects', cwd: '.', cmd: 'node packages/testing-framework/framework/flagship/run-defects.mjs' },
   { name: 'headless-unit', cwd: 'packages/headless-ai/app', cmd: 'npx vitest run' },
   { name: 'headless-types', cwd: 'packages/headless-ai/app', cmd: 'npx tsc --noEmit' },
   { name: 'portal-types', cwd: 'apps/demo-portal', cmd: 'npx tsc -p tsconfig.json --noEmit' },

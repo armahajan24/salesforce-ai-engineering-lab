@@ -15,7 +15,7 @@ import toolkitConfig from '../../../engineering-toolkit/plugins/sf-ai-toolkit/li
 // The parser is shared with the toolkit's org guard; the policy below (a strict read-only
 // allowlist) stays the advisor's own.
 export const { tokenize } = sfCommand;
-const { sfInvocations } = sfCommand;
+const { sfInvocations, flagValues } = sfCommand;
 
 /** sf subcommands that only read from an org (or only read local config). */
 export const READ_ONLY_COMMANDS = [
@@ -98,8 +98,10 @@ export function checkSfArgs(args, approvedOrgs) {
       reason: 'org commands must pass --target-org explicitly (the CLI default org is never used)',
     };
   }
-  if (!approvedOrgs.includes(org)) {
-    return { allowed: false, reason: `org alias "${org}" is not in the approved list` };
+  // The CLI uses the last value, so every one of them has to be approved.
+  const unapproved = [org, ...flagValues(args, ORG_FLAGS)].find((o) => !approvedOrgs.includes(o));
+  if (unapproved) {
+    return { allowed: false, reason: `org alias "${unapproved}" is not in the approved list` };
   }
   if (rule.soqlOnly) {
     const q = flagValue(args, ['--query', '-q']) || '';

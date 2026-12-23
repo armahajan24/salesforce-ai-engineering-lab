@@ -1,0 +1,252 @@
+{
+  "app": "salesforce/ (service request management)",
+  "layers": [
+    "static",
+    "jest",
+    "apex"
+  ],
+  "detected": 10,
+  "total": 10,
+  "notCheckedWithoutOrg": 0,
+  "unexpectedMisses": [],
+  "results": [
+    {
+      "id": "SRM-01",
+      "title": "SOQL query inside the resolve loop",
+      "category": "governor-limits",
+      "expectedBy": [
+        "static",
+        "apex"
+      ],
+      "caughtBy": [
+        "static",
+        "apex"
+      ],
+      "evidence": {
+        "static": [
+          "soql-in-loop"
+        ],
+        "apex": [
+          "SrmResolutionServiceTest.resolvesTwoHundredRequestsInOneCall"
+        ]
+      }
+    },
+    {
+      "id": "SRM-02",
+      "title": "Controller ignores sharing and user mode",
+      "category": "security",
+      "expectedBy": [
+        "static",
+        "apex"
+      ],
+      "caughtBy": [
+        "static",
+        "apex"
+      ],
+      "evidence": {
+        "static": [
+          "without-sharing-unjustified"
+        ],
+        "apex": [
+          "SrmRequestControllerTest.respectsObjectAccess",
+          "SrmRequestControllerTest.respectsRecordSharing"
+        ]
+      }
+    },
+    {
+      "id": "SRM-03",
+      "title": "Resolution length off by one",
+      "category": "boundary",
+      "expectedBy": [
+        "apex"
+      ],
+      "caughtBy": [
+        "apex"
+      ],
+      "evidence": {
+        "apex": [
+          "SrmResolutionServiceTest.enforcesResolutionLengthAtTheBoundary"
+        ]
+      }
+    },
+    {
+      "id": "SRM-04",
+      "title": "Replayed approval is executed again",
+      "category": "idempotency",
+      "expectedBy": [
+        "apex"
+      ],
+      "caughtBy": [
+        "apex"
+      ],
+      "evidence": {
+        "apex": [
+          "SrmResolutionServiceTest.replayingAnApprovalChangesNothing"
+        ]
+      }
+    },
+    {
+      "id": "SRM-05",
+      "title": "Critical requests get 24 hours instead of 4",
+      "category": "business-rule",
+      "expectedBy": [
+        "apex"
+      ],
+      "caughtBy": [
+        "apex"
+      ],
+      "evidence": {
+        "apex": [
+          "SrmRequestIntakeFlowTest.recalculatesOnlyWhenPriorityChanges",
+          "SrmRequestIntakeFlowTest.setsDueDateFromPriority"
+        ]
+      }
+    },
+    {
+      "id": "SRM-06",
+      "title": "Due date is overwritten by every edit",
+      "category": "business-rule",
+      "expectedBy": [
+        "apex"
+      ],
+      "caughtBy": [
+        "apex"
+      ],
+      "evidence": {
+        "apex": [
+          "SrmRequestIntakeFlowTest.recalculatesOnlyWhenPriorityChanges"
+        ]
+      }
+    },
+    {
+      "id": "SRM-07",
+      "title": "Overdue comparison reversed",
+      "category": "lwc-logic",
+      "expectedBy": [
+        "jest"
+      ],
+      "caughtBy": [
+        "jest"
+      ],
+      "evidence": {
+        "jest": [
+          "flags only requests whose due date has passed"
+        ]
+      }
+    },
+    {
+      "id": "SRM-08",
+      "title": "Load errors are swallowed",
+      "category": "lwc-error-state",
+      "expectedBy": [
+        "jest"
+      ],
+      "caughtBy": [
+        "jest"
+      ],
+      "evidence": {
+        "jest": [
+          "shows the server message when loading fails, and recovers"
+        ]
+      }
+    },
+    {
+      "id": "SRM-09",
+      "title": "Priority filter concatenated into SOQL",
+      "category": "security",
+      "expectedBy": [
+        "static",
+        "apex"
+      ],
+      "caughtBy": [
+        "static",
+        "apex"
+      ],
+      "evidence": {
+        "static": [
+          "soql-injection"
+        ],
+        "apex": [
+          "SrmRequestControllerTest.filtersByPriorityWithoutAllowingInjection"
+        ]
+      }
+    },
+    {
+      "id": "SRM-10",
+      "title": "AI permission set can modify all requests",
+      "category": "least-privilege",
+      "expectedBy": [
+        "static",
+        "apex"
+      ],
+      "caughtBy": [
+        "static",
+        "apex"
+      ],
+      "evidence": {
+        "static": [
+          "perm-object-modify-all",
+          "perm-object-delete"
+        ],
+        "apex": [
+          "SrmResolutionServiceTest.hidesRequestsTheCallerCannotSee"
+        ]
+      }
+    }
+  ],
+  "orgRuns": [
+    {
+      "group": [
+        "SRM-01",
+        "SRM-02",
+        "SRM-05"
+      ],
+      "tests": {
+        "run": 14,
+        "passed": 9,
+        "failed": 5
+      },
+      "compileErrors": [],
+      "ms": 55533
+    },
+    {
+      "group": [
+        "SRM-03",
+        "SRM-06",
+        "SRM-09"
+      ],
+      "tests": {
+        "run": 14,
+        "passed": 11,
+        "failed": 3
+      },
+      "compileErrors": [],
+      "ms": 53051
+    },
+    {
+      "group": [
+        "SRM-04"
+      ],
+      "tests": {
+        "run": 14,
+        "passed": 13,
+        "failed": 1
+      },
+      "compileErrors": [],
+      "ms": 55884
+    },
+    {
+      "group": [
+        "SRM-10"
+      ],
+      "tests": {
+        "run": 14,
+        "passed": 13,
+        "failed": 1
+      },
+      "compileErrors": [],
+      "ms": 51444
+    }
+  ],
+  "ms": 220202
+}

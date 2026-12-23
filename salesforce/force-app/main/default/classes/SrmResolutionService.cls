@@ -7,6 +7,8 @@
  *  - Audit rows use the lab's shared Hal_Action_Audit__c object and are written in SYSTEM_MODE,
  *    so a rejected attempt is recorded even though the caller cannot edit the trail.
  *
+ *  - No change without its audit row: if the audit insert fails, the updates are rolled back.
+ *
  * Bulk-safe: two queries and two DML statements for any batch size.
  */
 public with sharing class SrmResolutionService {
@@ -14,6 +16,8 @@ public with sharing class SrmResolutionService {
     public static final Integer MAX_RESOLUTION = 2000;
     public static final Integer MAX_KEY = 80;
     public static final String ACTION_NAME = 'RESOLVE_SERVICE_REQUEST';
+    @TestVisible
+    private static String auditAction = ACTION_NAME; // tests make the audit insert fail through this
 
     public static List<SrmResolveRequestAction.Result> resolve(List<SrmResolveRequestAction.Request> requests) {
         List<SrmResolveRequestAction.Result> results = new List<SrmResolveRequestAction.Result>();
@@ -75,6 +79,7 @@ public with sharing class SrmResolutionService {
             }
         }
 
+        Savepoint beforeUpdate = Database.setSavepoint();
         List<Database.SaveResult> saves = Database.update(toUpdate, false, AccessLevel.USER_MODE);
         for (Integer j = 0; j < saves.size(); j++) {
             SrmResolveRequestAction.Result res = results[updateIndexes[j]];
@@ -86,7 +91,16 @@ public with sharing class SrmResolutionService {
                 reject(res, 'FAILED', saves[j].getErrors()[0].getMessage());
             }
         }
-        writeAudit(requests, results, skipAudit);
+        try {
+            writeAudit(requests, results, skipAudit);
+        } catch (DmlException e) {
+            Database.rollback(beforeUpdate);
+            for (SrmResolveRequestAction.Result res : results) {
+                if (res.success) {
+                    reject(res, 'AUDIT_FAILED', 'The audit record could not be written, so nothing was changed.');
+                }
+            }
+        }
         return results;
     }
 
@@ -122,21 +136,20 @@ public with sharing class SrmResolutionService {
             String outcome = results[i].success ? 'Succeeded' : (results[i].code == 'FAILED' ? 'Failed' : 'Rejected');
             indexes.add(i);
             audits.add(new Hal_Action_Audit__c(
-                Action__c = ACTION_NAME,
+                Action__c = auditAction,
                 Target_Record_Id__c = req.requestId,
                 Idempotency_Key__c = req.idempotencyKey,
                 Channel__c = String.isBlank(req.channel) ? 'unknown' : req.channel.left(40),
-                Approved_By__c = UserInfo.getUserName().left(120),
+                Approved_By__c = (String.isBlank(req.approvedBy) ? UserInfo.getUserName() : req.approvedBy).left(120),
+                Proposal_Id__c = req.proposalId?.left(64),
                 Outcome__c = outcome,
                 Request_JSON__c = JSON.serialize(new Map<String, Object>{ 'resolutionLength' => req.resolution == null ? 0 : req.resolution.length() }),
                 Result_JSON__c = JSON.serialize(new Map<String, Object>{ 'code' => results[i].code, 'message' => results[i].message })
             ));
         }
-        List<Database.SaveResult> saves = Database.insert(audits, false, AccessLevel.SYSTEM_MODE);
+        List<Database.SaveResult> saves = Database.insert(audits, true, AccessLevel.SYSTEM_MODE);
         for (Integer k = 0; k < saves.size(); k++) {
-            if (saves[k].isSuccess()) {
-                results[indexes[k]].auditId = saves[k].getId();
-            }
+            results[indexes[k]].auditId = saves[k].getId();
         }
     }
 }

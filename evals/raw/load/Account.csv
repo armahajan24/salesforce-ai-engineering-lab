@@ -1,0 +1,9 @@
+Hal_Synthetic_Key__c,Name,Industry,Type,Rating,AnnualRevenue,NumberOfEmployees
+HAL-ACC-01,Halcyon Freight Ltd,Transportation,Customer - Direct,Hot,48000000,620
+HAL-ACC-02,Brightwater Clinics,Healthcare,Customer - Direct,Warm,22000000,310
+HAL-ACC-03,Copperleaf Retail Group,Retail,Customer - Channel,Warm,91000000,1450
+HAL-ACC-04,Northbeam Software,Technology,Customer - Direct,Hot,15500000,140
+HAL-ACC-05,Stonegate Utilities,Utilities,Customer - Direct,Cold,230000000,3900
+HAL-ACC-06,Larkspur Education Trust,Education,Prospect,Warm,9000000,210
+HAL-ACC-07,Meridian Pantry Foods,Food & Beverage,Customer - Channel,Hot,37000000,480
+HAL-ACC-08,Ashford Precision Works,Manufacturing,Customer - Direct,Cold,64000000,870

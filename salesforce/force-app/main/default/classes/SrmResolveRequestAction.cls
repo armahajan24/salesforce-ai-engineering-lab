@@ -15,13 +15,19 @@ public with sharing class SrmResolveRequestAction {
 
         @InvocableVariable(label='Channel' description='Where the request came from, for the audit trail')
         public String channel;
+
+        @InvocableVariable(label='Approved By' description='Name of the approver as reported by the calling app; defaults to the running user')
+        public String approvedBy;
+
+        @InvocableVariable(label='Proposal Id' description='Id of the approved proposal, for the audit trail')
+        public String proposalId;
     }
 
     public class Result {
         @InvocableVariable(label='Success' description='True when the request was resolved by this call')
         public Boolean success = false;
 
-        @InvocableVariable(label='Code' description='RESOLVED, VALIDATION_ERROR, DUPLICATE_REQUEST, NOT_FOUND_OR_NO_ACCESS, ALREADY_RESOLVED or FAILED')
+        @InvocableVariable(label='Code' description='RESOLVED, VALIDATION_ERROR, DUPLICATE_REQUEST, NOT_FOUND_OR_NO_ACCESS, ALREADY_RESOLVED, AUDIT_FAILED or FAILED')
         public String code;
 
         @InvocableVariable(label='Message' description='Plain-language explanation of the code')

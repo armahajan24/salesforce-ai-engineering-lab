@@ -129,6 +129,7 @@ if (process.argv[1] && path.basename(process.argv[1]) === 'run-defects.mjs') {
   const out = await runDefects({ org: process.argv.includes('--org') });
   for (const r of out.results) console.log(`${r.id}  ${(r.caughtBy.join('+') || '-').padEnd(12)} ${r.title}`);
   console.log(`\n${out.detected}/${out.total} detected by ${out.layers.join(', ')}; expected but missed: ${out.unexpectedMisses.join(', ') || 'none'}`);
+  process.exitCode = out.unexpectedMisses.length ? 1 : 0;
   const at = process.argv.indexOf('--out');
   if (at > 0) writeJson(path.resolve(process.argv[at + 1]), out);
 }

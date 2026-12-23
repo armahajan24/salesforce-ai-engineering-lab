@@ -89,7 +89,7 @@ Each control below names the file that implements it and the check that tested i
 
 ## 12. UC8 web app (browser client)
 
-`web/` (React + TypeScript) and `app/src/server/index.ts` (Express):
+`apps/demo-portal/` (React + TypeScript) and `app/src/server/index.ts` (Express):
 
 - **No credentials in the browser.** The backend holds the integration user's Salesforce session. API responses and the built JS bundle were checked for tokens, the instance host and the org id: 0 found.
 - **Loopback only.** The server binds to 127.0.0.1 (port 5174 by default).
@@ -105,7 +105,7 @@ Salesforce Code Analyzer v5.16.0, Recommended rules (`evals/results/code-analyze
 
 - **Apex: 0 security-category findings.** No CRUD/FLS, SOQL injection or sharing rule was flagged. 24 violations in total (8 moderate, 16 low), all design, documentation or best-practice rules.
 - `HalCloseCaseAction` is flagged by AvoidGlobalModifier. It is `global` on purpose: the invocable action must be global so a hosted MCP custom server can expose it. It delegates to `HalCaseResolutionService`, which reads in USER_MODE.
-- TypeScript: 94 violations. 5 moderate `no-explicit-any`, all in code that parses external JSON (accepted). 89 low SLDS hardcoded-value rules in `web/src/styles.css`, not applicable because the web app does not use SLDS.
+- TypeScript: 94 violations. 5 moderate `no-explicit-any`, all in code that parses external JSON (accepted). 89 low SLDS hardcoded-value rules in `apps/demo-portal/src/styles.css`, not applicable because the web app does not use SLDS.
 - Static analysis does not replace the live checks: F8 and F10 were found only by running as the real user.
 
 Full table and decisions: `docs/results.md` ("Static analysis and unit tests").

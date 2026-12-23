@@ -27,6 +27,7 @@
     "discover": "node packages/architecture-advisor/scripts/discover.mjs",
     "design:check": "node scripts/demo/check-design.mjs",
     "mutation": "npm run jest:matrix --workspace salesforce-ai-testing-framework -- --mutants",
+    "defects": "node packages/testing-framework/framework/flagship/run-defects.mjs",
     "test:org": "node scripts/demo/lifecycle.mjs --only org",
     "mcp": "npm run mcp --workspace @hal/app",
     "web:api": "npm run server --workspace @hal/app",

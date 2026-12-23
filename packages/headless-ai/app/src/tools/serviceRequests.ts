@@ -9,7 +9,7 @@ import { sanitizeRecord } from '../security/untrusted.js';
 import type { ToolContext } from './context.js';
 import { PROPOSAL_NOTE, SF_ID, validatePicklist, type ToolDefinition } from './shared.js';
 
-const FIELDS = ['Id', 'Name', 'Subject__c', 'Description__c', 'Category__c', 'Priority__c', 'Status__c', 'Due_At__c', 'Resolution__c', 'Resolved_At__c', 'CreatedDate'];
+const FIELDS = ['Id', 'Name', 'Subject__c', 'Description__c', 'Category__c', 'Priority__c', 'Status__c', 'Due_At__c', 'Resolution__c', 'Resolved_At__c', 'CreatedDate', 'LastModifiedDate'];
 
 const contextInput = z
   .object({
@@ -70,7 +70,7 @@ export const SERVICE_REQUEST_TOOLS: ToolDefinition[] = [
       const before = Object.fromEntries(Object.keys(changes).map((f) => [f, current[f] ?? null]));
       if (Object.entries(changes).every(([f, v]) => before[f] === v)) return { proposalCreated: false, message: 'No change needed: the request already has these values.' };
       const p = ctx.store.create({
-        kind: 'record_update', objectName: SERVICE_REQUEST, recordId: String(current.Id), recordLabel: `Service request ${current.Name}`,
+        kind: 'record_update', objectName: SERVICE_REQUEST, recordId: String(current.Id), recordLabel: `Service request ${current.Name}`, recordVersion: String(current.LastModifiedDate),
         changes, before, rationale: input.rationale, channel: ctx.channel,
       });
       return { proposalCreated: true, proposalId: p.id, status: p.status, record: p.recordLabel, diff: Object.keys(changes).map((f) => ({ field: f, from: before[f], to: changes[f] })), expiresAt: p.expiresAt, note: PROPOSAL_NOTE };
@@ -85,7 +85,7 @@ export const SERVICE_REQUEST_TOOLS: ToolDefinition[] = [
       const current = await load(ctx, `Id = '${input.requestId}'`);
       if (current.Status__c === 'Resolved') return { proposalCreated: false, message: 'Service request is already resolved. No proposal created.' };
       const p = ctx.store.create({
-        kind: 'apex_resolve_request', objectName: SERVICE_REQUEST, recordId: String(current.Id), recordLabel: `Service request ${current.Name}`,
+        kind: 'apex_resolve_request', objectName: SERVICE_REQUEST, recordId: String(current.Id), recordLabel: `Service request ${current.Name}`, recordVersion: String(current.LastModifiedDate),
         changes: { resolution: input.resolution }, before: { Status__c: current.Status__c ?? null }, rationale: input.resolution, channel: ctx.channel,
       });
       return { proposalCreated: true, proposalId: p.id, status: p.status, record: p.recordLabel, action: 'Apex: SrmResolveRequestAction', effect: { Status__c: `${current.Status__c} -> Resolved` }, expiresAt: p.expiresAt, note: PROPOSAL_NOTE };

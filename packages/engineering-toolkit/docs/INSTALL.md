@@ -15,10 +15,10 @@ The GitHub repository is private. Cloning it, or adding it as a marketplace by `
 needs an account with access (`gh auth login`).
 
 ```bash
-git clone https://github.com/armahajan24/salesforce-ai-engineering-toolkit.git
-cd salesforce-ai-engineering-toolkit
-npm test                      # 99 tests, no install step needed
-claude plugin validate .      # marketplace manifest
+git clone https://github.com/armahajan24/salesforce-ai-engineering-lab.git
+cd salesforce-ai-engineering-lab/packages/engineering-toolkit
+npm test                      # about 100 tests, no install step needed
+claude plugin validate ../..   # marketplace manifest, at the lab root
 claude plugin validate plugins/sf-ai-toolkit
 ```
 

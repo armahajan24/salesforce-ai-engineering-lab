@@ -69,6 +69,31 @@ private class SrmResolutionServiceTest {
     }
 
     @IsTest
+    static void rollsBackWhenTheAuditRecordCannotBeWritten() {
+        System.runAs(SrmTestUsers.create('SRM_Agent')) {
+            SRM_Service_Request__c row = createRequests(1)[0];
+            SrmResolutionService.auditAction = 'x'.repeat(81); // longer than the field
+            SrmResolveRequestAction.Result result = resolveOne(row.Id, GOOD, 'no-audit');
+            Assert.areEqual('AUDIT_FAILED', result.code);
+            Assert.isFalse(result.success);
+            Assert.areEqual('New', [SELECT Status__c FROM SRM_Service_Request__c WHERE Id = :row.Id WITH SYSTEM_MODE].Status__c);
+        }
+    }
+
+    @IsTest
+    static void recordsTheReportedApproverAndProposal() {
+        System.runAs(SrmTestUsers.create('SRM_Agent')) {
+            SrmResolveRequestAction.Request req = build(createRequests(1)[0].Id, GOOD, 'with-approver');
+            req.approvedBy = 'Test Approver';
+            req.proposalId = 'proposal-1';
+            Assert.areEqual('RESOLVED', SrmResolveRequestAction.resolve(new List<SrmResolveRequestAction.Request>{ req })[0].code);
+            Hal_Action_Audit__c audit = [SELECT Approved_By__c, Proposal_Id__c FROM Hal_Action_Audit__c WHERE Idempotency_Key__c = 'with-approver' WITH SYSTEM_MODE];
+            Assert.areEqual('Test Approver', audit.Approved_By__c);
+            Assert.areEqual('proposal-1', audit.Proposal_Id__c);
+        }
+    }
+
+    @IsTest
     static void rejectsAnAlreadyResolvedRequestAndAuditsTheAttempt() {
         System.runAs(SrmTestUsers.create('SRM_Agent')) {
             Id requestId = createRequests(1)[0].Id;

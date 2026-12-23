@@ -4,6 +4,8 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { spawnSync } = require('node:child_process');
+const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const { PLUGIN, FIXTURES } = require('../helpers');
 
@@ -33,6 +35,17 @@ test('org-guard hook exits 0 for an allowlisted org', () => {
     tool_input: { command: 'sf project deploy validate -d force-app --target-org DevSandboxOrg' }
   });
   assert.equal(r.code, 0, r.stderr);
+});
+
+test('org-guard hook blocks sf commands when .sfai.json cannot be used, and nothing else', () => {
+  for (const content of ['{ not json', '{"allowedOrgs":"DevSandboxOrg"}']) {
+    const cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'guard-'));
+    fs.writeFileSync(path.join(cwd, '.sfai.json'), content);
+    const run = (command) => runHook('org-guard.js', { tool_name: 'Bash', cwd, tool_input: { command } }).code;
+    assert.equal(run('sf data query -q x -o AnyOrg'), 2, content);
+    assert.equal(run('npm test'), 0);
+    fs.rmSync(cwd, { recursive: true });
+  }
 });
 
 test('org-guard hook fails open on malformed stdin', () => {

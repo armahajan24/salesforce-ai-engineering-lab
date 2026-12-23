@@ -160,7 +160,7 @@ const CASE_TOOLS: ToolDefinition[] = [
         }
         changes[field] = canonical;
       }
-      const current = await loadCase(ctx, input.caseId, ['CaseNumber', 'Subject', 'IsClosed', ...Object.keys(changes)]);
+      const current = await loadCase(ctx, input.caseId, ['CaseNumber', 'Subject', 'IsClosed', 'LastModifiedDate', ...Object.keys(changes)]);
       if (current.IsClosed === true) throw new SalesforceError('VALIDATION', 'Closed cases cannot be updated through the assistant.');
       const before = Object.fromEntries(Object.keys(changes).map((f) => [f, current[f] ?? null]));
       const noop = Object.entries(changes).filter(([f, v]) => before[f] === v).map(([f]) => f);
@@ -170,6 +170,7 @@ const CASE_TOOLS: ToolDefinition[] = [
         objectName: 'Case',
         recordId: input.caseId,
         recordLabel: `Case ${current.CaseNumber}`,
+        recordVersion: String(current.LastModifiedDate),
         changes,
         before,
         rationale: input.rationale,
@@ -184,7 +185,7 @@ const CASE_TOOLS: ToolDefinition[] = [
     schema: schemas.propose_case_escalation,
     writesSalesforce: false,
     handler: async (ctx, input: z.infer<typeof schemas.propose_case_escalation>) => {
-      const current = await loadCase(ctx, input.caseId, ['CaseNumber', 'Status', 'Priority', 'IsClosed']);
+      const current = await loadCase(ctx, input.caseId, ['CaseNumber', 'Status', 'Priority', 'IsClosed', 'LastModifiedDate']);
       if (current.IsClosed === true) throw new SalesforceError('VALIDATION', 'Closed cases cannot be escalated.');
       if (current.Status === 'Escalated') return { proposalCreated: false, message: 'Case is already escalated. No proposal created.' };
       const p = ctx.store.create({
@@ -192,6 +193,7 @@ const CASE_TOOLS: ToolDefinition[] = [
         objectName: 'Case',
         recordId: input.caseId,
         recordLabel: `Case ${current.CaseNumber}`,
+        recordVersion: String(current.LastModifiedDate),
         changes: { reason: input.reason },
         before: { Status: current.Status ?? null, Priority: current.Priority ?? null },
         rationale: input.reason,
@@ -206,13 +208,14 @@ const CASE_TOOLS: ToolDefinition[] = [
     schema: schemas.propose_case_closure,
     writesSalesforce: false,
     handler: async (ctx, input: z.infer<typeof schemas.propose_case_closure>) => {
-      const current = await loadCase(ctx, input.caseId, ['CaseNumber', 'Status', 'IsClosed']);
+      const current = await loadCase(ctx, input.caseId, ['CaseNumber', 'Status', 'IsClosed', 'LastModifiedDate']);
       if (current.IsClosed === true) return { proposalCreated: false, message: 'Case is already closed. No proposal created.' };
       const p = ctx.store.create({
         kind: 'apex_close_case',
         objectName: 'Case',
         recordId: input.caseId,
         recordLabel: `Case ${current.CaseNumber}`,
+        recordVersion: String(current.LastModifiedDate),
         changes: { resolution: input.resolution },
         before: { Status: current.Status ?? null },
         rationale: input.resolution,

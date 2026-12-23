@@ -32,6 +32,7 @@ async function call<T>(method: string, url: string, body?: unknown): Promise<T> 
 }
 
 export const api = {
+  health: () => call<{ domains?: string[] }>('GET', '/api/health'),
   chat: (message: string, history: Array<{ role: string; text: string }>) => call<ChatResponse>('POST', '/api/chat', { message, history }),
   proposals: (status?: string) => call<Proposal[]>('GET', `/api/proposals${status ? `?status=${status}` : ''}`),
   approve: (id: string) => call<Proposal>('POST', `/api/proposals/${id}/approve`, { confirm: true }),

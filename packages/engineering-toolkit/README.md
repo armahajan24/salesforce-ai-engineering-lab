@@ -46,7 +46,7 @@ claude plugin marketplace add ./salesforce-ai-engineering-lab
 claude plugin install sf-ai-toolkit@salesforce-ai-engineering-lab
 
 # or just for one session
-claude --plugin-dir ./salesforce-ai-engineering-toolkit/plugins/sf-ai-toolkit
+claude --plugin-dir ./salesforce-ai-engineering-lab/packages/engineering-toolkit/plugins/sf-ai-toolkit
 ```
 
 Then add a `.sfai.json` to your SFDX project root:

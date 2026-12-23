@@ -70,15 +70,24 @@ function preflight(projectRoot, { sourceDirs } = {}) {
     }
   }
 
-  // Which tests cover which classes? Heuristic: the test source mentions the class name.
-  const covered = new Map();
-  for (const cls of apexClasses) {
-    const re = new RegExp(`\\b${cls}\\b`);
-    covered.set(cls, testClasses.filter((t) => re.test(sources[t])));
+  // Which tests can cover which classes? Heuristic: the test names the class, or names a class that leads to it.
+  const mentions = (from, cls) => new RegExp(`\\b${cls}\\b`).test(sources[from]);
+  const covered = new Map(apexClasses.map((cls) => [cls, testClasses.filter((t) => mentions(t, cls))]));
+  const direct = new Set(apexClasses.filter((cls) => covered.get(cls).length));
+  for (let changed = true; changed; ) {
+    changed = false;
+    for (const cls of apexClasses.filter((c) => !covered.get(c).length)) {
+      const via = apexClasses.filter((c) => c !== cls && covered.get(c).length && mentions(c, cls));
+      if (!via.length) continue;
+      covered.set(cls, [...new Set(via.flatMap((c) => covered.get(c)))]);
+      changed = true;
+    }
   }
   for (const [cls, tests] of covered) {
     if (!tests.length) {
-      findings.push(finding('no-test-class', 'HIGH', `No test class in the deployment references ${cls}; RunSpecifiedTests needs >= 75% coverage per class.`, { element: cls }));
+      findings.push(finding('no-test-class', 'HIGH', `No test class in the deployment reaches ${cls}; RunSpecifiedTests needs >= 75% coverage per class.`, { element: cls }));
+    } else if (!direct.has(cls)) {
+      findings.push(finding('indirect-test-only', 'LOW', `${cls} is only tested through other classes (${tests.join(', ')}). Check its coverage in the validation result.`, { element: cls }));
     }
   }
   const specifiedTests = [...new Set([...covered.values()].flat())].sort();

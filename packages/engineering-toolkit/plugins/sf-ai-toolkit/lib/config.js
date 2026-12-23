@@ -45,7 +45,10 @@ function loadToolkitConfig(startDir) {
   if (file) {
     try {
       user = JSON.parse(fs.readFileSync(file, 'utf8'));
+      const orgs = user.allowedOrgs;
+      if (orgs !== undefined && !(Array.isArray(orgs) && orgs.every((o) => typeof o === 'string'))) throw new Error('allowedOrgs must be a list of names');
     } catch (err) {
+      user = {};
       error = `Invalid ${file}: ${err.message}`;
     }
   }

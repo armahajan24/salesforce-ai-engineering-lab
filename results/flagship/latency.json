@@ -1,0 +1,53 @@
+{
+  "measuredAt": "2026-12-23T18:26:22.295Z",
+  "runtime": "prompt-builder",
+  "samples": 5,
+  "firstRequestSetupMs": 16708,
+  "medianWallMs": 6829,
+  "minWallMs": 5861,
+  "maxWallMs": 7220,
+  "medianModelMsPerCall": 3298,
+  "modelShareOfWall": 0.97,
+  "runs": [
+    {
+      "wallMs": 6625,
+      "modelMs": 6391,
+      "modelCalls": 2,
+      "tools": [
+        "query_records"
+      ]
+    },
+    {
+      "wallMs": 6829,
+      "modelMs": 6595,
+      "modelCalls": 2,
+      "tools": [
+        "query_records"
+      ]
+    },
+    {
+      "wallMs": 6947,
+      "modelMs": 6746,
+      "modelCalls": 2,
+      "tools": [
+        "query_records"
+      ]
+    },
+    {
+      "wallMs": 7220,
+      "modelMs": 7048,
+      "modelCalls": 2,
+      "tools": [
+        "query_records"
+      ]
+    },
+    {
+      "wallMs": 5861,
+      "modelMs": 5704,
+      "modelCalls": 2,
+      "tools": [
+        "query_records"
+      ]
+    }
+  ]
+}

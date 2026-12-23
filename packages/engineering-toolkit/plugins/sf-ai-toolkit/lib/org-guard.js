@@ -11,24 +11,27 @@
  * authenticated to employer/client orgs that an agent must never touch.
  */
 
-const { tokenize, splitSegments, sfInvocation, sfInvocations, flagValue } = require('./sf-command');
+const { tokenize, splitSegments, sfInvocation, sfInvocations, flagValues } = require('./sf-command');
 
-// Topics whose commands talk to an org and therefore need an explicit target.
-const ORG_TOPICS = [
-  ['project', 'deploy'], ['project', 'retrieve'], ['project', 'delete'], ['project', 'reset'],
-  ['apex', 'run'], ['apex', 'test'], ['apex', 'get'], ['apex', 'tail'], ['apex', 'list'],
-  ['data'], ['org', 'open'], ['org', 'display'], ['org', 'delete'], ['org', 'assign'], ['org', 'generate'],
-  ['org', 'list', 'metadata'], ['org', 'list', 'metadata-types'], ['org', 'list', 'users'],
-  ['sobject'], ['schema'], ['limits'], ['package', 'install'], ['package', 'uninstall'],
-  ['agent', 'publish'], ['agent', 'activate'], ['agent', 'deactivate'], ['agent', 'preview'], ['agent', 'test'],
-  ['agent', 'retrieve'], ['api', 'request'], ['force']
-];
+// Commands that never contact an org. Everything else needs an explicit target: a new or unknown command is
+// checked by default. The CLI accepts its words in any order (`sf query data`), so order is ignored here too.
+const LOCAL_PREFIXES = [
+  'version', 'help', 'plugins', 'autocomplete', 'commands', 'which', 'doctor', 'whatsnew', 'telemetry', 'code-analyzer', 'scanner',
+  'config get', 'config list', 'config set', 'config unset', 'alias list', 'alias set', 'alias unset',
+  'org login', 'org list auth', 'auth list', 'project generate', 'project convert', 'project list ignored', 'apex generate', 'lightning generate',
+  'schema generate', 'static-resource generate', 'visualforce generate', 'analytics generate', 'flexipage generate', 'template generate'
+].map((c) => c.split(' ').sort().join(' '));
+const LOCAL_EXACT = ['', 'org list', 'update', 'search', 'info'].map((c) => c.split(' ').sort().join(' '));
 
-const TARGET_FLAGS = ['--target-org', '-o', '-u', '--targetusername'];
-const HUB_FLAGS = ['--target-dev-hub', '-v'];
+const TARGET_FLAGS = ['--target-org', '-o', '-u', '--targetusername', '--from-org'];
+const HUB_FLAGS = ['--target-dev-hub', '--targetdevhubusername'];
 
-function matchesTopic(words) {
-  return ORG_TOPICS.some((t) => t.every((w, i) => words[i] === w));
+const firstWords = (words, n) => words.slice(0, n).sort().join(' ');
+const isCommand = (words, command) => firstWords(words, command.split(' ').length) === command.split(' ').sort().join(' ');
+
+function isLocal(words, args) {
+  if (args.some((a) => a === '--help' || a === '-h' || a === '--version')) return true;
+  return LOCAL_EXACT.includes([...words].sort().join(' ')) || LOCAL_PREFIXES.some((c) => firstWords(words, c.split(' ').length) === c);
 }
 
 function evaluate(command, config) {
@@ -46,31 +49,47 @@ function evaluateInvocations(invocations, config) {
   for (const { args, words, env } of invocations) {
     const cmd = `sf ${words.join(' ')}`;
 
-    if (config.blockDefaultOrgChange && words[0] === 'config' && (words[1] === 'set' || words[1] === 'unset') &&
-        args.some((a) => /^target-(org|dev-hub)\b/i.test(a))) {
-      reasons.push(`'${cmd} target-org' changes the CLI default org. Toolkit policy: pass --target-org on each command instead.`);
+    const login = isCommand(words, 'org login') || isCommand(words, 'org create') || words.includes('auth');
+    const configChange = (isCommand(words, 'config set') || isCommand(words, 'config unset')) &&
+      args.some((a) => /^(target-(org|dev-hub)|default(devhub)?username)\b/i.test(a));
+    const setsDefault = login && args.some((a) => /^--set-?default/i.test(a) || a === '-s' || a === '-d');
+    if (config.blockDefaultOrgChange && (configChange || setsDefault)) {
+      reasons.push(`'${cmd}' changes the CLI default org. Toolkit policy: pass --target-org on each command instead.`);
       continue;
     }
-    if (config.blockScratchOrgs && words[0] === 'org' && words[1] === 'create' && words[2] === 'scratch') {
+    if (config.blockScratchOrgs && isCommand(words, 'org create scratch')) {
       reasons.push(`Scratch org creation is disabled for this project (.sfai.json blockScratchOrgs).`);
       continue;
     }
+    // An allowlisted alias is only as good as the org behind it.
+    const aliases = isCommand(words, 'alias set') || isCommand(words, 'alias unset')
+      ? args.map((a) => a.split('=')[0])
+      : login ? flagValues(args, ['--alias', '-a', '--setalias']) : [];
+    const repointed = aliases.find((a) => allowed.includes(a.toLowerCase()));
+    if (repointed) {
+      reasons.push(`'${cmd}' could point the allowlisted alias '${repointed}' to another org. A person has to do this in their own terminal.`);
+      continue;
+    }
 
-    const target = flagValue(args, TARGET_FLAGS) || env.SF_TARGET_ORG || env.SFDX_DEFAULTUSERNAME || null;
-    const hub = flagValue(args, HUB_FLAGS) || env.SF_TARGET_DEV_HUB || null;
-    const orgCommand = matchesTopic(words);
+    let targets = flagValues(args, TARGET_FLAGS);
+    if (!targets.length) targets = [env.SF_TARGET_ORG || env.SFDX_DEFAULTUSERNAME].filter(Boolean);
+    const usesHub = words.includes('package') || words.includes('org');
+    let hubs = flagValues(args, usesHub ? [...HUB_FLAGS, '-v'] : HUB_FLAGS); // elsewhere -v is --values
+    if (!hubs.length && env.SF_TARGET_DEV_HUB) hubs = [env.SF_TARGET_DEV_HUB];
 
-    if (orgCommand && !target && config.requireExplicitTargetOrg) {
+    if (!isLocal(words, args) && !targets.length && !(usesHub && hubs.length) && config.requireExplicitTargetOrg) {
       reasons.push(`'${cmd}' has no --target-org. Implicit default orgs are blocked so the agent cannot hit the wrong org; add --target-org <alias>.`);
     }
-    for (const [label, value] of [['target org', target], ['dev hub', hub]]) {
-      if (value && allowed.length && !allowed.includes(value.toLowerCase())) {
-        reasons.push(`${label} '${value}' is not in the project allowlist (${config.allowedOrgs.join(', ')}). Refusing '${cmd}'.`);
+    for (const [label, values] of [['target org', targets], ['dev hub', hubs]]) {
+      for (const value of new Set(values)) {
+        if (allowed.length && !allowed.includes(value.toLowerCase())) {
+          reasons.push(`${label} '${value}' is not in the project allowlist (${config.allowedOrgs.join(', ')}). Refusing '${cmd}'.`);
+        }
       }
     }
     if (config.blockRunAllTests) {
-      const level = flagValue(args, ['--test-level', '-l']);
-      if (level && /^(RunAllTestsInOrg|RunLocalTests)$/i.test(level)) {
+      const level = flagValues(args, ['--test-level', '-l']).find((l) => /^(RunAllTestsInOrg|RunLocalTests)$/i.test(l));
+      if (level) {
         reasons.push(`--test-level ${level} runs tests you do not own on a shared org. Use RunSpecifiedTests with --tests <YourTestClass>.`);
       }
     }

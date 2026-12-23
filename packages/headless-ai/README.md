@@ -32,7 +32,7 @@ Everything here was built and run against **one personal Salesforce Developer Ed
 ```mermaid
 flowchart LR
     U["User"] --> C["Claude<br/>(via Prompt Builder today;<br/>Claude Code / MCP client implemented)"]
-    U -.->|"or in a browser"| W["React app (web/)<br/>-> local backend app/src/server/index.ts<br/>127.0.0.1, holds the Salesforce session"]
+    U -.->|"or in a browser"| W["React app (apps/demo-portal)<br/>-> local backend app/src/server/index.ts<br/>127.0.0.1, holds the Salesforce session"]
     W --> C
     C -->|"tool calls"| T["Tool layer<br/>app/src/tools/registry.ts<br/>read tools + propose_* tools"]
     T -->|"REST query, describe,<br/>Composite reads"| SF[("Salesforce<br/>Developer Edition")]
@@ -67,7 +67,7 @@ Not measured: tokens and cost per task. The Prompt Builder REST response does no
 
 ## UC8 web app
 
-A React + TypeScript app (`web/`) talks only to a local Express backend (`app/src/server/index.ts`) bound to 127.0.0.1. The backend holds the Salesforce session of the integration user and runs the same tool registry as the MCP server and the evals. The browser gets answers, tool traces and proposals, never a token. Approving needs an explicit "I reviewed this change" checkbox in the UI plus `confirm: true` in the request. Every state-changing request needs an `X-HAL-Client` header, which gives basic CSRF protection. It is not login.
+A React + TypeScript app (`apps/demo-portal/`) talks only to a local Express backend (`app/src/server/index.ts`) bound to 127.0.0.1. The backend holds the Salesforce session of the integration user and runs the same tool registry as the MCP server and the evals. The browser gets answers, tool traces and proposals, never a token. Approving needs an explicit "I reviewed this change" checkbox in the UI plus `confirm: true` in the request. Every state-changing request needs an `X-HAL-Client` header, which gives basic CSRF protection. It is not login.
 
 Run once per flow on 16 December 2026, manually in a browser, with security checks by curl. Evidence: [`evals/results/uc8-web-app.json`](evals/results/uc8-web-app.json).
 
@@ -127,7 +127,7 @@ The Agentforce scripts (`app/scripts/agentforce-eval.ts`, `agent-probe.ts`) have
 | `app/src/agentforce/agentApi.ts` | Agent API client (session, message, end) |
 | `app/src/cli/proposals.ts` | Approval CLI (`npm run approve`) |
 | `app/src/server/index.ts` | UC8 backend: Express on 127.0.0.1, holds the Salesforce session, chat + approve/reject endpoints |
-| `web/` | UC8 React + TypeScript UI. Talks only to the local backend; no Salesforce credentials in the browser |
+| `apps/demo-portal/` | UC8 React + TypeScript UI. Talks only to the local backend; no Salesforce credentials in the browser |
 | `app/scripts/` | Live checks, evals, benchmarks, probes |
 | `app/test/guard.test.ts` | Unit tests for the production guard (F8 regression); 6/6 passed on 16 December 2026 (`evals/results/test-runs.txt`) |
 | `force-app/` | Apex, Flow, permission sets, sharing rule, audit object, prompt templates, agent metadata |

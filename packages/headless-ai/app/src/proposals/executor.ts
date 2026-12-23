@@ -48,16 +48,17 @@ export class ProposalExecutor {
       case 'apex_close_case':
         return this.executeApex(p);
       case 'apex_resolve_request':
-        return this.executeResolveRequest(p);
+        return this.executeResolveRequest(p, approver);
     }
   }
 
   /** Optimistic concurrency: refuse if the record changed since the proposal was shown to the human. */
   private async assertNotStale(p: Proposal): Promise<void> {
-    const fields = Object.keys(p.before).filter((f) => f !== 'Id');
+    const expected: Record<string, unknown> = { ...p.before, ...(p.recordVersion ? { LastModifiedDate: p.recordVersion } : {}) };
+    const fields = Object.keys(expected).filter((f) => f !== 'Id');
     if (!fields.length) return;
     const current = await this.client.request<Record<string, unknown>>('GET', this.client.dataPath(`/sobjects/${p.objectName}/${p.recordId}?fields=${fields.join(',')}`));
-    const changed = fields.filter((f) => (current[f] ?? null) !== (p.before[f] ?? null));
+    const changed = fields.filter((f) => (current[f] ?? null) !== (expected[f] ?? null));
     if (changed.length) {
       throw new ProposalStateError('STALE', `Record changed since the proposal was created (${changed.join(', ')}). Ask the assistant for a fresh proposal.`);
     }
@@ -89,10 +90,14 @@ export class ProposalExecutor {
           referenceId: 'audit',
           body: { ...this.auditBody(p, action, approver), Outcome__c: 'Succeeded', Result_JSON__c: JSON.stringify({ applied: p.changes }) },
         },
-        { method: 'PATCH', url: this.client.dataPath(`/sobjects/${p.objectName}/${p.recordId}`), referenceId: 'update', body: p.changes },
+        { method: 'PATCH', url: this.client.dataPath(`/sobjects/${p.objectName}/${p.recordId}`), referenceId: 'update', ...(p.recordVersion ? { httpHeaders: { 'If-Unmodified-Since': new Date(p.recordVersion).toUTCString() } } : {}), body: p.changes },
       ],
     });
     const failure = res.compositeResponse.find((r) => r.httpStatusCode >= 400 && !isRollbackOnly(r.body));
+    if (failure?.httpStatusCode === 412) {
+      // Someone saved the record between our check and the write. Salesforce rolled both rows back.
+      throw new ProposalStateError('STALE', 'Record changed while the approval was being written. Ask the assistant for a fresh proposal.');
+    }
     if (failure) {
       const err = classifyHttpError(failure.httpStatusCode, failure.body);
       await this.recordFailure(p, action, approver, err);
@@ -132,11 +137,11 @@ export class ProposalExecutor {
     return { ok: v.success === true, code: v.code, message: v.message, auditRecordId: v.auditId, errors: r?.errors ?? undefined };
   }
 
-  private async executeResolveRequest(p: Proposal): Promise<{ ok: boolean } & Record<string, unknown>> {
+  private async executeResolveRequest(p: Proposal, approver: string): Promise<{ ok: boolean } & Record<string, unknown>> {
     await this.assertNotStale(p);
     // Idempotency, business rules and the audit row are enforced inside Apex (SrmResolutionService).
     const out = await this.client.request<ActionResult[]>('POST', this.client.dataPath('/actions/custom/apex/SrmResolveRequestAction'), {
-      inputs: [{ requestId: p.recordId, resolution: p.changes.resolution ?? '', idempotencyKey: p.id, channel: p.channel.slice(0, 40) }],
+      inputs: [{ requestId: p.recordId, resolution: p.changes.resolution ?? '', idempotencyKey: p.id, proposalId: p.id, approvedBy: approver.slice(0, 120), channel: p.channel.slice(0, 40) }],
     });
     const v = out[0]?.outputValues ?? {};
     return { ok: v.success === true, code: v.code, message: v.message, auditRecordId: v.auditId, errors: out[0]?.errors ?? undefined };

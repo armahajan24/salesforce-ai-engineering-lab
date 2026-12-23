@@ -15,6 +15,8 @@ export interface Proposal {
   changes: Record<string, string | null>;
   /** Values read from Salesforce when the proposal was created. Used for the diff and the stale check. */
   before: Record<string, unknown>;
+  /** LastModifiedDate when the proposal was created. Any later edit of the record makes the proposal stale. */
+  recordVersion?: string;
   rationale: string;
   channel: string;
   createdAt: string;
