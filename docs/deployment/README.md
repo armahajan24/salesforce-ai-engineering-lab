@@ -19,6 +19,6 @@ Published on 2026-12-23 by the owner's decision. The privacy scan of files, hist
 - [ ] A person has read the README, the results and the LinkedIn content
 - [ ] The org alias and test user names in the docs are acceptable to publish
 - [ ] Employer policy on side projects and open source has been checked
-- [ ] GitHub secret scanning and push protection are on
+- [x] GitHub secret scanning and push protection are on
 - [ ] Decide what happens to the four original repositories: one of them public next to this one would confuse readers
 - [ ] A person has approved a change in the terminal once, so that claim is no longer "not verified"
