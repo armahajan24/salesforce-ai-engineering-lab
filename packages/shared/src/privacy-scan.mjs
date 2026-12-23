@@ -58,7 +58,7 @@ export function scanRepo(root, { history = false } = {}) {
     let file = '';
     for (const line of git('log', '-p', '--all', '--format=commit %h%n%an <%ae>%n%B').split('\n')) {
       if (/^commit [0-9a-f]{7,}$/.test(line)) commit = line.slice(7);
-      else if (line.startsWith('+++ b/')) file = line.slice(6);
+      else if (line.startsWith('diff --git ')) file = line.replace(/^.* b\//, ''); // also set for deleted files, which have no `+++ b/`
       else if (!SKIP_FILE.test(file)) for (const h of scanText(`${commit}:${file}`, line, denylist)) hits.push({ ...h, line: null });
     }
   }

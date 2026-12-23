@@ -1,11 +1,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import sfCommand from '../../engineering-toolkit/plugins/sf-ai-toolkit/lib/sf-command.js';
 import { loadLabConfig, LAB_ROOT } from '../src/config.mjs';
-import { scanText } from '../src/privacy-scan.mjs';
+import { scanRepo, scanText } from '../src/privacy-scan.mjs';
 import { sfJson, winQuote } from '../src/sf-cli.mjs';
 
 const found = (cmd) => sfCommand.sfInvocations(cmd).map((i) => i.words.join(' '));
@@ -59,4 +60,24 @@ test('privacy scan reports the kind, never the matched text', () => {
   for (const real of ['mybakery', 'orgfarm-1a2b-dev-ed.develop', 'bakery--uat.sandbox']) {
     assert.equal(scanText('f.md', `https://${real}.my.` + 'salesforce.com')[0]?.kind, 'instance domain', real);
   }
+});
+
+test('history scan names the right file, also when a file was deleted', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'scan-'));
+  const git = (...a) => execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.com', ...a], { cwd: root, stdio: 'pipe' });
+  const address = ['someone', 'corp.test'].join('@');
+  git('init', '-q');
+  fs.writeFileSync(path.join(root, 'package-lock.json'), address);
+  fs.writeFileSync(path.join(root, 'secret.txt'), address);
+  fs.writeFileSync(path.join(root, 'a.txt'), 'one');
+  git('add', '-A');
+  git('commit', '-qm', 'add');
+  fs.writeFileSync(path.join(root, 'a.txt'), 'two');
+  fs.rmSync(path.join(root, 'package-lock.json'));
+  fs.rmSync(path.join(root, 'secret.txt'));
+  git('add', '-A');
+  git('commit', '-qm', 'remove');
+  const files = scanRepo(root, { history: true }).hits.map((h) => h.where.split(':')[1]);
+  fs.rmSync(root, { recursive: true, force: true });
+  assert.deepEqual(files, ['secret.txt', 'secret.txt']);
 });
