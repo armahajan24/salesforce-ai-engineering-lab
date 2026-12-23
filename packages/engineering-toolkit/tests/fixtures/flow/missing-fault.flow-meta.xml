@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Account_Update_Risk (anti-pattern fixture). Updates the Account's risk score with no fault connector.</description>
+    <interviewLabel>Account_Update_Risk {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Account Update Risk</label>
+    <processType>AutoLaunchedFlow</processType>
+    <status>Draft</status>
+    <start>
+        <locationX>50</locationX>
+        <locationY>50</locationY>
+        <connector>
+            <targetReference>Update_Account</targetReference>
+        </connector>
+    </start>
+
+    <recordUpdates>
+        <name>Update_Account</name>
+        <label>Update Account</label>
+        <locationX>176</locationX>
+        <locationY>158</locationY>
+        <inputReference>recAccount</inputReference>
+    </recordUpdates>
+
+    <variables>
+        <name>recAccount</name>
+        <dataType>SObject</dataType>
+        <objectType>Account</objectType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

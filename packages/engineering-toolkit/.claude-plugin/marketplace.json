@@ -1,0 +1,28 @@
+{
+  "name": "salesforce-ai-engineering-toolkit",
+  "owner": {
+    "name": "Akshay Mahajan",
+    "url": "https://github.com/armahajan24"
+  },
+  "metadata": {
+    "description": "Salesforce AI Engineering Lab: Claude Code plugins for AI-assisted Salesforce development with deterministic guard rails.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "sf-ai-toolkit",
+      "source": "./plugins/sf-ai-toolkit",
+      "description": "Deterministic Apex/LWC/Flow/permission analyzers in the edit loop, an sf CLI org-allowlist guard, metadata impact analysis, preflight, scoped subagents and skills. Complements the official salesforce-development plugin.",
+      "version": "0.1.0",
+      "category": "development",
+      "tags": [
+        "salesforce",
+        "apex",
+        "lwc",
+        "flow",
+        "agentforce",
+        "security"
+      ]
+    }
+  ]
+}

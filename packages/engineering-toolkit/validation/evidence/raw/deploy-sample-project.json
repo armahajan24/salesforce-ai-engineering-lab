@@ -1,0 +1,241 @@
+{
+  "status": 0,
+  "result": {
+    "checkOnly": false,
+    "completedDate": "2026-12-16T18:53:00.000Z",
+    "createdBy": "005<REDACTED>",
+    "createdByName": "<REDACTED>",
+    "createdDate": "2026-12-16T18:52:47.000Z",
+    "details": {
+      "componentSuccesses": [
+        {
+          "changed": true,
+          "componentType": "ApexClass",
+          "created": true,
+          "createdDate": "2026-12-16T18:52:48.000Z",
+          "deleted": false,
+          "fileName": "classes/TkContactRollupService.cls",
+          "fullName": "TkContactRollupService",
+          "id": "01p<REDACTED>",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "ApexClass",
+          "created": true,
+          "createdDate": "2026-12-16T18:52:48.000Z",
+          "deleted": false,
+          "fileName": "classes/TkContactRollupServiceTest.cls",
+          "fullName": "TkContactRollupServiceTest",
+          "id": "01p<REDACTED>",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "",
+          "created": false,
+          "createdDate": "2026-12-16T18:52:48.000Z",
+          "deleted": false,
+          "fileName": "package.xml",
+          "fullName": "package.xml",
+          "success": true
+        }
+      ],
+      "runTestResult": {
+        "codeCoverage": [
+          {
+            "id": "01p<REDACTED>",
+            "locationsCovered": [
+              {
+                "column": "0",
+                "line": "7",
+                "numExecutions": "0",
+                "time": "-1.0"
+              },
+              {
+                "column": "0",
+                "line": "8",
+                "numExecutions": "0",
+                "time": "-1.0"
+              },
+              {
+                "column": "0",
+                "line": "9",
+                "numExecutions": "0",
+                "time": "-1.0"
+              },
+              {
+                "column": "0",
+                "line": "11",
+                "numExecutions": "0",
+                "time": "-1.0"
+              },
+              {
+                "column": "0",
+                "line": "12",
+                "numExecutions": "0",
+                "time": "-1.0"
+              },
+              {
+                "column": "0",
+                "line": "13",
+                "numExecutions": "0",
+                "time": "-1.0"
+              },
+              {
+                "column": "0",
+                "line": "16",
+                "numExecutions": "0",
+                "time": "-1.0"
+              },
+              {
+                "column": "0",
+                "line": "19",
+                "numExecutions": "0",
+                "time": "-1.0"
+              },
+              {
+                "column": "0",
+                "line": "20",
+                "numExecutions": "0",
+                "time": "-1.0"
+              },
+              {
+                "column": "0",
+                "line": "22",
+                "numExecutions": "0",
+                "time": "-1.0"
+              },
+              {
+                "column": "0",
+                "line": "23",
+                "numExecutions": "0",
+                "time": "-1.0"
+              },
+              {
+                "column": "0",
+                "line": "24",
+                "numExecutions": "0",
+                "time": "-1.0"
+              },
+              {
+                "column": "0",
+                "line": "25",
+                "numExecutions": "0",
+                "time": "-1.0"
+              },
+              {
+                "column": "0",
+                "line": "27",
+                "numExecutions": "0",
+                "time": "-1.0"
+              }
+            ],
+            "name": "TkContactRollupService",
+            "namespace": null,
+            "numLocations": 14,
+            "numLocationsNotCovered": 0,
+            "type": "Class",
+            "dmlInfo": [],
+            "locationsNotCovered": [],
+            "methodInfo": [],
+            "soqlInfo": [],
+            "soslInfo": []
+          }
+        ],
+        "flowCoverage": [
+          {
+            "elementsNotCovered": [
+              "create_audit",
+              "log_error",
+              "mark_escalated"
+            ],
+            "flowId": "301gK00002184EX",
+            "flowName": "TF_Order_Escalation",
+            "flowNamespace": null,
+            "numElements": 3,
+            "numElementsNotCovered": 3,
+            "processType": "AutoLaunchedFlow"
+          }
+        ],
+        "numFailures": 0,
+        "numTestsRun": 3,
+        "successes": [
+          {
+            "id": "01p<REDACTED>",
+            "methodName": "accountWithoutContactsGetsZero",
+            "name": "TkContactRollupServiceTest",
+            "namespace": null,
+            "time": 159
+          },
+          {
+            "id": "01p<REDACTED>",
+            "methodName": "emptyInputIsANoOp",
+            "name": "TkContactRollupServiceTest",
+            "namespace": null,
+            "time": 98
+          },
+          {
+            "id": "01p<REDACTED>",
+            "methodName": "stampsCountsForTwoHundredAccounts",
+            "name": "TkContactRollupServiceTest",
+            "namespace": null,
+            "time": 3023
+          }
+        ],
+        "totalTime": 10254,
+        "codeCoverageWarnings": [],
+        "failures": [],
+        "flowCoverageWarnings": []
+      },
+      "componentFailures": []
+    },
+    "done": true,
+    "id": "0Af<REDACTED>",
+    "ignoreWarnings": false,
+    "lastModifiedDate": "2026-12-16T18:53:00.000Z",
+    "numberComponentErrors": 0,
+    "numberComponentsDeployed": 2,
+    "numberComponentsTotal": 2,
+    "numberFiles": "6",
+    "numberTestErrors": 0,
+    "numberTestsCompleted": 3,
+    "numberTestsTotal": 3,
+    "rollbackOnError": true,
+    "runTestsEnabled": true,
+    "startDate": "2026-12-16T18:52:48.000Z",
+    "status": "Succeeded",
+    "success": true,
+    "zipSize": 2616,
+    "deployExtensionResults": [],
+    "files": [
+      {
+        "fullName": "TkContactRollupService",
+        "type": "ApexClass",
+        "state": "Created",
+        "filePath": "C:\\salesforce-ai-engineering-toolkit\\validation\\sample-project\\force-app\\main\\default\\classes\\TkContactRollupService.cls"
+      },
+      {
+        "fullName": "TkContactRollupService",
+        "type": "ApexClass",
+        "state": "Created",
+        "filePath": "C:\\salesforce-ai-engineering-toolkit\\validation\\sample-project\\force-app\\main\\default\\classes\\TkContactRollupService.cls-meta.xml"
+      },
+      {
+        "fullName": "TkContactRollupServiceTest",
+        "type": "ApexClass",
+        "state": "Created",
+        "filePath": "C:\\salesforce-ai-engineering-toolkit\\validation\\sample-project\\force-app\\main\\default\\classes\\TkContactRollupServiceTest.cls"
+      },
+      {
+        "fullName": "TkContactRollupServiceTest",
+        "type": "ApexClass",
+        "state": "Created",
+        "filePath": "C:\\salesforce-ai-engineering-toolkit\\validation\\sample-project\\force-app\\main\\default\\classes\\TkContactRollupServiceTest.cls-meta.xml"
+      }
+    ],
+    "zipFileCount": 6,
+    "deployUrl": "https://<ORG>.my.salesforce.com/lightning/setup/DeployStatus/page?address=%2Fchangemgmt%2FmonitorDeploymentsDetails.apexp%3FasyncId%3D0AfgK00000eJkpkSAC%26retURL%3D%252Fchangemgmt%252FmonitorDeployment.apexp"
+  },
+  "warnings": []
+}

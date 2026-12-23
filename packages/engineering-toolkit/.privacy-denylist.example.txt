@@ -1,0 +1,6 @@
+# Copy to .privacy-denylist.txt (git-ignored) or point SFAI_PRIVACY_DENYLIST at a file
+# outside the repo. One term per line; lines starting with # are ignored.
+# These are placeholders. Never commit the real list.
+ExampleEmployerName
+example-client-name
+SomeOtherOrgAlias

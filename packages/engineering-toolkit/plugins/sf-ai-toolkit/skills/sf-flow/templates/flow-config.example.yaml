@@ -1,0 +1,26 @@
+# Copy to <repo-root>/.claude/flow-config.yaml and edit to match your team's
+# conventions. If this file is absent, the skill uses exactly these values as
+# defaults — see SKILL.md §1.
+
+flow_rules:
+  # Anything over this many elements is a signal to consider decomposing into
+  # subflows (not an automatic requirement — see patterns/orchestrator.md).
+  max_elements: 40
+
+  naming:
+    variables: camelCase          # varX / colX / recX / constX prefixes — see rules/naming.md
+    flows: PascalCase             # <Object>_Before_Save / <Object>_After_Save
+
+  require_descriptions: true
+
+  # required | recommended | off
+  require_fault_paths: recommended
+
+  warn_dml_inside_loop: true
+  warn_get_inside_loop: true
+
+  # Suggest extracting reusable subflows when a Flow takes on more than one
+  # responsibility, per patterns/orchestrator.md and patterns/subflow.md.
+  prefer_subflows: true
+
+  max_decision_branches: 8

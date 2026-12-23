@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Case_After_Save. When a Case closes, bulk-update related Contacts' LastCaseClosedDate. Bulk-safe (single Get and single Update regardless of batch size) and has fault handling on the DML.</description>
+    <interviewLabel>Case_After_Save {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Case After Save</label>
+    <processType>AutoLaunchedFlow</processType>
+    <status>Active</status>
+    <start>
+        <locationX>50</locationX>
+        <locationY>50</locationY>
+        <connector>
+            <targetReference>Get_Contacts</targetReference>
+        </connector>
+        <object>Case</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Status</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Closed</stringValue>
+            </value>
+        </filters>
+    </start>
+
+    <recordLookups>
+        <name>Get_Contacts</name>
+        <label>Get Contacts</label>
+        <locationX>176</locationX>
+        <locationY>158</locationY>
+        <connector>
+            <targetReference>Loop_Contacts</targetReference>
+        </connector>
+        <object>Contact</object>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>AccountId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.AccountId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+    </recordLookups>
+
+    <loops>
+        <name>Loop_Contacts</name>
+        <label>Loop Contacts</label>
+        <locationX>176</locationX>
+        <locationY>266</locationY>
+        <collectionReference>Get_Contacts</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Assign_Update_To_Collection</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Update_Contacts</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+
+    <assignments>
+        <name>Assign_Update_To_Collection</name>
+        <label>Assign Update To Collection</label>
+        <locationX>176</locationX>
+        <locationY>374</locationY>
+        <connector>
+            <targetReference>Loop_Contacts</targetReference>
+        </connector>
+        <assignmentItems>
+            <assignToReference>colContactsToUpdate</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>Loop_Contacts</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+
+    <recordUpdates>
+        <name>Update_Contacts</name>
+        <label>Update Contacts</label>
+        <locationX>176</locationX>
+        <locationY>482</locationY>
+        <faultConnector>
+            <targetReference>Log_Error</targetReference>
+        </faultConnector>
+        <inputReference>colContactsToUpdate</inputReference>
+    </recordUpdates>
+
+    <assignments>
+        <name>Log_Error</name>
+        <label>Log Error</label>
+        <locationX>400</locationX>
+        <locationY>482</locationY>
+        <assignmentItems>
+            <assignToReference>varErrorMessage</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+
+    <variables>
+        <name>colContactsToUpdate</name>
+        <dataType>SObject</dataType>
+        <objectType>Contact</objectType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>varErrorMessage</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

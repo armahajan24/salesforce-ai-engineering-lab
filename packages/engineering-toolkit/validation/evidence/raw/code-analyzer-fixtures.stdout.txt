@@ -1,0 +1,625 @@
+ »   Warning: @salesforce/cli update available from 2.159.7 to 2.161.16.
+
+Streaming logs in real time to:
+    <HOME>\AppData\Local\Temp\sfca-2026_12_16_13_55_02_665.log
+
+Selecting rules... Eligible engines: retire-js, regex, uibundle, eslint, apexguru, cpd, pmd, flow, sfge; Completion: 0%; Elapsed time: 0sSelecting rules... Eligible engines: retire-js, regex, uibundle, eslint, apexguru, cpd, pmd, flow, sfge; Completion: 11%; Elapsed time: 0sSelecting rules... Eligible engines: retire-js, regex, uibundle, eslint, apexguru, cpd, pmd, flow, sfge; Completion: 22%; Elapsed time: 0sSelecting rules... Eligible engines: retire-js, regex, uibundle, eslint, apexguru, cpd, pmd, flow, sfge; Completion: 23%; Elapsed time: 0sSelecting rules... Eligible engines: retire-js, regex, uibundle, eslint, apexguru, cpd, pmd, flow, sfge; Completion: 24%; Elapsed time: 1sSelecting rules... Eligible engines: retire-js, regex, uibundle, eslint, apexguru, cpd, pmd, flow, sfge; Completion: 26%; Elapsed time: 1sSelecting rules... Eligible engines: retire-js, regex, uibundle, eslint, apexguru, cpd, pmd, flow, sfge; Completion: 28%; Elapsed time: 1sSelecting rules... Eligible engines: retire-js, regex, uibundle, eslint, apexguru, cpd, pmd, flow, sfge; Completion: 30%; Elapsed time: 1sSelecting rules... Eligible engines: retire-js, regex, uibundle, eslint, apexguru, cpd, pmd, flow, sfge; Completion: 31%; Elapsed time: 1sSelecting rules... Eligible engines: retire-js, regex, uibundle, eslint, apexguru, cpd, pmd, flow, sfge; Completion: 32%; Elapsed time: 2sSelecting rules... Eligible engines: retire-js, regex, uibundle, eslint, apexguru, cpd, pmd, flow, sfge; Completion: 33%; Elapsed time: 2sSelecting rules... Eligible engines: retire-js, regex, uibundle, eslint, apexguru, cpd, pmd, flow, sfge; Completion: 44%; Elapsed time: 2sSelecting rules... Eligible engines: retire-js, regex, uibundle, eslint, apexguru, cpd, pmd, flow, sfge; Completion: 48%; Elapsed time: 2sSelecting rules... Eligible engines: retire-js, regex, uibundle, eslint, apexguru, cpd, pmd, flow, sfge; Completion: 55%; Elapsed time: 2sSelecting rules... Eligible engines: retire-js, regex, uibundle, eslint, apexguru, cpd, pmd, flow, sfge; Completion: 66%; Elapsed time: 2sSelecting rules... Eligible engines: retire-js, regex, uibundle, eslint, apexguru, cpd, pmd, flow, sfge; Completion: 67%; Elapsed time: 2sSelecting rules... Eligible engines: retire-js, regex, uibundle, eslint, apexguru, cpd, pmd, flow, sfge; Completion: 68%; Elapsed time: 2sSelecting rules... Eligible engines: retire-js, regex, uibundle, eslint, apexguru, cpd, pmd, flow, sfge; Completion: 77%; Elapsed time: 2sSelecting rules... Eligible engines: retire-js, regex, uibundle, eslint, apexguru, cpd, pmd, flow, sfge; Completion: 79%; Elapsed time: 2sSelecting rules... Eligible engines: retire-js, regex, uibundle, eslint, apexguru, cpd, pmd, flow, sfge; Completion: 80%; Elapsed time: 2sSelecting rules... Eligible engines: retire-js, regex, uibundle, eslint, apexguru, cpd, pmd, flow, sfge; Completion: 80%; Elapsed time: 3sSelecting rules... Eligible engines: retire-js, regex, uibundle, eslint, apexguru, cpd, pmd, flow, sfge; Completion: 80%; Elapsed time: 4sSelecting rules... Eligible engines: retire-js, regex, uibundle, eslint, apexguru, cpd, pmd, flow, sfge; Completion: 80%; Elapsed time: 5sSelecting rules... Eligible engines: retire-js, regex, uibundle, eslint, apexguru, cpd, pmd, flow, sfge; Completion: 80%; Elapsed time: 6sSelecting rules... Eligible engines: retire-js, regex, uibundle, eslint, apexguru, cpd, pmd, flow, sfge; Completion: 80%; Elapsed time: 7sSelecting rules... Eligible engines: retire-js, regex, uibundle, eslint, apexguru, cpd, pmd, flow, sfge; Completion: 80%; Elapsed time: 8sSelecting rules... Eligible engines: retire-js, regex, uibundle, eslint, apexguru, cpd, pmd, flow, sfge; Completion: 80%; Elapsed time: 9sSelecting rules... Eligible engines: retire-js, regex, uibundle, eslint, apexguru, cpd, pmd, flow, sfge; Completion: 80%; Elapsed time: 10sSelecting rules... Eligible engines: retire-js, regex, uibundle, eslint, apexguru, cpd, pmd, flow, sfge; Completion: 87%; Elapsed time: 11sSelecting rules... Eligible engines: retire-js, regex, uibundle, eslint, apexguru, cpd, pmd, flow, sfge; Completion: 88%; Elapsed time: 11sSelecting rules... Eligible engines: retire-js, regex, uibundle, eslint, apexguru, cpd, pmd, flow, sfge; Completion: 89%; Elapsed time: 11sSelecting rules... Eligible engines: retire-js, regex, uibundle, eslint, apexguru, cpd, pmd, flow, sfge; Completion: 90%; Elapsed time: 11sSelecting rules... Eligible engines: retire-js, regex, uibundle, eslint, apexguru, cpd, pmd, flow, sfge; Completion: 90%; Elapsed time: 12sSelecting rules... Eligible engines: retire-js, regex, uibundle, eslint, apexguru, cpd, pmd, flow, sfge; Completion: 97%; Elapsed time: 13sSelecting rules... Eligible engines: retire-js, regex, uibundle, eslint, apexguru, cpd, pmd, flow, sfge; Completion: 98%; Elapsed time: 13sSelecting rules... Eligible engines: retire-js, regex, uibundle, eslint, apexguru, cpd, pmd, flow, sfge; Completion: 99%; Elapsed time: 13sSelecting rules... Eligible engines: retire-js, regex, uibundle, eslint, apexguru, cpd, pmd, flow, sfge; Completion: 100%; Elapsed time: 13sSelecting rules... done.
+Executing rules... 0 of 1 engines finished after 0s.
+- retire-js at 0% completion.Executing rules... 0 of 2 engines finished after 0s.
+- retire-js at 0% completion.
+- regex at 0% completion.Executing rules... 0 of 3 engines finished after 0s.
+- retire-js at 0% completion.
+- regex at 0% completion.
+- cpd at 0% completion.Executing rules... 0 of 3 engines finished after 0s.
+- retire-js at 0% completion.
+- regex at 0% completion.
+- cpd at 2% completion.Executing rules... 0 of 3 engines finished after 0s.
+- retire-js at 0% completion.
+- regex at 0% completion.
+- cpd at 5% completion.Executing rules... 0 of 3 engines finished after 0s.
+- retire-js at 0% completion.
+- regex at 0% completion.
+- cpd at 9.65% completion.Executing rules... 0 of 4 engines finished after 0s.
+- retire-js at 0% completion.
+- regex at 0% completion.
+- cpd at 9.65% completion.
+- eslint at 0% completion.Executing rules... 0 of 5 engines finished after 0s.
+- retire-js at 0% completion.
+- regex at 0% completion.
+- cpd at 9.65% completion.
+- eslint at 0% completion.
+- flow at 0% completion.Executing rules... 0 of 5 engines finished after 0s.
+- retire-js at 0% completion.
+- regex at 0% completion.
+- cpd at 9.65% completion.
+- eslint at 0% completion.
+- flow at 10% completion.Executing rules... 0 of 6 engines finished after 0s.
+- retire-js at 0% completion.
+- regex at 0% completion.
+- cpd at 9.65% completion.
+- eslint at 0% completion.
+- flow at 10% completion.
+- pmd at 0% completion.Executing rules... 0 of 6 engines finished after 0s.
+- retire-js at 0% completion.
+- regex at 0% completion.
+- cpd at 9.65% completion.
+- eslint at 0% completion.
+- flow at 10% completion.
+- pmd at 2% completion.Executing rules... 0 of 6 engines finished after 0s.
+- retire-js at 0% completion.
+- regex at 0% completion.
+- cpd at 9.65% completion.
+- eslint at 0% completion.
+- flow at 10% completion.
+- pmd at 6.86% completion.Executing rules... 0 of 6 engines finished after 0s.
+- retire-js at 0% completion.
+- regex at 0% completion.
+- cpd at 14.3% completion.
+- eslint at 0% completion.
+- flow at 10% completion.
+- pmd at 6.86% completion.Executing rules... 0 of 6 engines finished after 0s.
+- retire-js at 0% completion.
+- regex at 0% completion.
+- cpd at 14.3% completion.
+- eslint at 0% completion.
+- flow at 10% completion.
+- pmd at 10.58% completion.Executing rules... 0 of 6 engines finished after 0s.
+- retire-js at 0% completion.
+- regex at 0% completion.
+- cpd at 14.3% completion.
+- eslint at 0% completion.
+- flow at 10% completion.
+- pmd at 14.3% completion.Executing rules... 1 of 6 engines finished after 0s.
+- retire-js at 0% completion.
+- regex at 100% completion.
+- cpd at 14.3% completion.
+- eslint at 0% completion.
+- flow at 10% completion.
+- pmd at 14.3% completion.Executing rules... 1 of 6 engines finished after 1s.
+- retire-js at 0% completion.
+- regex at 100% completion.
+- cpd at 14.3% completion.
+- eslint at 0% completion.
+- flow at 10% completion.
+- pmd at 14.3% completion.Executing rules... 2 of 6 engines finished after 1s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 14.3% completion.
+- eslint at 0% completion.
+- flow at 10% completion.
+- pmd at 14.3% completion.Executing rules... 2 of 6 engines finished after 1s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 15.15% completion.
+- eslint at 0% completion.
+- flow at 10% completion.
+- pmd at 14.3% completion.Executing rules... 2 of 6 engines finished after 1s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 15.99% completion.
+- eslint at 0% completion.
+- flow at 10% completion.
+- pmd at 14.3% completion.Executing rules... 2 of 6 engines finished after 1s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 16.84% completion.
+- eslint at 0% completion.
+- flow at 10% completion.
+- pmd at 14.3% completion.Executing rules... 2 of 6 engines finished after 1s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 17.68% completion.
+- eslint at 0% completion.
+- flow at 10% completion.
+- pmd at 14.3% completion.Executing rules... 2 of 6 engines finished after 1s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 18.53% completion.
+- eslint at 0% completion.
+- flow at 10% completion.
+- pmd at 14.3% completion.Executing rules... 2 of 6 engines finished after 1s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 19.37% completion.
+- eslint at 0% completion.
+- flow at 10% completion.
+- pmd at 14.3% completion.Executing rules... 2 of 6 engines finished after 1s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 20.22% completion.
+- eslint at 0% completion.
+- flow at 10% completion.
+- pmd at 14.3% completion.Executing rules... 2 of 6 engines finished after 1s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 21.06% completion.
+- eslint at 0% completion.
+- flow at 10% completion.
+- pmd at 14.3% completion.Executing rules... 2 of 6 engines finished after 1s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 21.91% completion.
+- eslint at 0% completion.
+- flow at 10% completion.
+- pmd at 14.3% completion.Executing rules... 2 of 6 engines finished after 1s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 22.75% completion.
+- eslint at 0% completion.
+- flow at 10% completion.
+- pmd at 14.3% completion.Executing rules... 2 of 6 engines finished after 1s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 23.6% completion.
+- eslint at 0% completion.
+- flow at 10% completion.
+- pmd at 14.3% completion.Executing rules... 2 of 6 engines finished after 1s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 24.45% completion.
+- eslint at 0% completion.
+- flow at 10% completion.
+- pmd at 14.3% completion.Executing rules... 2 of 6 engines finished after 1s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 25.29% completion.
+- eslint at 0% completion.
+- flow at 10% completion.
+- pmd at 14.3% completion.Executing rules... 2 of 6 engines finished after 1s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 26.14% completion.
+- eslint at 0% completion.
+- flow at 10% completion.
+- pmd at 14.3% completion.Executing rules... 2 of 6 engines finished after 1s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 26.98% completion.
+- eslint at 0% completion.
+- flow at 10% completion.
+- pmd at 14.3% completion.Executing rules... 2 of 6 engines finished after 1s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 27.83% completion.
+- eslint at 0% completion.
+- flow at 10% completion.
+- pmd at 14.3% completion.Executing rules... 2 of 6 engines finished after 1s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 28.67% completion.
+- eslint at 0% completion.
+- flow at 10% completion.
+- pmd at 14.3% completion.Executing rules... 2 of 6 engines finished after 1s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 29.52% completion.
+- eslint at 0% completion.
+- flow at 10% completion.
+- pmd at 14.3% completion.Executing rules... 2 of 6 engines finished after 1s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 30.36% completion.
+- eslint at 0% completion.
+- flow at 10% completion.
+- pmd at 14.3% completion.Executing rules... 2 of 6 engines finished after 1s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 46.43% completion.
+- eslint at 0% completion.
+- flow at 10% completion.
+- pmd at 14.3% completion.Executing rules... 2 of 6 engines finished after 1s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 62.49% completion.
+- eslint at 0% completion.
+- flow at 10% completion.
+- pmd at 14.3% completion.Executing rules... 2 of 6 engines finished after 1s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 78.55% completion.
+- eslint at 0% completion.
+- flow at 10% completion.
+- pmd at 14.3% completion.Executing rules... 2 of 6 engines finished after 1s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 79.4% completion.
+- eslint at 0% completion.
+- flow at 10% completion.
+- pmd at 14.3% completion.Executing rules... 2 of 6 engines finished after 1s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 80.25% completion.
+- eslint at 0% completion.
+- flow at 10% completion.
+- pmd at 14.3% completion.Executing rules... 2 of 6 engines finished after 1s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 81.09% completion.
+- eslint at 0% completion.
+- flow at 10% completion.
+- pmd at 14.3% completion.Executing rules... 2 of 6 engines finished after 1s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 83.63% completion.
+- eslint at 0% completion.
+- flow at 10% completion.
+- pmd at 14.3% completion.Executing rules... 2 of 6 engines finished after 1s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 86.16% completion.
+- eslint at 0% completion.
+- flow at 10% completion.
+- pmd at 14.3% completion.Executing rules... 2 of 6 engines finished after 1s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 88.7% completion.
+- eslint at 0% completion.
+- flow at 10% completion.
+- pmd at 14.3% completion.Executing rules... 2 of 6 engines finished after 2s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 88.7% completion.
+- eslint at 0% completion.
+- flow at 10% completion.
+- pmd at 14.3% completion.Executing rules... 2 of 6 engines finished after 2s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 93.35% completion.
+- eslint at 0% completion.
+- flow at 10% completion.
+- pmd at 14.3% completion.Executing rules... 2 of 6 engines finished after 2s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 98% completion.
+- eslint at 0% completion.
+- flow at 10% completion.
+- pmd at 14.3% completion.Executing rules... 3 of 6 engines finished after 2s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 100% completion.
+- eslint at 0% completion.
+- flow at 10% completion.
+- pmd at 14.3% completion.Executing rules... 3 of 6 engines finished after 2s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 100% completion.
+- eslint at 0% completion.
+- flow at 23.36% completion.
+- pmd at 14.3% completion.Executing rules... 3 of 6 engines finished after 2s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 100% completion.
+- eslint at 0% completion.
+- flow at 36.64% completion.
+- pmd at 14.3% completion.Executing rules... 3 of 6 engines finished after 2s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 100% completion.
+- eslint at 0% completion.
+- flow at 50% completion.
+- pmd at 14.3% completion.Executing rules... 3 of 6 engines finished after 2s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 100% completion.
+- eslint at 0% completion.
+- flow at 63.36% completion.
+- pmd at 14.3% completion.Executing rules... 3 of 6 engines finished after 2s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 100% completion.
+- eslint at 0% completion.
+- flow at 76.64% completion.
+- pmd at 14.3% completion.Executing rules... 4 of 6 engines finished after 2s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 100% completion.
+- eslint at 0% completion.
+- flow at 100% completion.
+- pmd at 14.3% completion.Executing rules... 4 of 6 engines finished after 3s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 100% completion.
+- eslint at 0% completion.
+- flow at 100% completion.
+- pmd at 14.3% completion.Executing rules... 4 of 6 engines finished after 4s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 100% completion.
+- eslint at 0% completion.
+- flow at 100% completion.
+- pmd at 14.3% completion.Executing rules... 4 of 6 engines finished after 5s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 100% completion.
+- eslint at 0% completion.
+- flow at 100% completion.
+- pmd at 14.3% completion.Executing rules... 4 of 6 engines finished after 5s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 100% completion.
+- eslint at 0% completion.
+- flow at 100% completion.
+- pmd at 18.22% completion.Executing rules... 4 of 6 engines finished after 5s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 100% completion.
+- eslint at 0% completion.
+- flow at 100% completion.
+- pmd at 22.13% completion.Executing rules... 4 of 6 engines finished after 5s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 100% completion.
+- eslint at 0% completion.
+- flow at 100% completion.
+- pmd at 26.05% completion.Executing rules... 4 of 6 engines finished after 5s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 100% completion.
+- eslint at 0% completion.
+- flow at 100% completion.
+- pmd at 29.96% completion.Executing rules... 4 of 6 engines finished after 5s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 100% completion.
+- eslint at 0% completion.
+- flow at 100% completion.
+- pmd at 33.88% completion.Executing rules... 4 of 6 engines finished after 5s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 100% completion.
+- eslint at 0% completion.
+- flow at 100% completion.
+- pmd at 37.79% completion.Executing rules... 4 of 6 engines finished after 5s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 100% completion.
+- eslint at 0% completion.
+- flow at 100% completion.
+- pmd at 41.71% completion.Executing rules... 4 of 6 engines finished after 5s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 100% completion.
+- eslint at 0% completion.
+- flow at 100% completion.
+- pmd at 45.63% completion.Executing rules... 4 of 6 engines finished after 5s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 100% completion.
+- eslint at 0% completion.
+- flow at 100% completion.
+- pmd at 49.54% completion.Executing rules... 4 of 6 engines finished after 5s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 100% completion.
+- eslint at 0% completion.
+- flow at 100% completion.
+- pmd at 53.46% completion.Executing rules... 4 of 6 engines finished after 5s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 100% completion.
+- eslint at 0% completion.
+- flow at 100% completion.
+- pmd at 57.37% completion.Executing rules... 4 of 6 engines finished after 5s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 100% completion.
+- eslint at 0% completion.
+- flow at 100% completion.
+- pmd at 61.29% completion.Executing rules... 4 of 6 engines finished after 6s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 100% completion.
+- eslint at 0% completion.
+- flow at 100% completion.
+- pmd at 61.29% completion.Executing rules... 4 of 6 engines finished after 7s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 100% completion.
+- eslint at 0% completion.
+- flow at 100% completion.
+- pmd at 61.29% completion.Executing rules... 4 of 6 engines finished after 7s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 100% completion.
+- eslint at 0% completion.
+- flow at 100% completion.
+- pmd at 65.21% completion.Executing rules... 4 of 6 engines finished after 7s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 100% completion.
+- eslint at 0% completion.
+- flow at 100% completion.
+- pmd at 69.12% completion.Executing rules... 4 of 6 engines finished after 7s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 100% completion.
+- eslint at 0% completion.
+- flow at 100% completion.
+- pmd at 73.04% completion.Executing rules... 4 of 6 engines finished after 7s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 100% completion.
+- eslint at 0% completion.
+- flow at 100% completion.
+- pmd at 76.95% completion.Executing rules... 4 of 6 engines finished after 7s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 100% completion.
+- eslint at 0% completion.
+- flow at 100% completion.
+- pmd at 80.87% completion.Executing rules... 4 of 6 engines finished after 7s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 100% completion.
+- eslint at 0% completion.
+- flow at 100% completion.
+- pmd at 84.78% completion.Executing rules... 4 of 6 engines finished after 7s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 100% completion.
+- eslint at 0% completion.
+- flow at 100% completion.
+- pmd at 88.7% completion.Executing rules... 4 of 6 engines finished after 7s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 100% completion.
+- eslint at 0% completion.
+- flow at 100% completion.
+- pmd at 93.35% completion.Executing rules... 4 of 6 engines finished after 7s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 100% completion.
+- eslint at 0% completion.
+- flow at 100% completion.
+- pmd at 98% completion.Executing rules... 5 of 6 engines finished after 7s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 100% completion.
+- eslint at 0% completion.
+- flow at 100% completion.
+- pmd at 100% completion.Executing rules... 5 of 6 engines finished after 8s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 100% completion.
+- eslint at 0% completion.
+- flow at 100% completion.
+- pmd at 100% completion.Executing rules... 5 of 6 engines finished after 9s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 100% completion.
+- eslint at 0% completion.
+- flow at 100% completion.
+- pmd at 100% completion.Executing rules... 5 of 6 engines finished after 10s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 100% completion.
+- eslint at 0% completion.
+- flow at 100% completion.
+- pmd at 100% completion.Executing rules... 5 of 6 engines finished after 10s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 100% completion.
+- eslint at 51.67% completion.
+- flow at 100% completion.
+- pmd at 100% completion.Executing rules... 5 of 6 engines finished after 11s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 100% completion.
+- eslint at 73.33% completion.
+- flow at 100% completion.
+- pmd at 100% completion.Executing rules... 5 of 6 engines finished after 11s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 100% completion.
+- eslint at 95% completion.
+- flow at 100% completion.
+- pmd at 100% completion.Executing rules... 6 of 6 engines finished after 11s.
+- retire-js at 100% completion.
+- regex at 100% completion.
+- cpd at 100% completion.
+- eslint at 100% completion.
+- flow at 100% completion.
+- pmd at 100% completion.Executing rules... done. Executed rules from retire-js, regex, cpd, eslint, flow, pmd.
+Warning: React version was set to "detect" in eslint-plugin-react settings, but the "react" package is not installed. Assuming latest React version for linting.
+
+Violation file paths relative to 'C:\salesforce-ai-engineering-toolkit\tests\fixtures'.
+  #    Severity       Rule                                         Location                                                                 Message
+ ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  1    2 (High)       pmd:ApexCRUDViolation                        apex\BadAccountService.cls:5:38                                          Validate CRUD permission before SOQL/DML operation or enforce user mode
+  2    2 (High)       pmd:ApexCRUDViolation                        apex\BadAccountService.cls:8:17                                          Validate CRUD permission before SOQL/DML operation or enforce user mode
+  3    2 (High)       pmd:ApexCRUDViolation                        apex\BadAccountService.cls:21:25                                         Validate CRUD permission before SOQL/DML operation or enforce user mode
+  4    2 (High)       pmd:ApexCRUDViolation                        apex\BadAccountService.cls:28:13                                         Validate CRUD permission before SOQL/DML operation or enforce user mode
+  5    2 (High)       pmd:ApexCRUDViolation                        apex\BadAccountService.cls:31:13                                         Validate CRUD permission before SOQL/DML operation or enforce user mode
+  6    2 (High)       pmd:ApexCRUDViolation                        apex\BadOpportunityTrigger.trigger:3:21                                  Validate CRUD permission before SOQL/DML operation or enforce user mode
+  7    2 (High)       pmd:ApexCRUDViolation                        apex\BadOpportunityTrigger.trigger:5:9                                   Validate CRUD permission before SOQL/DML operation or enforce user mode
+  8    2 (High)       pmd:ApexUnitTestShouldNotUseSeeAllDataTrue   apex\BadServiceTest.cls:2:9                                              Apex unit tests should not use @isTest(seeAllData = true)
+  9    2 (High)       pmd:ApexSuggestUsingNamedCred                apex\CalloutService.cls:9:27                                             Suggest named credentials for authentication
+  10   2 (High)       pmd:ApexSOQLInjection                        apex\InjectionController.cls:5:31                                        Avoid untrusted/unescaped variables in DML query
+  11   2 (High)       pmd:ApexSOQLInjection                        apex\InjectionController.cls:10:75                                       Avoid untrusted/unescaped variables in DML query
+  12   2 (High)       pmd:ApexCRUDViolation                        apex\SuppressedFinding.cls:5:13                                          Validate CRUD permission before SOQL/DML operation or enforce user mode
+  13   2 (High)       flow:DbInLoop                                flow\dml-inside-loop.flow-meta.xml:62:1                                  A Database operation (RecordLookups, RecordCreates, RecordUpdates, RecordDeletes) is being performed within a loop. To avoid excessive Database calls, the operation should be bulkified by using collection variables and the 'IN' operator.
+  14   2 (High)       flow:DbInLoop                                flow\get-inside-loop.flow-meta.xml:31:1                                  A Database operation (RecordLookups, RecordCreates, RecordUpdates, RecordDeletes) is being performed within a loop. To avoid excessive Database calls, the operation should be bulkified by using collection variables and the 'IN' operator.
+  15   2 (High)       eslint:@lwc/lwc/no-inner-html                lwc\lwc\badPanel\badPanel.js:12:45                                       Using 'innerHTML/outputHTML/insertAdjacentHTML' is not allowed
+  16   2 (High)       eslint:no-unused-vars                        lwc\lwc\badPanel\badPanel.js:13:15                                       'fallbackOwner' is assigned a value but never used.
+  17   2 (High)       eslint:no-unused-vars                        lwc\lwc\badPanel\badPanel.js:14:15                                       'fn' is assigned a value but never used.
+  18   2 (High)       regex:AvoidOldSalesforceApiVersions          project\force-app\main\default\classes\TkContactTier.cls-meta.xml:3:17   Found the use of a Salesforce API version that is 3 or more years old. Avoid using an API version that is <= 59.0.
+  19   3 (Moderate)   pmd:ApexSharingViolations                    apex\BadAccountService.cls:2:1                                           Apex classes should declare a sharing model if DML or SOQL/SOSL is used
+  20   3 (Moderate)   pmd:OperationWithLimitsInLoop                apex\BadAccountService.cls:5:38                                          Avoid operations in loops that may hit governor limits
+  21   3 (Moderate)   pmd:OperationWithLimitsInLoop                apex\BadAccountService.cls:8:17                                          Avoid operations in loops that may hit governor limits
+  22   3 (Moderate)   pmd:AvoidHardcodingId                        apex\BadAccountService.cls:15:27                                         Hardcoding Ids is bound to break when changing environments.
+  23   3 (Moderate)   pmd:OperationWithLimitsInLoop                apex\BadAccountService.cls:28:13                                         Avoid operations in loops that may hit governor limits
+  24   3 (Moderate)   pmd:WhileLoopsMustUseBraces                  apex\BadAccountService.cls:28:13                                         Avoid using while statements without curly braces
+  25   3 (Moderate)   pmd:OperationWithLimitsInLoop                apex\BadAccountService.cls:31:13                                         Avoid operations in loops that may hit governor limits
+  26   3 (Moderate)   pmd:AvoidLogicInTrigger                      apex\BadOpportunityTrigger.trigger:1:1                                   Avoid logic in triggers
+  27   3 (Moderate)   pmd:OperationWithLimitsInLoop                apex\BadOpportunityTrigger.trigger:3:21                                  Avoid operations in loops that may hit governor limits
+  28   3 (Moderate)   pmd:OperationWithLimitsInLoop                apex\BadOpportunityTrigger.trigger:5:9                                   Avoid operations in loops that may hit governor limits
+  29   3 (Moderate)   pmd:ApexUnitTestClassShouldHaveAsserts       apex\BadServiceTest.cls:4:12                                             Apex unit tests should System.assert() or assertEquals() or assertNotEquals()
+  30   3 (Moderate)   pmd:AvoidHardcodingId                        apex\BadServiceTest.cls:5:63                                             Hardcoding Ids is bound to break when changing environments.
+  31   3 (Moderate)   pmd:UnusedLocalVariable                      apex\CalloutService.cls:12:26                                            Variable 'res' defined but not used
+  32   3 (Moderate)   pmd:ForLoopsMustUseBraces                    apex\GoodServiceTest.cls:6:43                                            Avoid using for statements without curly braces
+  33   3 (Moderate)   pmd:OperationWithLimitsInLoop                apex\SuppressedFinding.cls:5:13                                          Avoid operations in loops that may hit governor limits
+  34   3 (Moderate)   flow:SameRecordUpdate                        flow\recursion-risk.flow-meta.xml:27:1                                   An AfterSave record trigger is modifying the same record. Record modifications should be done in BeforeSave triggers, not AfterSave triggers. The trigger definition may be in a parent flow that calls the current flow as a subflow, passing in the recordId of the trigger record.
+  35   3 (Moderate)   eslint:@lwc/lwc/no-api-reassignments         lwc\lwc\badPanel\badPanel.js:11:9                                        Invalid reassignment of public property "title"
+  36   4 (Low)        pmd:ApexDoc                                  apex\AgentActions.cls:1:21                                               Missing ApexDoc comment
+  37   4 (Low)        pmd:ApexDoc                                  apex\AgentActions.cls:2:12                                               Missing ApexDoc comment
+  38   4 (Low)        pmd:ApexDoc                                  apex\AgentActions.cls:10:19                                              Missing ApexDoc comment
+  39   4 (Low)        pmd:ApexDoc                                  apex\AgentActions.cls:15:19                                              Missing ApexDoc comment
+  40   4 (Low)        pmd:ApexDoc                                  apex\BadAccountService.cls:2:8                                           Missing ApexDoc comment
+  41   4 (Low)        pmd:ApexDoc                                  apex\BadAccountService.cls:3:19                                          Missing ApexDoc comment
+  42   4 (Low)        pmd:ApexDoc                                  apex\BadAccountService.cls:13:19                                         Missing ApexDoc comment
+  43   4 (Low)        pmd:ApexDoc                                  apex\BadAccountService.cls:25:19                                         Missing ApexDoc comment
+  44   4 (Low)        pmd:ApexDoc                                  apex\BadAccountService.cls:35:19                                         Missing ApexDoc comment
+  45   4 (Low)        pmd:AnnotationsNamingConventions             apex\BadServiceTest.cls:1:1                                              The annotation @isTest should be in PascalCase: @IsTest
+  46   4 (Low)        pmd:AnnotationsNamingConventions             apex\BadServiceTest.cls:3:5                                              The annotation @isTest should be in PascalCase: @IsTest
+  47   4 (Low)        pmd:ApexUnitTestClassShouldHaveRunAs         apex\BadServiceTest.cls:4:12                                             Apex unit test classes should have at least one System.runAs() call
+  48   4 (Low)        pmd:ApexDoc                                  apex\CalloutService.cls:1:21                                             Missing ApexDoc comment
+  49   4 (Low)        pmd:ApexDoc                                  apex\CalloutService.cls:4:19                                             Missing ApexDoc comment
+  50   4 (Low)        pmd:ApexDoc                                  apex\CalloutService.cls:16:19                                            Missing ApexDoc comment
+  51   4 (Low)        pmd:ApexDoc                                  apex\CustomException.cls:1:8                                             Missing ApexDoc comment
+  52   4 (Low)        pmd:ApexDoc                                  apex\GoodAccountService.cls:3:21                                         Missing ApexDoc comment
+  53   4 (Low)        pmd:ApexDoc                                  apex\GoodAccountService.cls:6:19                                         Missing ApexDoc comment
+  54   4 (Low)        pmd:ApexDoc                                  apex\GoodAccountService.cls:17:19                                        Missing ApexDoc comment
+  55   4 (Low)        pmd:ApexDoc                                  apex\GoodAccountService.cls:26:19                                        Missing ApexDoc comment
+  56   4 (Low)        pmd:AnnotationsNamingConventions             apex\GoodServiceTest.cls:1:1                                             The annotation @isTest should be in PascalCase: @IsTest
+  57   4 (Low)        pmd:AnnotationsNamingConventions             apex\GoodServiceTest.cls:10:5                                            The annotation @isTest should be in PascalCase: @IsTest
+  58   4 (Low)        pmd:ApexUnitTestClassShouldHaveRunAs         apex\GoodServiceTest.cls:11:12                                           Apex unit test classes should have at least one System.runAs() call
+  59   4 (Low)        pmd:ApexDoc                                  apex\InjectionController.cls:1:21                                        Missing ApexDoc comment
+  60   4 (Low)        pmd:ApexDoc                                  apex\InjectionController.cls:3:19                                        Missing ApexDoc comment
+  61   4 (Low)        pmd:ApexDoc                                  apex\InjectionController.cls:9:19                                        Missing ApexDoc comment
+  62   4 (Low)        pmd:ApexDoc                                  apex\JustifiedWithoutSharing.cls:3:24                                    Missing ApexDoc comment
+  63   4 (Low)        pmd:ApexDoc                                  apex\JustifiedWithoutSharing.cls:4:19                                    Missing ApexDoc comment
+  64   4 (Low)        pmd:ApexDoc                                  apex\SafeDynamicQuery.cls:1:26                                           Missing ApexDoc comment
+  65   4 (Low)        pmd:ApexDoc                                  apex\SafeDynamicQuery.cls:2:19                                           Missing ApexDoc comment
+  66   4 (Low)        pmd:ApexDoc                                  apex\Shape.cls:1:8                                                       Missing ApexDoc comment
+  67   4 (Low)        pmd:ApexDoc                                  apex\Shape.cls:2:5                                                       Missing ApexDoc comment
+  68   4 (Low)        pmd:ApexDoc                                  apex\SharingVariants.cls:1:24                                            Missing ApexDoc comment
+  69   4 (Low)        pmd:ApexDoc                                  apex\SharingVariants.cls:2:19                                            Missing ApexDoc comment
+  70   4 (Low)        pmd:AvoidNonRestrictiveQueries               apex\SharingVariants.cls:3:16                                            Avoid SOQL queries without a where or limit statement
+  71   4 (Low)        pmd:ApexDoc                                  apex\SuppressedFinding.cls:1:21                                          Missing ApexDoc comment
+  72   4 (Low)        pmd:ApexDoc                                  apex\SuppressedFinding.cls:2:19                                          Missing ApexDoc comment
+  73   4 (Low)        pmd:ApexDoc                                  project\force-app\main\default\classes\TkContactTier.cls:1:21            Missing ApexDoc comment
+  74   4 (Low)        pmd:ApexDoc                                  project\force-app\main\default\classes\TkContactTier.cls:2:19            Missing ApexDoc comment
+  75   4 (Low)        pmd:AvoidNonRestrictiveQueries               project\force-app\main\default\classes\TkContactTier.cls:3:16            Avoid SOQL queries without a where or limit statement
+  76   4 (Low)        pmd:ApexDoc                                  project\force-app\main\default\classes\TkNoMeta.cls:1:21                 Missing ApexDoc comment
+  77   4 (Low)        pmd:ApexDoc                                  project\force-app\main\default\classes\TkNoMeta.cls:2:19                 Missing ApexDoc comment
+  78   4 (Low)        pmd:ApexDoc                                  project\force-app\main\default\classes\TkTierService.cls:1:21            Missing ApexDoc comment
+  79   4 (Low)        pmd:ApexDoc                                  project\force-app\main\default\classes\TkTierService.cls:2:19            Missing ApexDoc comment
+  80   4 (Low)        pmd:ApexDoc                                  project\force-app\main\default\classes\TkTierService.cls:5:19            Missing ApexDoc comment
+  81   4 (Low)        pmd:AnnotationsNamingConventions             project\force-app\main\default\classes\TkTierServiceTest.cls:1:1         The annotation @isTest should be in PascalCase: @IsTest
+  82   4 (Low)        pmd:AnnotationsNamingConventions             project\force-app\main\default\classes\TkTierServiceTest.cls:3:5         The annotation @isTest should be in PascalCase: @IsTest
+  83   4 (Low)        pmd:ApexUnitTestClassShouldHaveRunAs         project\force-app\main\default\classes\TkTierServiceTest.cls:4:12        Apex unit test classes should have at least one System.runAs() call
+
+
+
+=== Summary
+
+Found 83 violation(s) across 23 file(s):
+    18 High severity violation(s) found.
+    17 Moderate severity violation(s) found.
+    48 Low severity violation(s) found.
+
+Results written to:
+    validation/evidence/code-analyzer-fixtures.json
+
+Additional log information written to:
+    <HOME>\AppData\Local\Temp\sfca-2026_12_16_13_55_02_665.log

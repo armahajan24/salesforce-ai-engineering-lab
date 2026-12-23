@@ -1,0 +1,359 @@
+{
+  "status": 0,
+  "result": {
+    "checkOnly": true,
+    "completedDate": "2026-12-16T19:08:13.000Z",
+    "createdBy": "005<REDACTED>",
+    "createdByName": "<REDACTED>",
+    "createdDate": "2026-12-16T19:08:05.000Z",
+    "details": {
+      "componentSuccesses": [
+        {
+          "changed": true,
+          "componentType": "ApexClass",
+          "created": true,
+          "createdDate": "2026-12-16T19:08:07.000Z",
+          "deleted": false,
+          "fileName": "classes/TkBenchT1AcceptanceTest.cls",
+          "fullName": "TkBenchT1AcceptanceTest",
+          "id": "01p<REDACTED>",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "ApexClass",
+          "created": true,
+          "createdDate": "2026-12-16T19:08:07.000Z",
+          "deleted": false,
+          "fileName": "classes/TkOpportunityWonHandler.cls",
+          "fullName": "TkOpportunityWonHandler",
+          "id": "01p<REDACTED>",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "ApexClass",
+          "created": true,
+          "createdDate": "2026-12-16T19:08:07.000Z",
+          "deleted": false,
+          "fileName": "classes/TkOpportunityWonHandlerTest.cls",
+          "fullName": "TkOpportunityWonHandlerTest",
+          "id": "01p<REDACTED>",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "ApexTrigger",
+          "created": true,
+          "createdDate": "2026-12-16T19:08:08.000Z",
+          "deleted": false,
+          "fileName": "triggers/TkOpportunityTrigger.trigger",
+          "fullName": "TkOpportunityTrigger",
+          "id": "01q<REDACTED>",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "",
+          "created": false,
+          "createdDate": "2026-12-16T19:08:08.000Z",
+          "deleted": false,
+          "fileName": "package.xml",
+          "fullName": "package.xml",
+          "success": true
+        }
+      ],
+      "runTestResult": {
+        "codeCoverage": [
+          {
+            "id": "01p<REDACTED>",
+            "locationsCovered": [
+              {
+                "column": "0",
+                "line": "4",
+                "numExecutions": "0",
+                "time": "-1.0"
+              },
+              {
+                "column": "0",
+                "line": "5",
+                "numExecutions": "0",
+                "time": "-1.0"
+              },
+              {
+                "column": "0",
+                "line": "6",
+                "numExecutions": "0",
+                "time": "-1.0"
+              },
+              {
+                "column": "0",
+                "line": "7",
+                "numExecutions": "0",
+                "time": "-1.0"
+              },
+              {
+                "column": "0",
+                "line": "8",
+                "numExecutions": "0",
+                "time": "-1.0"
+              },
+              {
+                "column": "0",
+                "line": "9",
+                "numExecutions": "0",
+                "time": "-1.0"
+              },
+              {
+                "column": "0",
+                "line": "10",
+                "numExecutions": "0",
+                "time": "-1.0"
+              },
+              {
+                "column": "0",
+                "line": "12",
+                "numExecutions": "0",
+                "time": "-1.0"
+              },
+              {
+                "column": "0",
+                "line": "13",
+                "numExecutions": "0",
+                "time": "-1.0"
+              },
+              {
+                "column": "0",
+                "line": "14",
+                "numExecutions": "0",
+                "time": "-1.0"
+              },
+              {
+                "column": "0",
+                "line": "15",
+                "numExecutions": "0",
+                "time": "-1.0"
+              },
+              {
+                "column": "0",
+                "line": "18",
+                "numExecutions": "0",
+                "time": "-1.0"
+              },
+              {
+                "column": "0",
+                "line": "19",
+                "numExecutions": "0",
+                "time": "-1.0"
+              },
+              {
+                "column": "0",
+                "line": "21",
+                "numExecutions": "0",
+                "time": "-1.0"
+              },
+              {
+                "column": "0",
+                "line": "22",
+                "numExecutions": "0",
+                "time": "-1.0"
+              },
+              {
+                "column": "0",
+                "line": "23",
+                "numExecutions": "0",
+                "time": "-1.0"
+              },
+              {
+                "column": "0",
+                "line": "24",
+                "numExecutions": "0",
+                "time": "-1.0"
+              },
+              {
+                "column": "0",
+                "line": "26",
+                "numExecutions": "0",
+                "time": "-1.0"
+              }
+            ],
+            "name": "TkOpportunityWonHandler",
+            "namespace": null,
+            "numLocations": 18,
+            "numLocationsNotCovered": 0,
+            "type": "Class",
+            "dmlInfo": [],
+            "locationsNotCovered": [],
+            "methodInfo": [],
+            "soqlInfo": [],
+            "soslInfo": []
+          },
+          {
+            "id": "01q<REDACTED>",
+            "locationsCovered": {
+              "column": "0",
+              "line": "2",
+              "numExecutions": "0",
+              "time": "-1.0"
+            },
+            "name": "TkOpportunityTrigger",
+            "namespace": null,
+            "numLocations": 1,
+            "numLocationsNotCovered": 0,
+            "type": "Trigger",
+            "dmlInfo": [],
+            "locationsNotCovered": [],
+            "methodInfo": [],
+            "soqlInfo": [],
+            "soslInfo": []
+          }
+        ],
+        "flowCoverage": [
+          {
+            "elementsNotCovered": [
+              "set_escalation_values",
+              "result_escalated",
+              "create_review_task",
+              "has_valid_reason",
+              "can_escalate",
+              "result_invalid_reason",
+              "case_found",
+              "update_case",
+              "result_already_closed",
+              "get_case",
+              "result_not_found",
+              "result_fault",
+              "result_already_escalated"
+            ],
+            "flowId": "301gK00002130mj",
+            "flowName": "Hal_Escalate_Case",
+            "flowNamespace": null,
+            "numElements": 13,
+            "numElementsNotCovered": 13,
+            "processType": "AutoLaunchedFlow"
+          },
+          {
+            "elementsNotCovered": [
+              "create_audit",
+              "log_error",
+              "mark_escalated"
+            ],
+            "flowId": "301gK0000218a1V",
+            "flowName": "TF_Order_Escalation",
+            "flowNamespace": null,
+            "numElements": 3,
+            "numElementsNotCovered": 3,
+            "processType": "AutoLaunchedFlow"
+          }
+        ],
+        "numFailures": 0,
+        "numTestsRun": 4,
+        "successes": [
+          {
+            "id": "01p<REDACTED>",
+            "methodName": "bulkUpdateToClosedWonCreatesOneTaskEachAndHeatsSharedAccounts",
+            "name": "TkBenchT1AcceptanceTest",
+            "namespace": null,
+            "time": 3600
+          },
+          {
+            "id": "01p<REDACTED>",
+            "methodName": "nonWonStagesAndAccountlessOpportunitiesAreSafe",
+            "name": "TkBenchT1AcceptanceTest",
+            "namespace": null,
+            "time": 279
+          },
+          {
+            "id": "01p<REDACTED>",
+            "methodName": "reUpdatingWonOpportunitiesDoesNotDuplicateTasks",
+            "name": "TkBenchT1AcceptanceTest",
+            "namespace": null,
+            "time": 629
+          },
+          {
+            "id": "01p<REDACTED>",
+            "methodName": "createsTaskOnWin",
+            "name": "TkOpportunityWonHandlerTest",
+            "namespace": null,
+            "time": 487
+          }
+        ],
+        "totalTime": 5048,
+        "codeCoverageWarnings": [],
+        "failures": [],
+        "flowCoverageWarnings": []
+      },
+      "componentFailures": []
+    },
+    "done": true,
+    "id": "0Af<REDACTED>",
+    "ignoreWarnings": false,
+    "lastModifiedDate": "2026-12-16T19:08:13.000Z",
+    "numberComponentErrors": 0,
+    "numberComponentsDeployed": 4,
+    "numberComponentsTotal": 4,
+    "numberFiles": "11",
+    "numberTestErrors": 0,
+    "numberTestsCompleted": 4,
+    "numberTestsTotal": 4,
+    "rollbackOnError": true,
+    "runTestsEnabled": true,
+    "startDate": "2026-12-16T19:08:07.000Z",
+    "status": "Succeeded",
+    "success": true,
+    "zipSize": "6449",
+    "deployExtensionResults": [],
+    "files": [
+      {
+        "fullName": "TkBenchT1AcceptanceTest",
+        "type": "ApexClass",
+        "state": "Created",
+        "filePath": "<HOME>\\AppData\\Local\\Temp\\sfai-bench-score\\reference_T1\\force-app\\main\\default\\classes\\TkBenchT1AcceptanceTest.cls"
+      },
+      {
+        "fullName": "TkBenchT1AcceptanceTest",
+        "type": "ApexClass",
+        "state": "Created",
+        "filePath": "<HOME>\\AppData\\Local\\Temp\\sfai-bench-score\\reference_T1\\force-app\\main\\default\\classes\\TkBenchT1AcceptanceTest.cls-meta.xml"
+      },
+      {
+        "fullName": "TkOpportunityWonHandler",
+        "type": "ApexClass",
+        "state": "Created",
+        "filePath": "<HOME>\\AppData\\Local\\Temp\\sfai-bench-score\\reference_T1\\force-app\\main\\default\\classes\\TkOpportunityWonHandler.cls"
+      },
+      {
+        "fullName": "TkOpportunityWonHandler",
+        "type": "ApexClass",
+        "state": "Created",
+        "filePath": "<HOME>\\AppData\\Local\\Temp\\sfai-bench-score\\reference_T1\\force-app\\main\\default\\classes\\TkOpportunityWonHandler.cls-meta.xml"
+      },
+      {
+        "fullName": "TkOpportunityWonHandlerTest",
+        "type": "ApexClass",
+        "state": "Created",
+        "filePath": "<HOME>\\AppData\\Local\\Temp\\sfai-bench-score\\reference_T1\\force-app\\main\\default\\classes\\TkOpportunityWonHandlerTest.cls"
+      },
+      {
+        "fullName": "TkOpportunityWonHandlerTest",
+        "type": "ApexClass",
+        "state": "Created",
+        "filePath": "<HOME>\\AppData\\Local\\Temp\\sfai-bench-score\\reference_T1\\force-app\\main\\default\\classes\\TkOpportunityWonHandlerTest.cls-meta.xml"
+      },
+      {
+        "fullName": "TkOpportunityTrigger",
+        "type": "ApexTrigger",
+        "state": "Created",
+        "filePath": "<HOME>\\AppData\\Local\\Temp\\sfai-bench-score\\reference_T1\\force-app\\main\\default\\triggers\\TkOpportunityTrigger.trigger"
+      },
+      {
+        "fullName": "TkOpportunityTrigger",
+        "type": "ApexTrigger",
+        "state": "Created",
+        "filePath": "<HOME>\\AppData\\Local\\Temp\\sfai-bench-score\\reference_T1\\force-app\\main\\default\\triggers\\TkOpportunityTrigger.trigger-meta.xml"
+      }
+    ],
+    "deployUrl": "https://<ORG>.my.salesforce.com/lightning/setup/DeployStatus/page?address=%2Fchangemgmt%2FmonitorDeploymentsDetails.apexp%3FasyncId%3D0AfgK00000eKBZoSAO%26retURL%3D%252Fchangemgmt%252FmonitorDeployment.apexp"
+  },
+  "warnings": []
+}

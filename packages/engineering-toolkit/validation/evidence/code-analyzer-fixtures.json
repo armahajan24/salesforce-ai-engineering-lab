@@ -1,0 +1,2017 @@
+{
+  "runDir": "C:\\salesforce-ai-engineering-toolkit\\",
+  "violationCounts": {
+    "total": 83,
+    "sev1": 0,
+    "sev2": 18,
+    "sev3": 17,
+    "sev4": 48,
+    "sev5": 0
+  },
+  "versions": {
+    "code-analyzer": "0.53.0",
+    "retire-js": "0.39.0",
+    "regex": "0.40.0",
+    "eslint": "0.47.0",
+    "cpd": "0.46.0",
+    "pmd": "0.46.0",
+    "flow": "0.41.0"
+  },
+  "violations": [
+    {
+      "rule": "AvoidOldSalesforceApiVersions",
+      "engine": "regex",
+      "severity": 2,
+      "tags": [
+        "Recommended",
+        "Security",
+        "XML"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\project\\force-app\\main\\default\\classes\\TkContactTier.cls-meta.xml",
+          "startLine": 3,
+          "startColumn": 17,
+          "endLine": 3,
+          "endColumn": 21
+        }
+      ],
+      "message": "Found the use of a Salesforce API version that is 3 or more years old. Avoid using an API version that is <= 59.0.",
+      "resources": []
+    },
+    {
+      "rule": "@lwc/lwc/no-api-reassignments",
+      "engine": "eslint",
+      "severity": 3,
+      "tags": [
+        "Recommended",
+        "LWC",
+        "BestPractices",
+        "JavaScript"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\lwc\\lwc\\badPanel\\badPanel.js",
+          "startLine": 11,
+          "startColumn": 9,
+          "endLine": 11,
+          "endColumn": 54
+        }
+      ],
+      "message": "Invalid reassignment of public property \"title\"",
+      "resources": [
+        "https://github.com/salesforce/eslint-plugin-lwc/blob/v3.5.0/docs/rules/no-api-reassignments.md"
+      ]
+    },
+    {
+      "rule": "@lwc/lwc/no-inner-html",
+      "engine": "eslint",
+      "severity": 2,
+      "tags": [
+        "Recommended",
+        "LWC",
+        "Security",
+        "JavaScript"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\lwc\\lwc\\badPanel\\badPanel.js",
+          "startLine": 12,
+          "startColumn": 45,
+          "endLine": 12,
+          "endColumn": 54
+        }
+      ],
+      "message": "Using 'innerHTML/outputHTML/insertAdjacentHTML' is not allowed",
+      "resources": [
+        "https://github.com/salesforce/eslint-plugin-lwc/blob/v3.5.0/docs/rules/no-inner-html.md"
+      ]
+    },
+    {
+      "rule": "no-unused-vars",
+      "engine": "eslint",
+      "severity": 2,
+      "tags": [
+        "Recommended",
+        "ErrorProne",
+        "JavaScript"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\lwc\\lwc\\badPanel\\badPanel.js",
+          "startLine": 13,
+          "startColumn": 15,
+          "endLine": 13,
+          "endColumn": 28
+        }
+      ],
+      "message": "'fallbackOwner' is assigned a value but never used.",
+      "resources": [
+        "https://eslint.org/docs/latest/rules/no-unused-vars"
+      ]
+    },
+    {
+      "rule": "no-unused-vars",
+      "engine": "eslint",
+      "severity": 2,
+      "tags": [
+        "Recommended",
+        "ErrorProne",
+        "JavaScript"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\lwc\\lwc\\badPanel\\badPanel.js",
+          "startLine": 14,
+          "startColumn": 15,
+          "endLine": 14,
+          "endColumn": 17
+        }
+      ],
+      "message": "'fn' is assigned a value but never used.",
+      "resources": [
+        "https://eslint.org/docs/latest/rules/no-unused-vars"
+      ]
+    },
+    {
+      "rule": "ApexDoc",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "Documentation",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\apex\\AgentActions.cls",
+          "startLine": 1,
+          "startColumn": 21,
+          "endLine": 18,
+          "endColumn": 2
+        }
+      ],
+      "message": "Missing ApexDoc comment",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_documentation.html#apexdoc"
+      ]
+    },
+    {
+      "rule": "ApexDoc",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "Documentation",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\apex\\AgentActions.cls",
+          "startLine": 2,
+          "startColumn": 12,
+          "endLine": 7,
+          "endColumn": 6
+        }
+      ],
+      "message": "Missing ApexDoc comment",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_documentation.html#apexdoc"
+      ]
+    },
+    {
+      "rule": "ApexDoc",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "Documentation",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\apex\\AgentActions.cls",
+          "startLine": 10,
+          "startColumn": 19,
+          "endLine": 12,
+          "endColumn": 6
+        }
+      ],
+      "message": "Missing ApexDoc comment",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_documentation.html#apexdoc"
+      ]
+    },
+    {
+      "rule": "ApexDoc",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "Documentation",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\apex\\AgentActions.cls",
+          "startLine": 15,
+          "startColumn": 19,
+          "endLine": 17,
+          "endColumn": 6
+        }
+      ],
+      "message": "Missing ApexDoc comment",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_documentation.html#apexdoc"
+      ]
+    },
+    {
+      "rule": "ApexSharingViolations",
+      "engine": "pmd",
+      "severity": 3,
+      "tags": [
+        "Recommended",
+        "Security",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\apex\\BadAccountService.cls",
+          "startLine": 2,
+          "startColumn": 1,
+          "endLine": 2,
+          "endColumn": 7
+        }
+      ],
+      "message": "Apex classes should declare a sharing model if DML or SOQL/SOSL is used",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_security.html#apexsharingviolations"
+      ]
+    },
+    {
+      "rule": "ApexDoc",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "Documentation",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\apex\\BadAccountService.cls",
+          "startLine": 2,
+          "startColumn": 8,
+          "endLine": 45,
+          "endColumn": 2
+        }
+      ],
+      "message": "Missing ApexDoc comment",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_documentation.html#apexdoc"
+      ]
+    },
+    {
+      "rule": "ApexDoc",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "Documentation",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\apex\\BadAccountService.cls",
+          "startLine": 3,
+          "startColumn": 19,
+          "endLine": 11,
+          "endColumn": 6
+        }
+      ],
+      "message": "Missing ApexDoc comment",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_documentation.html#apexdoc"
+      ]
+    },
+    {
+      "rule": "OperationWithLimitsInLoop",
+      "engine": "pmd",
+      "severity": 3,
+      "tags": [
+        "Recommended",
+        "Performance",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\apex\\BadAccountService.cls",
+          "startLine": 5,
+          "startColumn": 38,
+          "endLine": 5,
+          "endColumn": 95
+        }
+      ],
+      "message": "Avoid operations in loops that may hit governor limits",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_performance.html#operationwithlimitsinloop"
+      ]
+    },
+    {
+      "rule": "ApexCRUDViolation",
+      "engine": "pmd",
+      "severity": 2,
+      "tags": [
+        "Recommended",
+        "Security",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\apex\\BadAccountService.cls",
+          "startLine": 5,
+          "startColumn": 38,
+          "endLine": 5,
+          "endColumn": 95
+        }
+      ],
+      "message": "Validate CRUD permission before SOQL/DML operation or enforce user mode",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_security.html#apexcrudviolation"
+      ]
+    },
+    {
+      "rule": "OperationWithLimitsInLoop",
+      "engine": "pmd",
+      "severity": 3,
+      "tags": [
+        "Recommended",
+        "Performance",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\apex\\BadAccountService.cls",
+          "startLine": 8,
+          "startColumn": 17,
+          "endLine": 8,
+          "endColumn": 26
+        }
+      ],
+      "message": "Avoid operations in loops that may hit governor limits",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_performance.html#operationwithlimitsinloop"
+      ]
+    },
+    {
+      "rule": "ApexCRUDViolation",
+      "engine": "pmd",
+      "severity": 2,
+      "tags": [
+        "Recommended",
+        "Security",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\apex\\BadAccountService.cls",
+          "startLine": 8,
+          "startColumn": 17,
+          "endLine": 8,
+          "endColumn": 26
+        }
+      ],
+      "message": "Validate CRUD permission before SOQL/DML operation or enforce user mode",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_security.html#apexcrudviolation"
+      ]
+    },
+    {
+      "rule": "ApexDoc",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "Documentation",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\apex\\BadAccountService.cls",
+          "startLine": 13,
+          "startColumn": 19,
+          "endLine": 18,
+          "endColumn": 6
+        }
+      ],
+      "message": "Missing ApexDoc comment",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_documentation.html#apexdoc"
+      ]
+    },
+    {
+      "rule": "AvoidHardcodingId",
+      "engine": "pmd",
+      "severity": 3,
+      "tags": [
+        "Recommended",
+        "ErrorProne",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\apex\\BadAccountService.cls",
+          "startLine": 15,
+          "startColumn": 27,
+          "endLine": 15,
+          "endColumn": 47
+        }
+      ],
+      "message": "Hardcoding Ids is bound to break when changing environments.",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_errorprone.html#avoidhardcodingid"
+      ]
+    },
+    {
+      "rule": "ApexCRUDViolation",
+      "engine": "pmd",
+      "severity": 2,
+      "tags": [
+        "Recommended",
+        "Security",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\apex\\BadAccountService.cls",
+          "startLine": 21,
+          "startColumn": 25,
+          "endLine": 21,
+          "endColumn": 90
+        }
+      ],
+      "message": "Validate CRUD permission before SOQL/DML operation or enforce user mode",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_security.html#apexcrudviolation"
+      ]
+    },
+    {
+      "rule": "ApexDoc",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "Documentation",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\apex\\BadAccountService.cls",
+          "startLine": 25,
+          "startColumn": 19,
+          "endLine": 33,
+          "endColumn": 6
+        }
+      ],
+      "message": "Missing ApexDoc comment",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_documentation.html#apexdoc"
+      ]
+    },
+    {
+      "rule": "OperationWithLimitsInLoop",
+      "engine": "pmd",
+      "severity": 3,
+      "tags": [
+        "Recommended",
+        "Performance",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\apex\\BadAccountService.cls",
+          "startLine": 28,
+          "startColumn": 13,
+          "endLine": 28,
+          "endColumn": 59
+        }
+      ],
+      "message": "Avoid operations in loops that may hit governor limits",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_performance.html#operationwithlimitsinloop"
+      ]
+    },
+    {
+      "rule": "WhileLoopsMustUseBraces",
+      "engine": "pmd",
+      "severity": 3,
+      "tags": [
+        "Recommended",
+        "CodeStyle",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\apex\\BadAccountService.cls",
+          "startLine": 28,
+          "startColumn": 13,
+          "endLine": 28,
+          "endColumn": 60
+        }
+      ],
+      "message": "Avoid using while statements without curly braces",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_codestyle.html#whileloopsmustusebraces"
+      ]
+    },
+    {
+      "rule": "ApexCRUDViolation",
+      "engine": "pmd",
+      "severity": 2,
+      "tags": [
+        "Recommended",
+        "Security",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\apex\\BadAccountService.cls",
+          "startLine": 28,
+          "startColumn": 13,
+          "endLine": 28,
+          "endColumn": 59
+        }
+      ],
+      "message": "Validate CRUD permission before SOQL/DML operation or enforce user mode",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_security.html#apexcrudviolation"
+      ]
+    },
+    {
+      "rule": "OperationWithLimitsInLoop",
+      "engine": "pmd",
+      "severity": 3,
+      "tags": [
+        "Recommended",
+        "Performance",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\apex\\BadAccountService.cls",
+          "startLine": 31,
+          "startColumn": 13,
+          "endLine": 31,
+          "endColumn": 44
+        }
+      ],
+      "message": "Avoid operations in loops that may hit governor limits",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_performance.html#operationwithlimitsinloop"
+      ]
+    },
+    {
+      "rule": "ApexCRUDViolation",
+      "engine": "pmd",
+      "severity": 2,
+      "tags": [
+        "Recommended",
+        "Security",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\apex\\BadAccountService.cls",
+          "startLine": 31,
+          "startColumn": 13,
+          "endLine": 31,
+          "endColumn": 44
+        }
+      ],
+      "message": "Validate CRUD permission before SOQL/DML operation or enforce user mode",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_security.html#apexcrudviolation"
+      ]
+    },
+    {
+      "rule": "ApexDoc",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "Documentation",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\apex\\BadAccountService.cls",
+          "startLine": 35,
+          "startColumn": 19,
+          "endLine": 39,
+          "endColumn": 6
+        }
+      ],
+      "message": "Missing ApexDoc comment",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_documentation.html#apexdoc"
+      ]
+    },
+    {
+      "rule": "AvoidLogicInTrigger",
+      "engine": "pmd",
+      "severity": 3,
+      "tags": [
+        "Recommended",
+        "BestPractices",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\apex\\BadOpportunityTrigger.trigger",
+          "startLine": 1,
+          "startColumn": 1,
+          "endLine": 7,
+          "endColumn": 3
+        }
+      ],
+      "message": "Avoid logic in triggers",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_bestpractices.html#avoidlogicintrigger"
+      ]
+    },
+    {
+      "rule": "OperationWithLimitsInLoop",
+      "engine": "pmd",
+      "severity": 3,
+      "tags": [
+        "Recommended",
+        "Performance",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\apex\\BadOpportunityTrigger.trigger",
+          "startLine": 3,
+          "startColumn": 21,
+          "endLine": 3,
+          "endColumn": 69
+        }
+      ],
+      "message": "Avoid operations in loops that may hit governor limits",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_performance.html#operationwithlimitsinloop"
+      ]
+    },
+    {
+      "rule": "ApexCRUDViolation",
+      "engine": "pmd",
+      "severity": 2,
+      "tags": [
+        "Recommended",
+        "Security",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\apex\\BadOpportunityTrigger.trigger",
+          "startLine": 3,
+          "startColumn": 21,
+          "endLine": 3,
+          "endColumn": 69
+        }
+      ],
+      "message": "Validate CRUD permission before SOQL/DML operation or enforce user mode",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_security.html#apexcrudviolation"
+      ]
+    },
+    {
+      "rule": "OperationWithLimitsInLoop",
+      "engine": "pmd",
+      "severity": 3,
+      "tags": [
+        "Recommended",
+        "Performance",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\apex\\BadOpportunityTrigger.trigger",
+          "startLine": 5,
+          "startColumn": 9,
+          "endLine": 5,
+          "endColumn": 18
+        }
+      ],
+      "message": "Avoid operations in loops that may hit governor limits",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_performance.html#operationwithlimitsinloop"
+      ]
+    },
+    {
+      "rule": "ApexCRUDViolation",
+      "engine": "pmd",
+      "severity": 2,
+      "tags": [
+        "Recommended",
+        "Security",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\apex\\BadOpportunityTrigger.trigger",
+          "startLine": 5,
+          "startColumn": 9,
+          "endLine": 5,
+          "endColumn": 18
+        }
+      ],
+      "message": "Validate CRUD permission before SOQL/DML operation or enforce user mode",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_security.html#apexcrudviolation"
+      ]
+    },
+    {
+      "rule": "AnnotationsNamingConventions",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "CodeStyle",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\apex\\BadServiceTest.cls",
+          "startLine": 1,
+          "startColumn": 1,
+          "endLine": 1,
+          "endColumn": 25
+        }
+      ],
+      "message": "The annotation @isTest should be in PascalCase: @IsTest",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_codestyle.html#annotationsnamingconventions"
+      ]
+    },
+    {
+      "rule": "ApexUnitTestShouldNotUseSeeAllDataTrue",
+      "engine": "pmd",
+      "severity": 2,
+      "tags": [
+        "Recommended",
+        "BestPractices",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\apex\\BadServiceTest.cls",
+          "startLine": 2,
+          "startColumn": 9,
+          "endLine": 9,
+          "endColumn": 2
+        }
+      ],
+      "message": "Apex unit tests should not use @isTest(seeAllData = true)",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_bestpractices.html#apexunittestshouldnotuseseealldatatrue"
+      ]
+    },
+    {
+      "rule": "AnnotationsNamingConventions",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "CodeStyle",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\apex\\BadServiceTest.cls",
+          "startLine": 3,
+          "startColumn": 5,
+          "endLine": 3,
+          "endColumn": 12
+        }
+      ],
+      "message": "The annotation @isTest should be in PascalCase: @IsTest",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_codestyle.html#annotationsnamingconventions"
+      ]
+    },
+    {
+      "rule": "ApexUnitTestClassShouldHaveRunAs",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "BestPractices",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\apex\\BadServiceTest.cls",
+          "startLine": 4,
+          "startColumn": 12,
+          "endLine": 8,
+          "endColumn": 6
+        }
+      ],
+      "message": "Apex unit test classes should have at least one System.runAs() call",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_bestpractices.html#apexunittestclassshouldhaverunas"
+      ]
+    },
+    {
+      "rule": "ApexUnitTestClassShouldHaveAsserts",
+      "engine": "pmd",
+      "severity": 3,
+      "tags": [
+        "Recommended",
+        "BestPractices",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\apex\\BadServiceTest.cls",
+          "startLine": 4,
+          "startColumn": 12,
+          "endLine": 8,
+          "endColumn": 6
+        }
+      ],
+      "message": "Apex unit tests should System.assert() or assertEquals() or assertNotEquals()",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_bestpractices.html#apexunittestclassshouldhaveasserts"
+      ]
+    },
+    {
+      "rule": "AvoidHardcodingId",
+      "engine": "pmd",
+      "severity": 3,
+      "tags": [
+        "Recommended",
+        "ErrorProne",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\apex\\BadServiceTest.cls",
+          "startLine": 5,
+          "startColumn": 63,
+          "endLine": 5,
+          "endColumn": 83
+        }
+      ],
+      "message": "Hardcoding Ids is bound to break when changing environments.",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_errorprone.html#avoidhardcodingid"
+      ]
+    },
+    {
+      "rule": "ApexDoc",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "Documentation",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\apex\\CalloutService.cls",
+          "startLine": 1,
+          "startColumn": 21,
+          "endLine": 23,
+          "endColumn": 2
+        }
+      ],
+      "message": "Missing ApexDoc comment",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_documentation.html#apexdoc"
+      ]
+    },
+    {
+      "rule": "ApexDoc",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "Documentation",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\apex\\CalloutService.cls",
+          "startLine": 4,
+          "startColumn": 19,
+          "endLine": 14,
+          "endColumn": 6
+        }
+      ],
+      "message": "Missing ApexDoc comment",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_documentation.html#apexdoc"
+      ]
+    },
+    {
+      "rule": "ApexSuggestUsingNamedCred",
+      "engine": "pmd",
+      "severity": 2,
+      "tags": [
+        "Recommended",
+        "Security",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\apex\\CalloutService.cls",
+          "startLine": 9,
+          "startColumn": 27,
+          "endLine": 9,
+          "endColumn": 42
+        }
+      ],
+      "message": "Suggest named credentials for authentication",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_security.html#apexsuggestusingnamedcred"
+      ]
+    },
+    {
+      "rule": "UnusedLocalVariable",
+      "engine": "pmd",
+      "severity": 3,
+      "tags": [
+        "Recommended",
+        "BestPractices",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\apex\\CalloutService.cls",
+          "startLine": 12,
+          "startColumn": 26,
+          "endLine": 12,
+          "endColumn": 46
+        }
+      ],
+      "message": "Variable 'res' defined but not used",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_bestpractices.html#unusedlocalvariable"
+      ]
+    },
+    {
+      "rule": "ApexDoc",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "Documentation",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\apex\\CalloutService.cls",
+          "startLine": 16,
+          "startColumn": 19,
+          "endLine": 22,
+          "endColumn": 6
+        }
+      ],
+      "message": "Missing ApexDoc comment",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_documentation.html#apexdoc"
+      ]
+    },
+    {
+      "rule": "ApexDoc",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "Documentation",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\apex\\CustomException.cls",
+          "startLine": 1,
+          "startColumn": 8,
+          "endLine": 1,
+          "endColumn": 50
+        }
+      ],
+      "message": "Missing ApexDoc comment",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_documentation.html#apexdoc"
+      ]
+    },
+    {
+      "rule": "ApexDoc",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "Documentation",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\apex\\GoodAccountService.cls",
+          "startLine": 3,
+          "startColumn": 21,
+          "endLine": 30,
+          "endColumn": 2
+        }
+      ],
+      "message": "Missing ApexDoc comment",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_documentation.html#apexdoc"
+      ]
+    },
+    {
+      "rule": "ApexDoc",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "Documentation",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\apex\\GoodAccountService.cls",
+          "startLine": 6,
+          "startColumn": 19,
+          "endLine": 15,
+          "endColumn": 6
+        }
+      ],
+      "message": "Missing ApexDoc comment",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_documentation.html#apexdoc"
+      ]
+    },
+    {
+      "rule": "ApexDoc",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "Documentation",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\apex\\GoodAccountService.cls",
+          "startLine": 17,
+          "startColumn": 19,
+          "endLine": 24,
+          "endColumn": 6
+        }
+      ],
+      "message": "Missing ApexDoc comment",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_documentation.html#apexdoc"
+      ]
+    },
+    {
+      "rule": "ApexDoc",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "Documentation",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\apex\\GoodAccountService.cls",
+          "startLine": 26,
+          "startColumn": 19,
+          "endLine": 29,
+          "endColumn": 6
+        }
+      ],
+      "message": "Missing ApexDoc comment",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_documentation.html#apexdoc"
+      ]
+    },
+    {
+      "rule": "AnnotationsNamingConventions",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "CodeStyle",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\apex\\GoodServiceTest.cls",
+          "startLine": 1,
+          "startColumn": 1,
+          "endLine": 1,
+          "endColumn": 8
+        }
+      ],
+      "message": "The annotation @isTest should be in PascalCase: @IsTest",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_codestyle.html#annotationsnamingconventions"
+      ]
+    },
+    {
+      "rule": "ForLoopsMustUseBraces",
+      "engine": "pmd",
+      "severity": 3,
+      "tags": [
+        "Recommended",
+        "CodeStyle",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\apex\\GoodServiceTest.cls",
+          "startLine": 6,
+          "startColumn": 43,
+          "endLine": 6,
+          "endColumn": 93
+        }
+      ],
+      "message": "Avoid using for statements without curly braces",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_codestyle.html#forloopsmustusebraces"
+      ]
+    },
+    {
+      "rule": "AnnotationsNamingConventions",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "CodeStyle",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\apex\\GoodServiceTest.cls",
+          "startLine": 10,
+          "startColumn": 5,
+          "endLine": 10,
+          "endColumn": 12
+        }
+      ],
+      "message": "The annotation @isTest should be in PascalCase: @IsTest",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_codestyle.html#annotationsnamingconventions"
+      ]
+    },
+    {
+      "rule": "ApexUnitTestClassShouldHaveRunAs",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "BestPractices",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\apex\\GoodServiceTest.cls",
+          "startLine": 11,
+          "startColumn": 12,
+          "endLine": 17,
+          "endColumn": 6
+        }
+      ],
+      "message": "Apex unit test classes should have at least one System.runAs() call",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_bestpractices.html#apexunittestclassshouldhaverunas"
+      ]
+    },
+    {
+      "rule": "ApexDoc",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "Documentation",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\apex\\InjectionController.cls",
+          "startLine": 1,
+          "startColumn": 21,
+          "endLine": 12,
+          "endColumn": 2
+        }
+      ],
+      "message": "Missing ApexDoc comment",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_documentation.html#apexdoc"
+      ]
+    },
+    {
+      "rule": "ApexDoc",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "Documentation",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\apex\\InjectionController.cls",
+          "startLine": 3,
+          "startColumn": 19,
+          "endLine": 6,
+          "endColumn": 6
+        }
+      ],
+      "message": "Missing ApexDoc comment",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_documentation.html#apexdoc"
+      ]
+    },
+    {
+      "rule": "ApexSOQLInjection",
+      "engine": "pmd",
+      "severity": 2,
+      "tags": [
+        "Recommended",
+        "Security",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\apex\\InjectionController.cls",
+          "startLine": 5,
+          "startColumn": 31,
+          "endLine": 5,
+          "endColumn": 32
+        }
+      ],
+      "message": "Avoid untrusted/unescaped variables in DML query",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_security.html#apexsoqlinjection"
+      ]
+    },
+    {
+      "rule": "ApexDoc",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "Documentation",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\apex\\InjectionController.cls",
+          "startLine": 9,
+          "startColumn": 19,
+          "endLine": 11,
+          "endColumn": 6
+        }
+      ],
+      "message": "Missing ApexDoc comment",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_documentation.html#apexdoc"
+      ]
+    },
+    {
+      "rule": "ApexSOQLInjection",
+      "engine": "pmd",
+      "severity": 2,
+      "tags": [
+        "Recommended",
+        "Security",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\apex\\InjectionController.cls",
+          "startLine": 10,
+          "startColumn": 75,
+          "endLine": 10,
+          "endColumn": 80
+        }
+      ],
+      "message": "Avoid untrusted/unescaped variables in DML query",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_security.html#apexsoqlinjection"
+      ]
+    },
+    {
+      "rule": "ApexDoc",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "Documentation",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\apex\\JustifiedWithoutSharing.cls",
+          "startLine": 3,
+          "startColumn": 24,
+          "endLine": 7,
+          "endColumn": 2
+        }
+      ],
+      "message": "Missing ApexDoc comment",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_documentation.html#apexdoc"
+      ]
+    },
+    {
+      "rule": "ApexDoc",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "Documentation",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\apex\\JustifiedWithoutSharing.cls",
+          "startLine": 4,
+          "startColumn": 19,
+          "endLine": 6,
+          "endColumn": 6
+        }
+      ],
+      "message": "Missing ApexDoc comment",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_documentation.html#apexdoc"
+      ]
+    },
+    {
+      "rule": "ApexDoc",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "Documentation",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\apex\\SafeDynamicQuery.cls",
+          "startLine": 1,
+          "startColumn": 26,
+          "endLine": 7,
+          "endColumn": 2
+        }
+      ],
+      "message": "Missing ApexDoc comment",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_documentation.html#apexdoc"
+      ]
+    },
+    {
+      "rule": "ApexDoc",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "Documentation",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\apex\\SafeDynamicQuery.cls",
+          "startLine": 2,
+          "startColumn": 19,
+          "endLine": 6,
+          "endColumn": 6
+        }
+      ],
+      "message": "Missing ApexDoc comment",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_documentation.html#apexdoc"
+      ]
+    },
+    {
+      "rule": "ApexDoc",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "Documentation",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\apex\\Shape.cls",
+          "startLine": 1,
+          "startColumn": 8,
+          "endLine": 3,
+          "endColumn": 2
+        }
+      ],
+      "message": "Missing ApexDoc comment",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_documentation.html#apexdoc"
+      ]
+    },
+    {
+      "rule": "ApexDoc",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "Documentation",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\apex\\Shape.cls",
+          "startLine": 2,
+          "startColumn": 5,
+          "endLine": 2,
+          "endColumn": 20
+        }
+      ],
+      "message": "Missing ApexDoc comment",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_documentation.html#apexdoc"
+      ]
+    },
+    {
+      "rule": "ApexDoc",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "Documentation",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\apex\\SharingVariants.cls",
+          "startLine": 1,
+          "startColumn": 24,
+          "endLine": 5,
+          "endColumn": 2
+        }
+      ],
+      "message": "Missing ApexDoc comment",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_documentation.html#apexdoc"
+      ]
+    },
+    {
+      "rule": "ApexDoc",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "Documentation",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\apex\\SharingVariants.cls",
+          "startLine": 2,
+          "startColumn": 19,
+          "endLine": 4,
+          "endColumn": 6
+        }
+      ],
+      "message": "Missing ApexDoc comment",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_documentation.html#apexdoc"
+      ]
+    },
+    {
+      "rule": "AvoidNonRestrictiveQueries",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "Performance",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\apex\\SharingVariants.cls",
+          "startLine": 3,
+          "startColumn": 16,
+          "endLine": 3,
+          "endColumn": 62
+        }
+      ],
+      "message": "Avoid SOQL queries without a where or limit statement",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_performance.html#avoidnonrestrictivequeries"
+      ]
+    },
+    {
+      "rule": "ApexDoc",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "Documentation",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\apex\\SuppressedFinding.cls",
+          "startLine": 1,
+          "startColumn": 21,
+          "endLine": 8,
+          "endColumn": 2
+        }
+      ],
+      "message": "Missing ApexDoc comment",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_documentation.html#apexdoc"
+      ]
+    },
+    {
+      "rule": "ApexDoc",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "Documentation",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\apex\\SuppressedFinding.cls",
+          "startLine": 2,
+          "startColumn": 19,
+          "endLine": 7,
+          "endColumn": 6
+        }
+      ],
+      "message": "Missing ApexDoc comment",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_documentation.html#apexdoc"
+      ]
+    },
+    {
+      "rule": "OperationWithLimitsInLoop",
+      "engine": "pmd",
+      "severity": 3,
+      "tags": [
+        "Recommended",
+        "Performance",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\apex\\SuppressedFinding.cls",
+          "startLine": 5,
+          "startColumn": 13,
+          "endLine": 5,
+          "endColumn": 22
+        }
+      ],
+      "message": "Avoid operations in loops that may hit governor limits",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_performance.html#operationwithlimitsinloop"
+      ]
+    },
+    {
+      "rule": "ApexCRUDViolation",
+      "engine": "pmd",
+      "severity": 2,
+      "tags": [
+        "Recommended",
+        "Security",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\apex\\SuppressedFinding.cls",
+          "startLine": 5,
+          "startColumn": 13,
+          "endLine": 5,
+          "endColumn": 22
+        }
+      ],
+      "message": "Validate CRUD permission before SOQL/DML operation or enforce user mode",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_security.html#apexcrudviolation"
+      ]
+    },
+    {
+      "rule": "ApexDoc",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "Documentation",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\project\\force-app\\main\\default\\classes\\TkContactTier.cls",
+          "startLine": 1,
+          "startColumn": 21,
+          "endLine": 5,
+          "endColumn": 2
+        }
+      ],
+      "message": "Missing ApexDoc comment",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_documentation.html#apexdoc"
+      ]
+    },
+    {
+      "rule": "ApexDoc",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "Documentation",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\project\\force-app\\main\\default\\classes\\TkContactTier.cls",
+          "startLine": 2,
+          "startColumn": 19,
+          "endLine": 4,
+          "endColumn": 6
+        }
+      ],
+      "message": "Missing ApexDoc comment",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_documentation.html#apexdoc"
+      ]
+    },
+    {
+      "rule": "AvoidNonRestrictiveQueries",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "Performance",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\project\\force-app\\main\\default\\classes\\TkContactTier.cls",
+          "startLine": 3,
+          "startColumn": 16,
+          "endLine": 3,
+          "endColumn": 67
+        }
+      ],
+      "message": "Avoid SOQL queries without a where or limit statement",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_performance.html#avoidnonrestrictivequeries"
+      ]
+    },
+    {
+      "rule": "ApexDoc",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "Documentation",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\project\\force-app\\main\\default\\classes\\TkNoMeta.cls",
+          "startLine": 1,
+          "startColumn": 21,
+          "endLine": 3,
+          "endColumn": 2
+        }
+      ],
+      "message": "Missing ApexDoc comment",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_documentation.html#apexdoc"
+      ]
+    },
+    {
+      "rule": "ApexDoc",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "Documentation",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\project\\force-app\\main\\default\\classes\\TkNoMeta.cls",
+          "startLine": 2,
+          "startColumn": 19,
+          "endLine": 2,
+          "endColumn": 46
+        }
+      ],
+      "message": "Missing ApexDoc comment",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_documentation.html#apexdoc"
+      ]
+    },
+    {
+      "rule": "ApexDoc",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "Documentation",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\project\\force-app\\main\\default\\classes\\TkTierService.cls",
+          "startLine": 1,
+          "startColumn": 21,
+          "endLine": 8,
+          "endColumn": 2
+        }
+      ],
+      "message": "Missing ApexDoc comment",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_documentation.html#apexdoc"
+      ]
+    },
+    {
+      "rule": "ApexDoc",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "Documentation",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\project\\force-app\\main\\default\\classes\\TkTierService.cls",
+          "startLine": 2,
+          "startColumn": 19,
+          "endLine": 4,
+          "endColumn": 6
+        }
+      ],
+      "message": "Missing ApexDoc comment",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_documentation.html#apexdoc"
+      ]
+    },
+    {
+      "rule": "ApexDoc",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "Documentation",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\project\\force-app\\main\\default\\classes\\TkTierService.cls",
+          "startLine": 5,
+          "startColumn": 19,
+          "endLine": 7,
+          "endColumn": 6
+        }
+      ],
+      "message": "Missing ApexDoc comment",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_documentation.html#apexdoc"
+      ]
+    },
+    {
+      "rule": "AnnotationsNamingConventions",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "CodeStyle",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\project\\force-app\\main\\default\\classes\\TkTierServiceTest.cls",
+          "startLine": 1,
+          "startColumn": 1,
+          "endLine": 1,
+          "endColumn": 8
+        }
+      ],
+      "message": "The annotation @isTest should be in PascalCase: @IsTest",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_codestyle.html#annotationsnamingconventions"
+      ]
+    },
+    {
+      "rule": "AnnotationsNamingConventions",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "CodeStyle",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\project\\force-app\\main\\default\\classes\\TkTierServiceTest.cls",
+          "startLine": 3,
+          "startColumn": 5,
+          "endLine": 3,
+          "endColumn": 12
+        }
+      ],
+      "message": "The annotation @isTest should be in PascalCase: @IsTest",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_codestyle.html#annotationsnamingconventions"
+      ]
+    },
+    {
+      "rule": "ApexUnitTestClassShouldHaveRunAs",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "BestPractices",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\project\\force-app\\main\\default\\classes\\TkTierServiceTest.cls",
+          "startLine": 4,
+          "startColumn": 12,
+          "endLine": 7,
+          "endColumn": 6
+        }
+      ],
+      "message": "Apex unit test classes should have at least one System.runAs() call",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_bestpractices.html#apexunittestclassshouldhaverunas"
+      ]
+    },
+    {
+      "rule": "SameRecordUpdate",
+      "engine": "flow",
+      "severity": 3,
+      "tags": [
+        "Recommended",
+        "Security",
+        "XML"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\flow\\recursion-risk.flow-meta.xml",
+          "startLine": 27,
+          "startColumn": 1,
+          "comment": "Update_Opportunity.Update_Opportunity: record value flows into record update"
+        }
+      ],
+      "message": "An AfterSave record trigger is modifying the same record. Record modifications should be done in BeforeSave triggers, not AfterSave triggers. The trigger definition may be in a parent flow that calls the current flow as a subflow, passing in the recordId of the trigger record.",
+      "resources": []
+    },
+    {
+      "rule": "DbInLoop",
+      "engine": "flow",
+      "severity": 2,
+      "tags": [
+        "Recommended",
+        "Performance",
+        "XML"
+      ],
+      "primaryLocationIndex": 1,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\flow\\dml-inside-loop.flow-meta.xml",
+          "startLine": 47,
+          "startColumn": 1,
+          "comment": "Loop_Contacts.Loop_Contacts: Loop"
+        },
+        {
+          "file": "tests\\fixtures\\flow\\dml-inside-loop.flow-meta.xml",
+          "startLine": 62,
+          "startColumn": 1,
+          "comment": "Loop_Contacts.Loop_Contacts influences Update_Contact.Update_Contact: Database Operation recordUpdates performed within the Loop Loop_Contacts"
+        }
+      ],
+      "message": "A Database operation (RecordLookups, RecordCreates, RecordUpdates, RecordDeletes) is being performed within a loop. To avoid excessive Database calls, the operation should be bulkified by using collection variables and the 'IN' operator.",
+      "resources": []
+    },
+    {
+      "rule": "DbInLoop",
+      "engine": "flow",
+      "severity": 2,
+      "tags": [
+        "Recommended",
+        "Performance",
+        "XML"
+      ],
+      "primaryLocationIndex": 1,
+      "locations": [
+        {
+          "file": "tests\\fixtures\\flow\\get-inside-loop.flow-meta.xml",
+          "startLine": 16,
+          "startColumn": 1,
+          "comment": "Loop_Cases.Loop_Cases: Loop"
+        },
+        {
+          "file": "tests\\fixtures\\flow\\get-inside-loop.flow-meta.xml",
+          "startLine": 31,
+          "startColumn": 1,
+          "comment": "Loop_Cases.Loop_Cases influences Get_Task.Get_Task: Database Operation recordLookups performed within the Loop Loop_Cases"
+        }
+      ],
+      "message": "A Database operation (RecordLookups, RecordCreates, RecordUpdates, RecordDeletes) is being performed within a loop. To avoid excessive Database calls, the operation should be bulkified by using collection variables and the 'IN' operator.",
+      "resources": []
+    }
+  ]
+}

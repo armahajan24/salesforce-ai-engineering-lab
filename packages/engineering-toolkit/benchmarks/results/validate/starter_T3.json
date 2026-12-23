@@ -1,0 +1,239 @@
+{
+  "name": "FailedValidationError",
+  "message": "Failed to validate the deployment (0Af<REDACTED>). Due To:\nTkBenchT3AcceptanceTest.caseWithoutAccountDoesNotThrow - System.QueryException: List has no rows for assignment to SObject,TkBenchT3AcceptanceTest.escalatesTwoHundredCasesInOneTransaction - System.LimitException: Too many DML statements: 151",
+  "exitCode": 1,
+  "context": "DeployMetadataValidate",
+  "data": {
+    "deployId": "0Af<REDACTED>"
+  },
+  "stack": "FailedValidationError: Failed to validate the deployment (0Af<REDACTED>). Due To:\nTkBenchT3AcceptanceTest.caseWithoutAccountDoesNotThrow - System.QueryException: List has no rows for assignment to SObject,TkBenchT3AcceptanceTest.escalatesTwoHundredCasesInOneTransaction - System.LimitException: Too many DML statements: 151\n    at SfCommandError.from (file:///<HOME>/AppData/Local/sf/client/2.159.7-bd525eb/node_modules/@salesforce/sf-plugins-core/lib/SfCommandError.js:48:16)\n    at DeployMetadataValidate.catch (file:///<HOME>/AppData/Local/sf/client/2.159.7-bd525eb/node_modules/@salesforce/sf-plugins-core/lib/sfCommand.js:333:47)\n    at DeployMetadataValidate._run (<HOME>\\AppData\\Local\\sf\\client\\2.159.7-bd525eb\\node_modules\\@oclif\\core\\lib\\command.js:187:29)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Config.runCommand (<HOME>\\AppData\\Local\\sf\\client\\2.159.7-bd525eb\\node_modules\\@oclif\\core\\lib\\config\\config.js:396:25)\n    at async run (<HOME>\\AppData\\Local\\sf\\client\\2.159.7-bd525eb\\node_modules\\@oclif\\core\\lib\\main.js:95:16)\n    at async execute (<HOME>\\AppData\\Local\\sf\\client\\2.159.7-bd525eb\\node_modules\\@oclif\\core\\lib\\execute.js:31:24)\n    at async file:///<HOME>/AppData/Local/sf/client/2.159.7-bd525eb/bin/run.js:15:1",
+  "cause": "undefined",
+  "warnings": [],
+  "code": "FailedValidationError",
+  "status": 1,
+  "commandName": "DeployMetadataValidate",
+  "result": {
+    "checkOnly": true,
+    "completedDate": "2026-12-16T19:09:21.000Z",
+    "createdBy": "005<REDACTED>",
+    "createdByName": "<REDACTED>",
+    "createdDate": "2026-12-16T19:09:13.000Z",
+    "details": {
+      "componentSuccesses": [
+        {
+          "changed": true,
+          "componentType": "ApexClass",
+          "created": true,
+          "createdDate": "2026-12-16T19:09:15.000Z",
+          "deleted": false,
+          "fileName": "classes/TkBenchT3AcceptanceTest.cls",
+          "fullName": "TkBenchT3AcceptanceTest",
+          "id": "01p<REDACTED>",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "ApexClass",
+          "created": true,
+          "createdDate": "2026-12-16T19:09:15.000Z",
+          "deleted": false,
+          "fileName": "classes/TkCaseEscalationService.cls",
+          "fullName": "TkCaseEscalationService",
+          "id": "01p<REDACTED>",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "",
+          "created": false,
+          "createdDate": "2026-12-16T19:09:15.000Z",
+          "deleted": false,
+          "fileName": "package.xml",
+          "fullName": "package.xml",
+          "success": true
+        }
+      ],
+      "runTestResult": {
+        "codeCoverage": [
+          {
+            "id": "01p<REDACTED>",
+            "locationsCovered": [
+              {
+                "column": "0",
+                "line": "2",
+                "numExecutions": "0",
+                "time": "-1.0"
+              },
+              {
+                "column": "0",
+                "line": "3",
+                "numExecutions": "0",
+                "time": "-1.0"
+              },
+              {
+                "column": "0",
+                "line": "4",
+                "numExecutions": "0",
+                "time": "-1.0"
+              },
+              {
+                "column": "0",
+                "line": "5",
+                "numExecutions": "0",
+                "time": "-1.0"
+              },
+              {
+                "column": "0",
+                "line": "6",
+                "numExecutions": "0",
+                "time": "-1.0"
+              },
+              {
+                "column": "0",
+                "line": "8",
+                "numExecutions": "0",
+                "time": "-1.0"
+              },
+              {
+                "column": "0",
+                "line": "9",
+                "numExecutions": "0",
+                "time": "-1.0"
+              },
+              {
+                "column": "0",
+                "line": "10",
+                "numExecutions": "0",
+                "time": "-1.0"
+              }
+            ],
+            "name": "TkCaseEscalationService",
+            "namespace": null,
+            "numLocations": 8,
+            "numLocationsNotCovered": 0,
+            "type": "Class",
+            "dmlInfo": [],
+            "locationsNotCovered": [],
+            "methodInfo": [],
+            "soqlInfo": [],
+            "soslInfo": []
+          }
+        ],
+        "failures": [
+          {
+            "id": "01p<REDACTED>",
+            "message": "System.QueryException: List has no rows for assignment to SObject",
+            "methodName": "caseWithoutAccountDoesNotThrow",
+            "name": "TkBenchT3AcceptanceTest",
+            "namespace": null,
+            "packageName": "TkBenchT3AcceptanceTest",
+            "stackTrace": "Class.TkCaseEscalationService.escalate: line 4, column 1\nClass.TkBenchT3AcceptanceTest.caseWithoutAccountDoesNotThrow: line 29, column 1",
+            "time": 181,
+            "type": "Class"
+          },
+          {
+            "id": "01p<REDACTED>",
+            "message": "System.LimitException: Too many DML statements: 151",
+            "methodName": "escalatesTwoHundredCasesInOneTransaction",
+            "name": "TkBenchT3AcceptanceTest",
+            "namespace": null,
+            "packageName": "TkBenchT3AcceptanceTest",
+            "stackTrace": "Class.TkCaseEscalationService.escalate: line 9, column 1\nClass.TkBenchT3AcceptanceTest.escalatesTwoHundredCasesInOneTransaction: line 17, column 1",
+            "time": 5345,
+            "type": "Class"
+          }
+        ],
+        "flowCoverage": [
+          {
+            "elementsNotCovered": [
+              "set_escalation_values",
+              "result_escalated",
+              "create_review_task",
+              "has_valid_reason",
+              "can_escalate",
+              "result_invalid_reason",
+              "case_found",
+              "update_case",
+              "result_already_closed",
+              "get_case",
+              "result_not_found",
+              "result_fault",
+              "result_already_escalated"
+            ],
+            "flowId": "301gK00002130mj",
+            "flowName": "Hal_Escalate_Case",
+            "flowNamespace": null,
+            "numElements": 13,
+            "numElementsNotCovered": 13,
+            "processType": "AutoLaunchedFlow"
+          },
+          {
+            "elementsNotCovered": [
+              "create_audit",
+              "log_error",
+              "mark_escalated"
+            ],
+            "flowId": "301gK0000218a1V",
+            "flowName": "TF_Order_Escalation",
+            "flowNamespace": null,
+            "numElements": 3,
+            "numElementsNotCovered": 3,
+            "processType": "AutoLaunchedFlow"
+          }
+        ],
+        "numFailures": 2,
+        "numTestsRun": 2,
+        "totalTime": 5554,
+        "codeCoverageWarnings": [],
+        "flowCoverageWarnings": [],
+        "successes": []
+      },
+      "componentFailures": []
+    },
+    "done": true,
+    "id": "0Af<REDACTED>",
+    "ignoreWarnings": false,
+    "lastModifiedDate": "2026-12-16T19:09:21.000Z",
+    "numberComponentErrors": 0,
+    "numberComponentsDeployed": 2,
+    "numberComponentsTotal": 2,
+    "numberFiles": "6",
+    "numberTestErrors": 2,
+    "numberTestsCompleted": 0,
+    "numberTestsTotal": 2,
+    "rollbackOnError": true,
+    "runTestsEnabled": true,
+    "startDate": "2026-12-16T19:09:15.000Z",
+    "status": "Failed",
+    "success": false,
+    "zipSize": "2823",
+    "deployExtensionResults": [],
+    "files": [
+      {
+        "fullName": "TkBenchT3AcceptanceTest",
+        "type": "ApexClass",
+        "state": "Created",
+        "filePath": "<HOME>\\AppData\\Local\\Temp\\sfai-bench-score\\starter_T3\\force-app\\main\\default\\classes\\TkBenchT3AcceptanceTest.cls"
+      },
+      {
+        "fullName": "TkBenchT3AcceptanceTest",
+        "type": "ApexClass",
+        "state": "Created",
+        "filePath": "<HOME>\\AppData\\Local\\Temp\\sfai-bench-score\\starter_T3\\force-app\\main\\default\\classes\\TkBenchT3AcceptanceTest.cls-meta.xml"
+      },
+      {
+        "fullName": "TkCaseEscalationService",
+        "type": "ApexClass",
+        "state": "Created",
+        "filePath": "<HOME>\\AppData\\Local\\Temp\\sfai-bench-score\\starter_T3\\force-app\\main\\default\\classes\\TkCaseEscalationService.cls"
+      },
+      {
+        "fullName": "TkCaseEscalationService",
+        "type": "ApexClass",
+        "state": "Created",
+        "filePath": "<HOME>\\AppData\\Local\\Temp\\sfai-bench-score\\starter_T3\\force-app\\main\\default\\classes\\TkCaseEscalationService.cls-meta.xml"
+      }
+    ]
+  },
+  "reportFetched": true
+}

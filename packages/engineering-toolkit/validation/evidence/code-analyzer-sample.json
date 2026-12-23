@@ -1,0 +1,211 @@
+{
+  "runDir": "C:\\salesforce-ai-engineering-toolkit\\",
+  "violationCounts": {
+    "total": 8,
+    "sev1": 0,
+    "sev2": 0,
+    "sev3": 0,
+    "sev4": 8,
+    "sev5": 0
+  },
+  "versions": {
+    "code-analyzer": "0.53.0",
+    "regex": "0.40.0",
+    "pmd": "0.46.0",
+    "cpd": "0.46.0"
+  },
+  "violations": [
+    {
+      "rule": "ApexDoc",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "Documentation",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "validation\\sample-project\\force-app\\main\\default\\classes\\TkContactRollupService.cls",
+          "startLine": 7,
+          "startColumn": 19,
+          "endLine": 28,
+          "endColumn": 6
+        }
+      ],
+      "message": "Missing ApexDoc comment",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_documentation.html#apexdoc"
+      ]
+    },
+    {
+      "rule": "AnnotationsNamingConventions",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "CodeStyle",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "validation\\sample-project\\force-app\\main\\default\\classes\\TkContactRollupServiceTest.cls",
+          "startLine": 1,
+          "startColumn": 1,
+          "endLine": 1,
+          "endColumn": 8
+        }
+      ],
+      "message": "The annotation @isTest should be in PascalCase: @IsTest",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_codestyle.html#annotationsnamingconventions"
+      ]
+    },
+    {
+      "rule": "AnnotationsNamingConventions",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "CodeStyle",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "validation\\sample-project\\force-app\\main\\default\\classes\\TkContactRollupServiceTest.cls",
+          "startLine": 20,
+          "startColumn": 5,
+          "endLine": 20,
+          "endColumn": 12
+        }
+      ],
+      "message": "The annotation @isTest should be in PascalCase: @IsTest",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_codestyle.html#annotationsnamingconventions"
+      ]
+    },
+    {
+      "rule": "ApexUnitTestClassShouldHaveRunAs",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "BestPractices",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "validation\\sample-project\\force-app\\main\\default\\classes\\TkContactRollupServiceTest.cls",
+          "startLine": 21,
+          "startColumn": 12,
+          "endLine": 32,
+          "endColumn": 6
+        }
+      ],
+      "message": "Apex unit test classes should have at least one System.runAs() call",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_bestpractices.html#apexunittestclassshouldhaverunas"
+      ]
+    },
+    {
+      "rule": "AnnotationsNamingConventions",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "CodeStyle",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "validation\\sample-project\\force-app\\main\\default\\classes\\TkContactRollupServiceTest.cls",
+          "startLine": 34,
+          "startColumn": 5,
+          "endLine": 34,
+          "endColumn": 12
+        }
+      ],
+      "message": "The annotation @isTest should be in PascalCase: @IsTest",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_codestyle.html#annotationsnamingconventions"
+      ]
+    },
+    {
+      "rule": "ApexUnitTestClassShouldHaveRunAs",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "BestPractices",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "validation\\sample-project\\force-app\\main\\default\\classes\\TkContactRollupServiceTest.cls",
+          "startLine": 35,
+          "startColumn": 12,
+          "endLine": 42,
+          "endColumn": 6
+        }
+      ],
+      "message": "Apex unit test classes should have at least one System.runAs() call",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_bestpractices.html#apexunittestclassshouldhaverunas"
+      ]
+    },
+    {
+      "rule": "AnnotationsNamingConventions",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "CodeStyle",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "validation\\sample-project\\force-app\\main\\default\\classes\\TkContactRollupServiceTest.cls",
+          "startLine": 44,
+          "startColumn": 5,
+          "endLine": 44,
+          "endColumn": 12
+        }
+      ],
+      "message": "The annotation @isTest should be in PascalCase: @IsTest",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_codestyle.html#annotationsnamingconventions"
+      ]
+    },
+    {
+      "rule": "ApexUnitTestClassShouldHaveRunAs",
+      "engine": "pmd",
+      "severity": 4,
+      "tags": [
+        "Recommended",
+        "BestPractices",
+        "Apex"
+      ],
+      "primaryLocationIndex": 0,
+      "locations": [
+        {
+          "file": "validation\\sample-project\\force-app\\main\\default\\classes\\TkContactRollupServiceTest.cls",
+          "startLine": 45,
+          "startColumn": 12,
+          "endLine": 54,
+          "endColumn": 6
+        }
+      ],
+      "message": "Apex unit test classes should have at least one System.runAs() call",
+      "resources": [
+        "https://docs.pmd-code.org/pmd-doc-7.26.0/pmd_rules_apex_bestpractices.html#apexunittestclassshouldhaverunas"
+      ]
+    }
+  ]
+}

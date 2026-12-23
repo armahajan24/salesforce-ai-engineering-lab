@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Case_Set_Flag (anti-pattern fixture). Declares tmpAccount but never references it.</description>
+    <interviewLabel>Case_Set_Flag {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Case Set Flag</label>
+    <processType>AutoLaunchedFlow</processType>
+    <status>Draft</status>
+    <start>
+        <locationX>50</locationX>
+        <locationY>50</locationY>
+        <connector>
+            <targetReference>Set_Flag</targetReference>
+        </connector>
+    </start>
+
+    <assignments>
+        <name>Set_Flag</name>
+        <label>Set Flag</label>
+        <locationX>176</locationX>
+        <locationY>158</locationY>
+        <assignmentItems>
+            <assignToReference>varUsed</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+
+    <variables>
+        <name>varUsed</name>
+        <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+    <variables>
+        <name>tmpAccount</name>
+        <dataType>SObject</dataType>
+        <objectType>Account</objectType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

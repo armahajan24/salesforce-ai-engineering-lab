@@ -1,0 +1,44 @@
+#!/usr/bin/env node
+'use strict';
+
+/**
+ * PreToolUse(Bash) hook. Reads the hook payload from stdin; if the command runs
+ * an `sf` org command that violates .sfai.json policy, exits 2 so Claude Code
+ * blocks the call and shows the reason to the model.
+ * Fails OPEN on its own internal errors (exit 0 + stderr note) so a toolkit bug
+ * never bricks the user's shell, but fails CLOSED on policy violations.
+ */
+
+const { evaluate } = require('../lib/org-guard');
+const { loadToolkitConfig } = require('../lib/config');
+
+function readStdin() {
+  return new Promise((resolve) => {
+    let data = '';
+    process.stdin.setEncoding('utf8');
+    process.stdin.on('data', (c) => (data += c));
+    process.stdin.on('end', () => resolve(data));
+  });
+}
+
+(async () => {
+  let payload;
+  try {
+    payload = JSON.parse(await readStdin());
+  } catch {
+    process.exit(0);
+  }
+  const command = payload && payload.tool_input && payload.tool_input.command;
+  if (!command || !/\bsf(dx)?\b/i.test(command)) process.exit(0);
+  try {
+    const { config, error } = loadToolkitConfig(payload.cwd || process.cwd());
+    if (error) process.stderr.write(`[sf-ai-toolkit] ${error}\n`);
+    const { allow, reasons } = evaluate(command, config);
+    if (allow) process.exit(0);
+    process.stderr.write(`[sf-ai-toolkit org-guard] Blocked:\n- ${reasons.join('\n- ')}\n`);
+    process.exit(2);
+  } catch (err) {
+    process.stderr.write(`[sf-ai-toolkit org-guard] internal error, allowing command: ${err.message}\n`);
+    process.exit(0);
+  }
+})();
