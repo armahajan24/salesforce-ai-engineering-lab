@@ -12,10 +12,10 @@ change for the `Srm`/`SRM_` metadata. Deleting the object deletes its records. A
 
 ## Public release checklist
 
-The repository stays private until its owner decides otherwise.
+Published on 2026-12-23 by the owner's decision. The privacy scan of files, history and CI logs was clean that day. Open boxes are still to do.
 
-- [ ] CI is green on `main`
-- [ ] `npm run privacy -- --history` passes with the private term list present
+- [x] CI is green on `main`
+- [x] `npm run privacy -- --history` passes with the private term list present
 - [ ] A person has read the README, the results and the LinkedIn content
 - [ ] The org alias and test user names in the docs are acceptable to publish
 - [ ] Employer policy on side projects and open source has been checked

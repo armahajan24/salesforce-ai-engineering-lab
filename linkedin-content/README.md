@@ -18,7 +18,7 @@ Each package also has its earlier posts in `packages/*/linkedin-content`.
 - Do not claim that the toolkit makes Claude better. That experiment has not run.
 - Do not say "production-ready".
 - The text is a draft in the author's voice. Edit it until it sounds like you.
-- The repository is private. Posts with a link wait until it is public.
+- The repository is public: https://github.com/armahajan24/salesforce-ai-engineering-lab. The four original repositories are not, so do not link to them.
 
 ## Suggested order
 

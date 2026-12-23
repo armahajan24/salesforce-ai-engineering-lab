@@ -3,8 +3,8 @@
 Requires Node 20+. No Salesforce org or Claude login needed for steps 1-4.
 
 ```bash
-git clone https://github.com/armahajan24/salesforce-ai-architecture-advisor
-cd salesforce-ai-architecture-advisor
+git clone https://github.com/armahajan24/salesforce-ai-engineering-lab
+cd salesforce-ai-engineering-lab/packages/architecture-advisor
 npm test                                   # 1. validator, inventory, read-only policy, hook
 node scripts/reevaluate-all.mjs            # 2. re-score all 14 stored designs
 node scripts/summarize-runs.mjs            # 3. regenerates experiments/RESULTS.md

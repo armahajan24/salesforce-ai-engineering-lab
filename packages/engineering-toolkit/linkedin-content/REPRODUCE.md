@@ -1,9 +1,9 @@
 # Reproduce every claim in these posts
 
-The repository is private; you need access to clone it.
+The toolkit is part of the public lab repository.
 
 ```bash
-git clone https://github.com/armahajan24/salesforce-ai-engineering-toolkit && cd salesforce-ai-engineering-toolkit
+git clone https://github.com/armahajan24/salesforce-ai-engineering-lab && cd salesforce-ai-engineering-lab/packages/engineering-toolkit
 npm test                                                       # 99 tests
 claude plugin validate . && claude plugin validate plugins/sf-ai-toolkit
 node plugins/sf-ai-toolkit/bin/sfai-scan.js validation/defective-project/force-app   # 3 HIGH

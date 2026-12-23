@@ -11,9 +11,6 @@
 
 ## 1. Get the code
 
-The GitHub repository is private. Cloning it, or adding it as a marketplace by `owner/repo`,
-needs an account with access (`gh auth login`).
-
 ```bash
 git clone https://github.com/armahajan24/salesforce-ai-engineering-lab.git
 cd salesforce-ai-engineering-lab/packages/engineering-toolkit
@@ -34,7 +31,7 @@ claude plugin install sf-ai-toolkit@salesforce-ai-engineering-lab --scope projec
 ```
 
 Inside an interactive session the same is `/plugin marketplace add ...` and `/plugin install ...`.
-Once published on GitHub: `claude plugin marketplace add armahajan24/salesforce-ai-engineering-lab`.
+From GitHub, without a clone: `claude plugin marketplace add armahajan24/salesforce-ai-engineering-lab`.
 
 **One session only (no config change):**
 
